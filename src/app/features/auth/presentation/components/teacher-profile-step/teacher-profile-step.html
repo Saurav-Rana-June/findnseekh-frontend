@@ -77,6 +77,13 @@
     />
   </div>
 
+  <app-teacher-location-coordinates
+    [compact]="true"
+    [latitudeControl]="form.controls.latitude"
+    [longitudeControl]="form.controls.longitude"
+    [googleMapLinkControl]="form.controls.googleMapLink"
+  />
+
   <div class="teacher-form__actions" [class.teacher-form__actions--single]="!allowSkip()">
     @if (allowSkip()) {
       <app-custom-primary-button

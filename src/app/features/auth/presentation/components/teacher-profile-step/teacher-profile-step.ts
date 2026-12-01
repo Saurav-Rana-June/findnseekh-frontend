@@ -2,6 +2,13 @@ import { ChangeDetectionStrategy, Component, inject, input, output } from '@angu
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
 import { CustomTextField } from '../../../../../shared/components/custom-textfield/custom.textfield';
+import { TeacherLocationCoordinatesComponent } from '../../../../../shared/components/teacher-location-coordinates/teacher-location-coordinates';
+import {
+  latitudeValidators,
+  longitudeValidators,
+  optionalHttpUrlValidator,
+  parseCoordinateInput,
+} from '../../../../../shared/validators/teacher-location.validators';
 import { TeacherProfileUpdatePayload, TeachingMode } from '../../../domain/entities/auth.entity';
 
 interface TeachingModeOption {
@@ -17,7 +24,12 @@ const TEACHING_MODES: readonly TeachingModeOption[] = [
 
 @Component({
   selector: 'app-teacher-profile-step',
-  imports: [ReactiveFormsModule, CustomTextField, CustomPrimaryButton],
+  imports: [
+    ReactiveFormsModule,
+    CustomTextField,
+    CustomPrimaryButton,
+    TeacherLocationCoordinatesComponent,
+  ],
   templateUrl: './teacher-profile-step.html',
   styleUrl: './teacher-profile-step.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +53,9 @@ export class TeacherProfileStepComponent {
     city: ['', [Validators.maxLength(100)]],
     state: ['', [Validators.maxLength(100)]],
     phone: ['', [Validators.maxLength(20)]],
+    latitude: [null as number | null, latitudeValidators],
+    longitude: [null as number | null, longitudeValidators],
+    googleMapLink: ['', [Validators.maxLength(500), optionalHttpUrlValidator]],
   });
 
   protected setTeachingMode(mode: TeachingMode): void {
@@ -61,6 +76,9 @@ export class TeacherProfileStepComponent {
       city: raw.city.trim() || null,
       state: raw.state.trim() || null,
       phone: raw.phone.trim() || null,
+      latitude: parseCoordinateInput(raw.latitude),
+      longitude: parseCoordinateInput(raw.longitude),
+      googleMapLink: raw.googleMapLink.trim() || null,
     });
   }
 }

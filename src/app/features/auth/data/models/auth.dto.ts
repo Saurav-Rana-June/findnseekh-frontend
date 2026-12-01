@@ -34,6 +34,9 @@ export interface TeacherProfileUpdateRequestDto {
   readonly experience_years?: number;
   readonly city?: string | null;
   readonly state?: string | null;
+  readonly latitude?: number | null;
+  readonly longitude?: number | null;
+  readonly google_map_link?: string | null;
   readonly teaching_mode?: TeachingMode;
   readonly phone?: string | null;
 }
@@ -62,6 +65,9 @@ export interface TeacherProfileDto {
   readonly experience_years: number;
   readonly city: string | null;
   readonly state: string | null;
+  readonly latitude?: number | string | null;
+  readonly longitude?: number | string | null;
+  readonly google_map_link?: string | null;
   readonly teaching_mode: TeachingMode;
   readonly is_verified: boolean;
 }
@@ -113,6 +119,9 @@ export function toTeacherProfileUpdateRequestDto(
     experience_years: payload.experienceYears ?? 0,
     city: payload.city?.trim() || null,
     state: payload.state?.trim() || null,
+    latitude: payload.latitude ?? null,
+    longitude: payload.longitude ?? null,
+    google_map_link: payload.googleMapLink?.trim() || null,
     teaching_mode: payload.teachingMode ?? 'both',
     phone: payload.phone?.trim() || null,
   };
@@ -159,6 +168,9 @@ export function toTeacherProfile(dto: TeacherProfileDto): TeacherProfile {
     experienceYears: dto.experience_years,
     city: dto.city,
     state: dto.state,
+    latitude: dto.latitude != null ? Number(dto.latitude) : null,
+    longitude: dto.longitude != null ? Number(dto.longitude) : null,
+    googleMapLink: dto.google_map_link ?? null,
     teachingMode: dto.teaching_mode,
     isVerified: dto.is_verified,
   };

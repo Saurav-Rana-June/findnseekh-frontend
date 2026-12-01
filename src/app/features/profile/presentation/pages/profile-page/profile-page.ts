@@ -19,6 +19,13 @@ import { CustomTextField } from '../../../../../shared/components/custom-textfie
 import { CustomAvatarComponent } from '../../../../../shared/components/custom-avatar/custom-avatar';
 import { CustomCloseOutlinedButton } from '../../../../../shared/components/custom-close-outlined-button/custom.close.outlined.button';
 import { CustomImageCropperModalComponent } from '../../../../../shared/components/custom-image-cropper-modal/custom-image-cropper-modal';
+import { TeacherLocationCoordinatesComponent } from '../../../../../shared/components/teacher-location-coordinates/teacher-location-coordinates';
+import {
+  latitudeValidators,
+  longitudeValidators,
+  optionalHttpUrlValidator,
+  parseCoordinateInput,
+} from '../../../../../shared/validators/teacher-location.validators';
 import {
   StudentProfileUpdatePayload,
   TeacherProfileUpdatePayload,
@@ -60,6 +67,7 @@ const TEACHING_MODES: readonly TeachingModeOption[] = [
     CustomAvatarComponent,
     CustomCloseOutlinedButton,
     CustomImageCropperModalComponent,
+    TeacherLocationCoordinatesComponent,
   ],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',
@@ -193,6 +201,9 @@ export class ProfilePage {
     phone: ['', [Validators.maxLength(20)]],
     city: ['', [Validators.maxLength(100)]],
     state: ['', [Validators.maxLength(100)]],
+    latitude: [null as number | null, latitudeValidators],
+    longitude: [null as number | null, longitudeValidators],
+    googleMapLink: ['', [Validators.maxLength(500), optionalHttpUrlValidator]],
   });
 
   private readonly platformId = inject(PLATFORM_ID);
@@ -213,6 +224,9 @@ export class ProfilePage {
           teachingMode: profile.teachingMode ?? 'both',
           city: profile.city ?? '',
           state: profile.state ?? '',
+          latitude: profile.latitude ?? null,
+          longitude: profile.longitude ?? null,
+          googleMapLink: profile.googleMapLink ?? '',
         });
         if (profile.phone) {
           this.form.patchValue({ phone: profile.phone });
@@ -364,6 +378,9 @@ export class ProfilePage {
       phone: raw.phone.trim() || null,
       city: raw.city.trim() || null,
       state: raw.state.trim() || null,
+      latitude: parseCoordinateInput(raw.latitude),
+      longitude: parseCoordinateInput(raw.longitude),
+      googleMapLink: raw.googleMapLink.trim() || null,
     };
 
     this.authStore.updateTeacherProfile(payload, () => {

@@ -41,6 +41,9 @@ export interface TeacherProfile {
   readonly experienceYears: number;
   readonly city: string | null;
   readonly state: string | null;
+  readonly latitude: number | null;
+  readonly longitude: number | null;
+  readonly googleMapLink: string | null;
   readonly teachingMode: TeachingMode;
   readonly isVerified: boolean;
 }
@@ -52,6 +55,9 @@ export interface TeacherProfileUpdatePayload {
   readonly experienceYears?: number;
   readonly city?: string | null;
   readonly state?: string | null;
+  readonly latitude?: number | null;
+  readonly longitude?: number | null;
+  readonly googleMapLink?: string | null;
   readonly teachingMode?: TeachingMode;
   readonly phone?: string | null;
 }

@@ -11,6 +11,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, finalize, map, of, switchMap } from 'rxjs';
 import { ApiError } from '../../../../core/models/api-error.model';
 import { PROTOTYPE_MODE, PROTOTYPE_USER_ROLE, PrototypeUserRole } from '../../../../core/config/api.config';
+import { hasTeacherCoordinates } from '../../../../shared/validators/teacher-location.validators';
 import { AuthSessionService } from '../../../../core/services/auth-session.service';
 import {
   AuthUser,
@@ -259,6 +260,9 @@ export class AuthStore {
           experienceYears: 0,
           city: null,
           state: null,
+          latitude: null,
+          longitude: null,
+          googleMapLink: null,
           teachingMode: 'both',
           isVerified: false,
         });
@@ -355,6 +359,9 @@ export class AuthStore {
         experienceYears: 0,
         city: null,
         state: null,
+        latitude: null,
+        longitude: null,
+        googleMapLink: null,
         teachingMode: 'both',
         isVerified: false,
       };
@@ -400,6 +407,9 @@ export class AuthStore {
           experienceYears: 7,
           city: 'Dehradun',
           state: 'Uttarakhand',
+          latitude: 30.316496,
+          longitude: 78.032191,
+          googleMapLink: null,
           teachingMode: 'both',
           isVerified: true,
           phone: '+91 98765 43210',
@@ -426,7 +436,10 @@ export class AuthStore {
           if (profile) {
             this._teacherProfile.set(profile);
             const isCompleted = Boolean(
-              profile.qualification && profile.skills && profile.skills.length > 0,
+              profile.qualification &&
+                profile.skills &&
+                profile.skills.length > 0 &&
+                hasTeacherCoordinates(profile.latitude, profile.longitude),
             );
             this._isTeacherProfileCompleted.set(isCompleted);
             onSuccess?.(profile);
@@ -451,11 +464,21 @@ export class AuthStore {
         experienceYears: payload.experienceYears ?? 0,
         city: payload.city ?? null,
         state: payload.state ?? null,
+        latitude: payload.latitude ?? null,
+        longitude: payload.longitude ?? null,
+        googleMapLink: payload.googleMapLink ?? null,
         teachingMode: payload.teachingMode ?? 'both',
         isVerified: false,
       };
       this._teacherProfile.set(mockProfile);
-      this._isTeacherProfileCompleted.set(true);
+      this._isTeacherProfileCompleted.set(
+        Boolean(
+          mockProfile.qualification &&
+            mockProfile.skills &&
+            mockProfile.skills.length > 0 &&
+            hasTeacherCoordinates(mockProfile.latitude, mockProfile.longitude),
+        ),
+      );
       onSuccess?.(mockProfile);
       return;
     }
@@ -471,7 +494,14 @@ export class AuthStore {
       .subscribe({
         next: (profile) => {
           this._teacherProfile.set(profile);
-          this._isTeacherProfileCompleted.set(true);
+          this._isTeacherProfileCompleted.set(
+            Boolean(
+              profile.qualification &&
+                profile.skills &&
+                profile.skills.length > 0 &&
+                hasTeacherCoordinates(profile.latitude, profile.longitude),
+            ),
+          );
           if (profile.phone && this._user()) {
             this._user.update((u) => (u ? { ...u, phone: profile.phone! } : null));
           }

@@ -59,8 +59,8 @@
       <div class="profile-alert__content">
         <h2 class="profile-alert__title">Teacher Profile Incomplete</h2>
         <p class="profile-alert__desc">
-          Please fill out your skills, qualification, experience, teaching mode, bio, and location below so students
-          can find and connect with you.
+          Please fill out your skills, qualification, experience, teaching mode, bio, city, and map coordinates below
+          so students can find and connect with you.
         </p>
       </div>
     </aside>
@@ -232,6 +232,12 @@
           <app-custom-textfield fieldId="profile-state" label="State / Province" type="text" formControlName="state"
             placeholder="Karnataka" leadingIcon="location" />
         </div>
+
+        <app-teacher-location-coordinates
+          [latitudeControl]="form.controls.latitude"
+          [longitudeControl]="form.controls.longitude"
+          [googleMapLinkControl]="form.controls.googleMapLink"
+        />
 
         <!-- Submit Button -->
         <div class="profile-form__footer">
