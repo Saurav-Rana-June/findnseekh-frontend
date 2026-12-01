@@ -1,10 +1,11 @@
+import { PUBLIC_API_BASE_URL } from './api-base-url';
 import { type AppEnvironment } from './environment.model';
 
 export const environment: AppEnvironment = {
   production: true,
-  apiBaseUrl: '/api/v1',
+  apiBaseUrl: PUBLIC_API_BASE_URL,
   apiTimeoutMs: 30_000,
   appName: 'Findnseekh',
-  prototypeMode: true,
+  prototypeMode: false,
   prototypeUserRole: null,
 };

@@ -228,6 +228,17 @@
     line-height: 1.2 !important;
   }
 
+  :host ::ng-deep .search app-combo-field .field__clear {
+    width: 26px;
+    height: 26px;
+    color: #64748b;
+
+    &:hover {
+      background: #eef4f0;
+      color: #174e38;
+    }
+  }
+
   :host ::ng-deep .search app-combo-field .field__input {
     padding: 0 !important;
     font-size: 0.95rem !important;

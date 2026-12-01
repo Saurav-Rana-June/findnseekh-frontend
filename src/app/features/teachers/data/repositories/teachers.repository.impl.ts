@@ -1,6 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
-import { catchError, map, Observable, of } from 'rxjs';
+import { catchError, map, Observable, of, throwError } from 'rxjs';
 import { PROTOTYPE_MODE } from '../../../../core/config/api.config';
 import {
   Teacher,
@@ -326,7 +326,7 @@ export class TeachersRepositoryImpl extends TeachersRepository {
         catchError(() => of([])),
       );
     }
-    return of(this.getMockTeachers(filter));
+    return of([]);
   }
 
   override getTeacherById(id: string): Observable<Teacher | null> {
@@ -340,14 +340,14 @@ export class TeachersRepositoryImpl extends TeachersRepository {
         catchError(() => of(null)),
       );
     }
-    return of(this.getMockTeacherById(id));
+    return of(null);
   }
 
   override sendEnquiry(
     teacherId: string | number,
     payload: TeacherEnquiryPayload,
   ): Observable<TeacherEnquiryResult> {
-    if (this.prototypeMode || !isPlatformBrowser(this.platformId) || !this.apiService) {
+    if (this.prototypeMode) {
       return of({
         id: Date.now(),
         teacherId: Number(teacherId) || 101,
@@ -357,6 +357,10 @@ export class TeachersRepositoryImpl extends TeachersRepository {
         status: 'pending',
         createdAt: new Date().toISOString(),
       });
+    }
+
+    if (!isPlatformBrowser(this.platformId) || !this.apiService) {
+      return throwError(() => new Error('Teacher enquiry is only available in the browser.'));
     }
 
     return this.apiService

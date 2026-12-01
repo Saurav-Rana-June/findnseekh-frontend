@@ -1,19 +1,11 @@
-import { type AppEnvironment, PrototypeUserRole } from './environment.model';
+import { PUBLIC_API_BASE_URL } from './api-base-url';
+import { type AppEnvironment } from './environment.model';
 
 export const environment: AppEnvironment = {
   production: false,
-  apiBaseUrl: 'http://localhost:8000/api/v1',
+  apiBaseUrl: PUBLIC_API_BASE_URL,
   apiTimeoutMs: 30_000,
   appName: 'Findnseekh',
-  /**
-   * Set `prototypeMode` to `true` to run the entire project in Prototype Mode
-   * without calling any backend APIs (for UI demonstrations and presentations).
-   */
-  prototypeMode: true,
-  /**
-   * Defines the active User Role in Prototype Mode:
-   * - `PrototypeUserRole.STUDENT` (or 'STUDENT') -> Displays student-centric UI modules
-   * - `PrototypeUserRole.TEACHER` (or 'TEACHER') -> Displays teacher-centric UI modules
-   */
+  prototypeMode: false,
   prototypeUserRole: null,
 };

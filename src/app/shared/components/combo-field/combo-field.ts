@@ -33,6 +33,7 @@ export class ComboFieldComponent {
   readonly maxOptions = input<number>(6);
   readonly freeTextPrefix = input<string>('Search for');
   readonly autoComplete = input<string>('off');
+  readonly clearable = input<boolean>(true);
 
   readonly valueChange = output<string>();
   readonly optionSelected = output<ComboOption>();
@@ -44,6 +45,8 @@ export class ComboFieldComponent {
   protected readonly activeIndex = signal(-1);
 
   protected readonly trimmedQuery = computed(() => this.value().trim());
+
+  protected readonly hasValue = computed(() => this.trimmedQuery().length > 0);
 
   protected readonly suggestions = computed(() => {
     const q = this.trimmedQuery().toLowerCase();
@@ -93,6 +96,18 @@ export class ComboFieldComponent {
 
   protected onOptionMouseDown(event: MouseEvent): void {
     event.preventDefault();
+  }
+
+  protected onClearMouseDown(event: MouseEvent): void {
+    event.preventDefault();
+  }
+
+  protected clearValue(): void {
+    this.valueChange.emit('');
+    this.isOpen.set(false);
+    this.activeIndex.set(-1);
+    const input = this.host.nativeElement.querySelector<HTMLInputElement>('.field__input');
+    input?.focus();
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
