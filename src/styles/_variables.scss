@@ -35,38 +35,60 @@ $breakpoints: (
   --color-focus: #174e38;
   --color-danger: #dc2626;
 
+  /* Accents */
+  --color-star: #b7791f;
+  /* Body copy on --color-primary bands (CTA, dark surfaces) */
+  --color-on-primary-muted: #e6f4ec;
+
   /* Typography */
   --font-display: 'Poppins', system-ui, sans-serif;
   --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: var(--font-sans);
 
-  /* Radii */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* Radii (rem so they scale with the user's root font size) */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
   --radius-pill: 999px;
+
+  /* Spacing scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(23, 78, 56, 0.06), 0 1px 1px rgba(23, 78, 56, 0.04);
   --shadow-md: 0 6px 20px rgba(23, 78, 56, 0.08);
+  --shadow-rest: 0 1px 2px rgba(23, 78, 56, 0.06);
+  --shadow-card-hover: 0 0.75rem 2rem -0.5rem rgba(23, 78, 56, 0.18);
+  --shadow-float: 0 0.625rem 1.875rem -0.625rem rgba(23, 78, 56, 0.25);
   --shadow-lg: 0 18px 44px rgba(23, 78, 56, 0.14);
   --shadow-search: 0 22px 50px -12px rgba(23, 78, 56, 0.28), 0 4px 12px rgba(23, 78, 56, 0.08);
 
   /* Layout */
-  --container: 1200px;
-  --gutter: 24px;
-  --nav-height: 72px;
+  --container: 75rem;
+  --gutter: 1.5rem;
+  --nav-height: 4.5rem;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur-fast: 150ms;
   --dur: 260ms;
+  --dur-enter: 420ms;
+  --ease-emphasized: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (max-width: 639px) {
   :root {
-    --gutter: 18px;
-    --nav-height: 64px;
+    --gutter: 1.125rem;
+    --nav-height: 4rem;
   }
 }

@@ -4,7 +4,7 @@ import { catchError, map, Observable, of } from 'rxjs';
 import { PROTOTYPE_MODE } from '../../../../core/config/api.config';
 import { HomeOverview } from '../../domain/entities/home.entity';
 import { HomeRepository } from '../../domain/repositories/home.repository';
-import { toHomeOverview } from '../models/home.dto';
+import { DEFAULT_STEPS, toHomeOverview } from '../models/home.dto';
 import { HomeApiService } from '../services/home-api.service';
 
 const INITIAL_HOME_OVERVIEW: HomeOverview = {
@@ -199,26 +199,7 @@ const INITIAL_HOME_OVERVIEW: HomeOverview = {
       },
     },
   ],
-  steps: [
-    {
-      stepNumber: 1,
-      icon: 'discover',
-      title: 'Discover',
-      description: 'Search for the skill you want to learn in your city.',
-    },
-    {
-      stepNumber: 2,
-      icon: 'explore',
-      title: 'Explore',
-      description: 'Browse teachers and their profiles to compare experience.',
-    },
-    {
-      stepNumber: 3,
-      icon: 'connect',
-      title: 'Connect',
-      description: 'Find the right teacher and start learning.',
-    },
-  ],
+  steps: DEFAULT_STEPS,
 };
 
 @Injectable()

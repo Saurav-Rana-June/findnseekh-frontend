@@ -1,8 +1,8 @@
 # FindnSeekh responsive pattern (Home reference)
 
-Canonical reference for how the **Home** page (`home-page.html`) and its sections handle layout, typography, and control density. **Reuse this pattern on every new screen** unless product explicitly needs a different breakpoint map.
+Canonical reference for how the **Home** page (`home-page.html`) and its sections handle layout, typography, units, colour and control density. **Reuse this pattern on every new screen** unless product explicitly needs a different breakpoint map.
 
-Related: [ui-reusability.md](./ui-reusability.md), density tokens in `src/styles/_tokens-density.scss`.
+Related: [ui-reusability.md](./ui-reusability.md), tokens in `src/styles/_variables.scss` and `src/styles/_tokens-density.scss`.
 
 ---
 
@@ -10,23 +10,36 @@ Related: [ui-reusability.md](./ui-reusability.md), density tokens in `src/styles
 
 | Layer | What changes on small screens | Where it lives |
 |--------|--------------------------------|----------------|
-| **Density** | Type scale, button/field/pill heights, icons, section rhythm | `:root` overrides in `_tokens-density.scss` at **`max-width: 639px`** |
-| **Section shell** | Shared headings and spacing | `styles.scss` → `.section`, `.section-head`, `.section-title`, `.section-lead` |
-| **Layout** | Grid columns, hide/show chrome, stack vs row | Per-section `.scss` at **layout breakpoints** (560, 640, 760, 1020, etc.) |
-| **Tiles / cards** | Icon size, title/body font pairing | Shared components (`custom-*-card`, step tiles) at **`max-width: 560px`** (card compact tier) |
+| **Units** | Nothing — everything is `rem` so it follows the user's root font size | Tokens in `_variables.scss` / `_tokens-density.scss` |
+| **Colour** | Nothing — components only reference colour tokens | `_variables.scss` `:root` |
+| **Density** | Type scale, button/field/pill heights, icons, card padding, section rhythm | `:root` overrides in `_tokens-density.scss` at **`max-width: 639px`** |
+| **Section shell** | Shared headings, spacing, background modifiers | `styles.scss` → `.section`, `.section--*`, `.section-head(--row)`, `.section-title`, `.section-lead`, `.section-note` |
+| **Layout** | Grid columns, hide/show chrome, stack vs row | Per-section `.scss` at **layout breakpoints** (560, 639, 760, 1020) |
+| **Tiles / cards** | Title/body font pairing, media ratio | Shared components (`custom-*-card`, step tile) at **`max-width: 560px`** / **639px** |
 | **CTAs on mobile** | Unify primary buttons to **md control tokens** | Parent section: `:host ::ng-deep` CSS variables on `app-custom-primary-button` at **639px** |
 | **Touch feedback** | No blue tap splash; no sticky hover on tap | `styles.scss` @639 + `@media (hover: hover) and (pointer: fine)` on shared controls/cards |
 
-**Default rule:** Prefer **CSS variables** (`var(--text-sm)`, `var(--control-height-md)`) over raw `rem`/`px`. Add local overrides only when tokens are not enough (e.g. hero search card layout).
+**Default rule:** Prefer **CSS variables** (`var(--text-sm)`, `var(--space-md)`, `var(--control-height-md)`) over raw values. Add a local value only when no token fits, and write it in `rem` (e.g. the hero search pill `min-height: 4.5rem`).
 
 ---
 
-## 2. Breakpoint ladder
+## 2. Units and colour rules (non-negotiable)
+
+1. **Sizes are `rem`** (spacing, radii, heights, font sizes, icon sizes, translate distances). `16px = 1rem`.
+2. **Allowed `px`:** 1px / 1.5px hairline borders and dividers, and media-query breakpoints (CSS variables cannot be used inside `@media`).
+3. **Fluid values** use `clamp(min-token, vw|cqw, max-token)` — e.g. `clamp(var(--space-xl), 5vw, var(--space-3xl))`.
+4. **No hex / `rgb()` / `rgba()` in component files** (`.html`, `.scss`, inline `styles`). Use colour tokens. For a translucent tint of a token use `color-mix(in srgb, var(--color-white) 8%, transparent)`.
+5. SVG art: set colours with CSS classes (`fill: var(--color-…)`, `stroke: var(--color-…)`) or `currentColor`, never `fill="#…"` attributes. Data-driven colours (e.g. `TeacherAvatarSpec`) are the only exception.
+6. New colours, shadows, radii or motion curves are added to `_variables.scss` first, then used.
+
+---
+
+## 3. Breakpoint ladder
 
 ### Primary density breakpoint (use everywhere for type + controls)
 
 ```text
-≤639px  →  “Mobile compact” (matches token file; gutter 18px, nav-height 64px)
+≤639px  →  "Mobile compact" (gutter 1.125rem, nav-height 4rem, card-padding 1rem)
 ≥640px  →  Desktop / tablet token defaults
 ```
 
@@ -36,98 +49,115 @@ Sass helper (optional): `@include mixins.below(sm)` → `max-width: 639px` (`$br
 
 | Breakpoint | Typical use on Home |
 |------------|---------------------|
-| **560px** | Tighter grid gaps; **card title/desc** compact tier on skill + how-it-works tiles |
-| **640px** | Featured teachers grid → 1 column (consider aligning new work to **639px** for consistency) |
-| **760px** | Hero title/search stack; how-it-works steps → 1 column; step connectors hidden |
-| **1020px** | Explore skills 4→2 cols; featured teachers 3→2; hero map column hidden |
+| **560px** | Tighter grid gaps; **card title/desc** compact tier on skill card + step tile; CTA buttons stack |
+| **639px** | Featured teachers grid → 1 column; teacher media 16:10; popular pills shrink |
+| **760px** | Hero search stacks into a card |
+| **container 48rem** | How-it-works: rail ↔ 3 columns (container query on the list, not a media query) |
+| **1020px** | Hero → 1 column, map hidden; explore skills 4→2; featured teachers 3→2; CTA listing card drops below copy |
 | **960px** | Site header → mobile drawer (layout shell, not home feature) |
 
 When adding a new section, pick the **smallest set** of breakpoints you need: usually **639** (density) + one **layout** breakpoint for grids.
 
 ---
 
-## 3. Global page structure (every home section follows this)
+## 4. Global page structure (every home section follows this)
 
 ```html
-<section class="section section--{white|cream|tight}" id="…" aria-labelledby="…">
+<section class="section section--white|cream|tint|brand [section--bordered]" id="…" aria-labelledby="…">
   <div class="page-container">
-  <!-- optional -->
-    <div class="section-head section-head--center|row">
-      <h2 class="section-title">…</h2>
-      <p class="section-lead">…</p>
+    <!-- optional; add --row when the head carries one action on the right -->
+    <div class="section-head section-head--row">
+      <div>
+        <h2 class="section-title">…</h2>
+        <p class="section-lead">…</p>
+      </div>
+      <app-custom-primary-button variant="link" trailingIcon="arrow-right" label="See all …" />
     </div>
     <!-- content: grid, CTA band, etc. -->
+    <p class="section-note">Small print…</p>
   </div>
 </section>
 ```
 
 | Class | Role |
 |--------|------|
-| `page-container` | Max width + horizontal `var(--gutter)` |
+| `page-container` | Max width (`--container`, 75rem) + horizontal `var(--gutter)` |
 | `section` | Vertical padding via `clamp(var(--section-padding-y-min), …)` (tokens shrink at 639px) |
-| `section-head` | Bottom margin via section-head tokens |
-| `section-title` | `var(--text-display)`; at **639px** → `var(--text-2xl)` + tight leading (`styles.scss`) |
-| `section-lead` | `var(--text-lg)`; at **639px** → `var(--text-lead)`, smaller top margin |
+| `section--white` / `--cream` / `--tint` / `--brand` | Background (white / cream / sage `--color-primary-50` / green band with cream text) |
+| `section--bordered` | Hairline top + bottom border between same-coloured neighbours |
+| `section-head` | Bottom margin via section-head tokens; `--center` centres it |
+| `section-head--row` | Title block left, single action right (baseline-aligned); wraps under the title on narrow screens |
+| `section-title` | `var(--text-display)`, 700, balanced; at **639px** → `var(--text-2xl)` |
+| `section-lead` | `var(--text-lg)`, muted; at **639px** → `var(--text-lead)` |
+| `section-note` | Muted `--text-sm` small print below content |
 
-Section-specific SCSS should only add **background modifiers** (`section--white`, `section--cream`) and **layout** (grids, rows). Avoid redefining `.section-title` / `.section-lead` unless the block is **not** using those classes (e.g. become-teacher `h2` inside `.cta`).
+Section `.scss` files should only contain **layout** (grids, rows) and section-specific pieces. Do **not** redefine background modifiers, `.section-title` or `.section-lead`. On the brand band, reuse `.section-title` and only override its colour.
 
 ---
 
-## 4. Home page section map
+## 5. Home page section map
 
 Order in `home-page.html`:
 
-| # | Component | Layout notes | Mobile density / behavior |
+| # | Component | Layout notes | Mobile density / behaviour |
 |---|-----------|--------------|---------------------------|
-| 1 | `app-home-hero` | 2-col → 1-col @1020; map hidden | Search stacks @760; popular pills smaller; Find Teachers uses `--control-*` + `--icon-size-md` in submit area |
-| 2 | `app-explore-skills-section` | 4→2 @1020; gap @560 | Uses global `section-title` / `section-lead`; cards compact @560 via `app-custom-skill-category-card` |
-| 3 | `app-featured-teachers-section` | 3→2 @1020; 1 col @640 | Browse CTA: hide in header @639, show `section-foot__browse`; button tokens @639 |
-| 4 | `app-how-it-works-section` | 3→1 @760 | Global section head; tiles compact @560 (match skill card type scale) |
-| 5 | `app-become-teacher-cta` | Flex wrap CTA band | `h2` → `--text-2xl`; body → `--text-sm` @639; full-width button @560; CTA tokens @639 |
+| 1 | `app-home-hero` | 1.1fr / 0.9fr → 1 col @1020; map hidden @1020 | Search pill stacks into a card @760; popular pills `--control-height-sm` @639 |
+| 1a | `app-hero-map-visual` | Sage map, 560:540 aspect, sizes in `cqw` clamped to rem | See §9 Motion |
+| 2 | `app-explore-skills-section` | `section--white section--bordered`; 4→2 @1020; gap @560 | Head action = `link` button; cards compact @560 |
+| 3 | `app-featured-teachers-section` | `section--tint`; 3→2 @1020; 1 col @639 | Cards use `layout="media"`; head action = `link` button |
+| 4 | `app-how-it-works-section` | `section--white section--bordered`; rail by default, 3 columns when the list is ≥48rem | Compact mocks in rail mode; secondary cues hidden; avatars dropped when a mock is <20rem |
+| 5 | `app-become-teacher-cta` | `section--brand`; 7fr/5fr → 1 col @1020 | CTA tokens @639; buttons full width @560 |
 
 ---
 
-## 5. Token cheat sheet (≤639px)
+## 6. Token cheat sheet
 
-Source: `src/styles/_tokens-density.scss`.
+Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
 
-**Typography (most used on Home)**
+**Colour**
 
-- `--text-2xl`, `--text-lead`, `--text-sm`, `--text-xs`
-- `--text-hero`, `--text-display` (clamps shrink automatically)
+- Brand: `--color-primary`, `--color-primary-hover`, `--color-primary-50 … 900`
+- Sage surfaces: `--color-primary-50` (section tint), `--color-primary-100` (map / media / chips), `--color-primary-200` (map roads, borders on sage)
+- Neutrals: `--color-cream`, `--color-white`, `--color-text`, `--color-muted`, `--color-border`, `--color-border-strong`
+- Accents: `--color-star` (rating star), `--color-on-primary-muted` (body copy on the green band)
 
-**Controls (unified mobile CTAs)**
+**Spacing** — `--space-3xs` .125 · `--space-2xs` .25 · `--space-xs` .5 · `--space-sm` .75 · `--space-md` 1 · `--space-lg` 1.5 · `--space-xl` 2 · `--space-2xl` 3 · `--space-3xl` 4 (rem)
 
-- `--control-height-md` (40px)
-- `--control-padding-x-md`, `--control-font-md`, `--control-gap`
-- `--icon-size-md` (16px) on trailing icons
+**Radii** — `--radius-xs` .375 · `--radius-sm` .625 · `--radius-md` 1 · `--radius-lg` 1.5 · `--radius-xl` 2 (rem) · `--radius-pill`
 
-**Section rhythm**
+**Shadows** — `--shadow-rest` (cards at rest), `--shadow-card-hover`, `--shadow-float`, `--shadow-sm|md|lg`, `--shadow-search`
 
-- `--section-padding-y-min` / `--max` (48px / 80px)
-- `--section-head-margin-min` / `--max` (24px / 40px)
+**Motion** — `--dur-fast` 150ms, `--dur` 260ms, `--dur-enter` 420ms, `--ease`, `--ease-emphasized`
+
+**Typography (density)** — `--text-xs … --text-3xl`, `--text-display`, `--text-hero`, `--text-lead`
+
+**Controls (density)** — `--control-height-sm|md|lg`, `--control-padding-x-*`, `--control-font-*`, `--control-gap`, `--icon-size-sm|md|lg`
+
+**Cards (density)** — `--card-padding` (1.5rem → 1rem @639), `--card-gap` (1rem → .75rem)
+
+**Section rhythm** — `--section-padding-y-min|max`, `--section-head-margin-min|max`
 
 ---
 
-## 6. Mobile primary button pattern (copy-paste)
+## 7. Buttons and links
 
-Use for **Find Teachers**, **Become a Teacher**, **Browse all teachers**, **View Profile**, and any new section CTA on phone.
+`app-custom-primary-button` variants: `primary`, `outline`, `ghost`, `cream`, `secondary`, `danger`, **`link`**, **`outline-light`**, `custom`.
 
-Template (wrap selector to the button host class you use):
+| Need | Use |
+|------|-----|
+| Section head "See all … →" / card "View profile →" | `variant="link" trailingIcon="arrow-right"` (keeps the control height as touch target, arrow nudges on hover) |
+| Secondary CTA on the green band | `variant="outline-light"` |
+| Primary CTA on the green band | `variant="cream"` |
+
+### Mobile primary button pattern (copy-paste)
 
 ```scss
 @media (max-width: 639px) {
-  :host ::ng-deep .YOUR_WRAPPER app-custom-primary-button,
-  :host ::ng-deep .YOUR_WRAPPER {
+  :host ::ng-deep .YOUR_WRAPPER app-custom-primary-button {
     --cp-btn-min-height: var(--control-height-md);
     --cp-btn-padding-x: var(--control-padding-x-md);
     --cp-btn-font-size: var(--control-font-md);
     --cp-btn-gap: var(--control-gap);
-  }
-
-  :host ::ng-deep .YOUR_WRAPPER .cp-btn__icon {
-    width: var(--icon-size-md);
-    height: var(--icon-size-md);
   }
 }
 ```
@@ -136,151 +166,134 @@ Keep **HTML** `size="lg"` or `size="md"` for desktop; mobile appearance is drive
 
 ---
 
-## 7. Shared card / tile typography (560px tier)
+## 8. Shared cards and tiles
 
-**Skill category card** and **how-it-works step tile** share the same mobile **label + description** scale:
+| Component | Notes |
+|-----------|-------|
+| `custom-skill-category-card` | 4:3 media (photo via optional `imageUrl`, else icon art), title + description + arrow. Compact tier @560 |
+| `custom-teacher-card` | `layout="profile"` (default: banner + round avatar — teacher list, similar teachers) or `layout="media"` (4:3 portrait, mode badge, plain meta line, `link` CTA — Home). Media goes 16:10 @639 |
+| `custom-how-it-works-step-tile` | Number + connector (`--how-step-gap` on parent), title + copy, **`<ng-content>` preview slot**. Rail by default; columns inside a `steps` container ≥48rem (§8a) |
+| `custom-teacher-summary` | Avatar + name + verified + accent + meta row, `sm|md|lg`, `[trailing]` slot. Used by hero cards, step previews, CTA listing preview |
+| `custom-verified-badge` | Filled seal, `currentColor`, `sm|md|lg` |
+
+### 8a. Sequential steps: rail on narrow, columns on wide
+
+For a short ordered explainer (3 steps), never use a carousel on mobile — steps 2 and 3 get missed. Pattern:
+
+- Real `<ol role="list">` (role restores list semantics Safari drops with `list-style: none`); visible number is `aria-hidden`, the title carries a visually hidden "Step N:".
+- Wrap the list in `container: steps / inline-size`. The step tile defaults to the **rail** (number + vertical line left, title → copy → preview right) and switches to **columns** (number + horizontal line on top, preview → title → copy) at `@container steps (min-width: 48rem)`. Without the container it stays a rail — safe at any width.
+- Grid: `minmax(0, 1fr)` by default, `repeat(3, minmax(0, 1fr))` in the container query (never `auto-fit` → no 2+1 orphans).
+- Mocks are live HTML, `aria-hidden`, sized with `min-height` (never fixed height, never `transform: scale()`). Compact by default; mark secondary cues `.preview__secondary` and reveal them only in column mode. Make the mock its own container and drop decorative bits (avatars) under 20rem.
+- Verified at 320 / 390 / 768 / 1024 / 1366 px with no horizontal scroll.
+
+Compact tier (≤560px) for the skill card:
 
 | Element | ≤560px |
 |---------|--------|
 | Title / name | `0.95rem`, font-weight ~550 |
 | Description | `var(--text-xs)`, `line-height: 1.45` |
-| Icon container | Smaller fixed box + smaller SVG |
 
-Put this compact tier in the **shared component** SCSS, not in every feature section.
-
-**Teacher card** uses **`max-width: 640px`** for a broader mobile layout (banner height, chips, footer stack) and sets `--cp-btn-*` on `&__cta` to the same control tokens as above.
+Put compact tiers in the **shared component** SCSS, not in every feature section. (The step tile no longer needs one: its rail layout is already the compact form.)
 
 ---
 
-## 8. Progressive disclosure (mobile-only UI)
+## 9. Motion (hero map reference)
 
-Pattern from **Featured teachers**:
+The hero map keeps the previous hero's ideas (learner **pulse**, teardrop **pins**, **floating** teacher cards) and adds entrance choreography:
 
-- Desktop: action in `section-head--row` (e.g. Browse).
-- Mobile @639: hide `.section-head__browse--desktop`; show `.section-foot__browse` centered below the list.
-- Button: not full width (`width: auto`) unless a separate rule requires full width (become-teacher @560).
+| Element | Animation |
+|---------|-----------|
+| Learner pin | `pin-drop` entrance, then infinite `pulse` ring |
+| Category pins | `pin-drop` staggered via `--pin-delay` (60 / 120 / 180ms) |
+| Route | fades in, then dashes "march" toward the teacher (`stroke-dashoffset`) |
+| Teacher cards | `card-rise` entrance (`transform`), then `float` on the **`translate`** property so both can run without fighting |
 
-Reuse this for any “header action that crowds the title on narrow screens.”
+Rules: animate only `transform` / `translate` / `opacity` / `stroke-dashoffset`; durations from motion tokens; easing `--ease-emphasized` for entrances. `prefers-reduced-motion` is handled globally in `styles.scss` — don't add per-component overrides.
 
 ---
 
-## 9. Touch feedback on mobile (no tap splash)
+## 10. Progressive disclosure (mobile-only UI)
 
-On phones, WebKit/Chromium show a **blue or grey flash** on tap (`-webkit-tap-highlight-color`) and may leave **`:hover` styles stuck** after touch. Home buttons and clickable cards should not flash or “pop” on tap.
+With `section-head--row` + a `link` button, the head action simply wraps below the title on phones, so most sections no longer need a duplicate footer button. Keep the old pattern only for **large filled buttons** that would crowd the title:
 
-### Global (already in `styles.scss` @639px)
+- Desktop: action in `section-head--row`.
+- Mobile @639: hide the head action; show a centred duplicate below the list.
 
-Apply once; do not duplicate per section.
+---
 
-```scss
-@media (max-width: 639px) {
-  a,
-  button,
-  summary,
-  [role='button'],
-  input,
-  textarea,
-  select,
-  label {
-    -webkit-tap-highlight-color: transparent;
-  }
+## 11. Touch feedback on mobile (no tap splash)
 
-  a:focus:not(:focus-visible),
-  button:focus:not(:focus-visible),
-  summary:focus:not(:focus-visible),
-  [role='button']:focus:not(:focus-visible) {
-    outline: none;
-  }
-}
-```
+Global rules in `styles.scss` @639 remove `-webkit-tap-highlight-color` and the non-keyboard focus outline. Keep `:focus-visible` rings.
 
-- **Keep** keyboard access: global `::focus-visible` (green ring) is unchanged.
-- **Do not** set `outline: none` on `:focus-visible`.
-
-### Hover only for real pointers
-
-Wrap **lift / color / shadow hover** on tappable UI so touch devices do not inherit hover after tap:
+Wrap **lift / colour / shadow hover** on tappable UI so touch devices do not inherit hover after tap:
 
 ```scss
 @media (hover: hover) and (pointer: fine) {
-  .your-card:hover,
-  .your-btn:hover:not(:disabled) {
-    /* hover styles */
-  }
+  .your-card:hover { /* hover styles */ }
 }
 ```
 
-**Applied on Home-related shared UI:**
-
-| Component | What to guard |
-|-----------|----------------|
-| `custom-skill-category-card` | Card lift, ring/icon hover; optional `&:active { transform: none; }` on the button card |
-| `custom-teacher-card` | Card lift + avatar hover |
-| `custom-primary-button` | `.cp-btn:hover` fill/outline swap |
-| `custom-status-pill` | `.cp-pill.is-interactive:hover` (keep `.is-active` outside the media query) |
-
-When adding a **new clickable card or button**, use the same hover media query. If you only add global tap-highlight rules without guarding hover, taps can still look like a bad “splash.”
+Applied on: `custom-skill-category-card`, `custom-teacher-card`, `custom-primary-button`, `custom-status-pill`, hero front card.
 
 ---
 
-## 10. Layout shell (header / footer)
+## 12. Layout shell (header / footer)
 
-Not in `home-page.html`, but the same **639px density** idea applies:
-
-- **Header:** smaller logo/toggle/icons @639; mobile nav links `--text-sm`; drawer actions use control tokens.
-- **Footer:** brand `--text-sm`; column headings `--text-xs`; links/contact `--text-xs` @639.
+Not in `home-page.html`, but the same **639px density** idea applies (header: smaller logo/icons, drawer actions use control tokens; footer: `--text-sm` / `--text-xs`).
 
 ---
 
-## 11. Checklist for a new screen / section
+## 13. Checklist for a new screen / section
 
-1. **HTML:** `section` → `page-container` → optional `section-head` with `section-title` + `section-lead`.
-2. **Desktop:** Use token vars for type and controls; grids with `minmax(0, 1fr)` and `> li { min-width: 0 }`.
-3. **639px:** Rely on global tokens + `styles.scss` section-head rules; override CTAs with `--cp-btn-*` pattern.
-4. **Layout breakpoint:** Add one media query for grid column collapse (prefer 1020 / 760 / 560 based on Home precedent).
-5. **Cards:** Extract repeated tile UI to `shared/components`; put **560px** title/desc/icon rules there.
-6. **Avoid:** Duplicating `section-lead` font rules in every section (global rules already apply); new raw `font-size: 0.9rem` without a token justification.
-7. **Align:** New breakpoints at **639** for density; use **640** only when matching an existing grid rule (or migrate to 639 when touching the file).
-8. **Touch:** Rely on global tap-highlight + `focus:not(:focus-visible)` @639; guard new card/button hovers with `(hover: hover) and (pointer: fine)`.
+1. **HTML:** `section.section.section--{bg}` → `page-container` → optional `section-head(--row)` with `section-title` + `section-lead`.
+2. **Units:** rem tokens only; px only for hairlines and breakpoints.
+3. **Colour:** tokens only; `color-mix()` for translucency; no hex in `.html` / `.scss`.
+4. **Desktop grids:** `minmax(0, 1fr)` and `> li { min-width: 0 }`; gaps from `--space-*`.
+5. **639px:** rely on global tokens; override CTAs with the `--cp-btn-*` pattern.
+6. **Layout breakpoint:** one media query for grid collapse (1020 / 760 / 639 / 560).
+7. **Cards:** reuse/extend shared cards (`layout`, slots, optional inputs) before creating new ones.
+8. **Touch:** guard hovers with `(hover: hover) and (pointer: fine)`.
 
 ---
 
-## 12. File reference
+## 14. File reference
 
 | Concern | Path |
 |---------|------|
+| Colour / spacing / radius / shadow / motion tokens | `src/styles/_variables.scss` |
 | Density tokens | `src/styles/_tokens-density.scss` |
-| Section shell | `src/styles/styles.scss` |
-| Breakpoints / gutter | `src/styles/_variables.scss` |
+| Section shell + modifiers | `src/styles/styles.scss` |
 | Mixins `below(sm)` | `src/styles/_mixins.scss` |
 | Home composition | `src/app/features/home/presentation/pages/home-page/home-page.html` |
-| Hero | `.../home-hero/home-hero.scss` |
+| Hero + map | `.../home-hero/`, `.../hero-map-visual/` |
 | Explore skills | `.../explore-skills-section/` |
 | Featured teachers | `.../featured-teachers-section/` |
-| How it works | `.../how-it-works-section/` + `shared/.../custom-how-it-works-step-tile/` |
+| How it works (rail ↔ columns) | `.../how-it-works-section/` + `shared/.../custom-how-it-works-step-tile/` |
 | Become teacher CTA | `.../become-teacher-cta/` |
 | Skill card | `shared/.../custom-skill-category-card/` |
 | Teacher card | `shared/.../custom-teacher-card/` |
+| Teacher summary row | `shared/.../custom-teacher-summary/` |
+| Verified badge | `shared/.../custom-verified-badge/` |
 | Primary button | `shared/.../custom-primary-button/` |
 | Status pill | `shared/.../custom-status-pill/` |
-| Mobile tap feedback | `src/styles/styles.scss` (@639 block) |
+| Teacher formatting helpers | `shared/utils/teacher-format.utils.ts` |
 
 ---
 
-## 13. Mental model (one diagram)
+## 15. Mental model (one diagram)
 
 ```text
                     ┌─────────────────────────────────────┐
-                    │  :root tokens (@639 density)        │
-                    │  text · control · icon · section    │
+                    │  :root tokens (rem, colour, motion)  │
+                    │  @639 density overrides              │
                     └─────────────────┬───────────────────┘
                                       │
           ┌───────────────────────────┼───────────────────────────┐
           ▼                           ▼                           ▼
-   styles.scss                 section .scss                  shared card
-   .section-title              grid @1020/760/640             compact @560
-   .section-lead               hide/show CTAs                 title/desc pair
-   tap-highlight @639          hide/show CTAs                 hover @ pointer:fine
+   styles.scss                 section .scss                  shared cards
+   .section--{bg}              grid @1020/760/639             compact @560
+   .section-head--row          stack / hide chrome            layout / slots
+   tap-highlight @639                                         hover @ pointer:fine
           │                           │
           └───────────┬───────────────┘
                       ▼

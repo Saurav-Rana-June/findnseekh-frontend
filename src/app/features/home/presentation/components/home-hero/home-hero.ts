@@ -6,8 +6,8 @@ import {
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
 import { CustomStatusPill } from '../../../../../shared/components/custom-status-pill/custom.status.pill';
 import {
+  FeaturedTeacher,
   SkillSuggestion,
-  TeacherAvatarSpec,
   TeacherSearchQuery,
 } from '../../../domain/entities/home.entity';
 import { HeroMapVisual } from '../hero-map-visual/hero-map-visual';
@@ -23,15 +23,13 @@ export class HomeHero {
   readonly popularSkills = input.required<readonly SkillSuggestion[]>();
   readonly locationOptions = input.required<readonly ComboOption[]>();
   readonly skillOptions = input.required<readonly ComboOption[]>();
-  readonly heroAvatars = input.required<{
-    readonly vocal: TeacherAvatarSpec | null;
-    readonly dancer: TeacherAvatarSpec | null;
-    readonly yogi: TeacherAvatarSpec | null;
-  }>();
+  /** Teachers shown on the hero map (first = back card, second = front card). */
+  readonly heroTeachers = input<readonly FeaturedTeacher[]>([]);
   readonly initialQuery = input<TeacherSearchQuery>({ location: '', skill: '' });
 
   readonly searchSubmitted = output<TeacherSearchQuery>();
   readonly popularSkillSelected = output<string>();
+  readonly teacherSelected = output<FeaturedTeacher>();
 
   protected readonly location = signal('');
   protected readonly skill = signal('');

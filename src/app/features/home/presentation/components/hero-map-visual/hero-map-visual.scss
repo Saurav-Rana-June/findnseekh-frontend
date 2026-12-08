@@ -1,48 +1,73 @@
-.hero-art {
+// Hero neighbourhood map. Sizes scale with the panel width (container query units),
+// clamped in rem so the art never gets smaller/larger than the type around it.
+:host {
+  display: block;
   container-type: inline-size;
-  container-name: hero-art;
+  container-name: hero-map;
+}
+
+.hero-map {
   position: relative;
-  width: 100%;
-  max-width: 480px;
-  margin-inline: auto;
+  aspect-ratio: 560 / 540;
+  border: 1px solid var(--color-primary-200);
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-100);
+  box-shadow: var(--shadow-rest);
 
-  &__panel {
-    position: relative;
-    aspect-ratio: 480 / 540;
-    overflow: hidden;
-    border-radius: clamp(24px, 8.33cqw, 40px);
-    background: var(--color-primary);
-    box-shadow: var(--shadow-lg);
-  }
-
-  &__map {
+  &__streets {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
   }
 
+  &__roads path {
+    fill: none;
+    stroke: var(--color-primary-200);
+    stroke-width: 2.5;
+  }
+
+  &__blocks rect {
+    fill: var(--color-primary-50);
+    opacity: 0.6;
+  }
+
+  // Dashed learner → teacher route; the dashes "march" toward the teacher.
+  &__route {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 6;
+    animation:
+      route-in var(--dur-enter) var(--ease-emphasized) 240ms both,
+      route-march 2.4s linear 700ms infinite;
+  }
+
+  // ── Learner pin (pulse carried over from the previous hero) ──
   &__learner {
     position: absolute;
-    top: 53.5%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 22.2%;
+    left: 21.4%;
+    translate: -50% -50%;
+    animation: pin-drop var(--dur-enter) var(--ease-emphasized) both;
   }
 
   &__learner-dot {
     position: relative;
     display: grid;
     place-items: center;
-    width: clamp(40px, 13.33cqw, 64px);
-    height: clamp(40px, 13.33cqw, 64px);
+    width: clamp(2.25rem, 9cqw, 3.25rem);
+    height: clamp(2.25rem, 9cqw, 3.25rem);
     border-radius: 50%;
-    background: var(--color-cream);
-    color: var(--color-primary);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: var(--color-primary);
+    color: var(--color-cream);
+    box-shadow: var(--shadow-float);
 
     svg {
-      width: clamp(16px, 5.42cqw, 26px);
-      height: clamp(16px, 5.42cqw, 26px);
+      width: 45%;
+      height: 45%;
     }
   }
 
@@ -50,143 +75,188 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: var(--color-cream);
-    opacity: 0.4;
+    background: var(--color-primary);
+    opacity: 0.35;
     will-change: transform, opacity;
     animation: pulse 2.8s var(--ease) infinite;
   }
 
+  // ── Category pins (teardrop shape from the previous hero, now on light ground) ──
   &__pin {
+    --pin-delay: 60ms;
+
     position: absolute;
     display: grid;
     place-items: center;
-    width: clamp(26px, 8.33cqw, 40px);
-    height: clamp(26px, 8.33cqw, 40px);
-    border-radius: 50% 50% 50% 8px;
-    transform: rotate(-45deg);
-    background: var(--color-cream);
+    width: clamp(2rem, 7.5cqw, 2.75rem);
+    height: clamp(2rem, 7.5cqw, 2.75rem);
+    border: 1px solid var(--color-border);
+    border-radius: 50% 50% 50% var(--radius-xs);
+    background: var(--color-white);
     color: var(--color-primary);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow-rest);
+    translate: -50% -50%;
+    rotate: -45deg;
+    animation: pin-drop var(--dur-enter) var(--ease-emphasized) var(--pin-delay) both;
 
     > svg {
-      width: clamp(12px, 3.75cqw, 18px);
-      height: clamp(12px, 3.75cqw, 18px);
-      transform: rotate(45deg);
+      width: 45%;
+      height: 45%;
+      rotate: 45deg;
     }
 
-    &--a {
-      top: 30%;
-      left: 24%;
+    &--music {
+      top: 27.8%;
+      left: 58.9%;
+      border-color: var(--color-primary);
     }
 
-    &--b {
-      top: 66%;
-      left: 68%;
+    &--yoga {
+      --pin-delay: 120ms;
+
+      top: 13%;
+      left: 83.9%;
     }
 
-    &--c {
-      top: 76%;
-      left: 20%;
+    &--place {
+      --pin-delay: 180ms;
+
+      top: 42.6%;
+      left: 78.6%;
     }
+  }
+
+  // ── Teacher cards ──
+  &__cards {
+    position: absolute;
+    inset-inline: clamp(var(--space-md), 5.7cqw, var(--space-xl));
+    bottom: clamp(var(--space-md), 5.7cqw, var(--space-xl));
+    display: flex;
+    flex-direction: column;
+    gap: clamp(var(--space-xs), 2.8cqw, var(--space-md));
   }
 
   &__card {
-    position: absolute;
     display: flex;
     align-items: center;
-    gap: clamp(6px, 2.5cqw, 12px);
-    max-width: min(64cqw, 100%);
-    padding: clamp(5px, 2.08cqw, 10px) clamp(10px, 3.75cqw, 18px) clamp(5px, 2.08cqw, 10px)
-      clamp(5px, 2.08cqw, 10px);
+    gap: clamp(var(--space-xs), 2.8cqw, var(--space-md));
+    min-width: 0;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-lg);
     background: var(--color-white);
-    box-shadow: var(--shadow-lg);
+    color: var(--color-text);
+    text-align: left;
+    box-shadow: var(--shadow-rest);
     will-change: transform;
-    animation: float 6s ease-in-out infinite;
+    animation:
+      card-rise 460ms var(--ease-emphasized) var(--card-delay, 180ms) both,
+      float 6s ease-in-out var(--float-delay, 1s) infinite;
 
-    > div:not(.hero-art__avatar) {
-      min-width: 0;
+    &--back {
+      align-self: flex-end;
+      width: min(100%, 64cqw);
+      padding: clamp(var(--space-xs), 2.8cqw, var(--space-md));
+
+      --cp-summary-avatar: clamp(2.25rem, 10cqw, 3.5rem);
     }
 
-    strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: clamp(0.68rem, 3.16cqw, 0.95rem);
-      font-weight: 600;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    &--front {
+      --card-delay: 240ms;
+      --float-delay: -2s;
 
-    span {
-      display: block;
-      margin-top: clamp(1px, 0.42cqw, 2px);
-      font-size: clamp(0.6rem, 2.6cqw, 0.78rem);
-      line-height: 1.2;
-      color: var(--color-muted);
-      white-space: nowrap;
-    }
+      justify-content: space-between;
+      width: min(100%, 70cqw);
+      padding: clamp(var(--space-sm), 4.3cqw, var(--space-lg));
+      border-color: var(--color-primary);
+      font: inherit;
 
-    &--top {
-      top: 9%;
-      right: -6%;
-    }
+      --cp-summary-avatar: clamp(2.5rem, 11.4cqw, 4rem);
+      --cp-summary-name: clamp(var(--text-md), 3.9cqw, 1.375rem);
 
-    &--mid {
-      top: 46%;
-      left: -9%;
-      animation-delay: -2s;
-    }
+      app-custom-teacher-summary {
+        flex: 1;
+      }
+      cursor: pointer;
+      transition:
+        box-shadow var(--dur-fast) var(--ease),
+        border-color var(--dur-fast) var(--ease);
 
-    &--bottom {
-      bottom: 8%;
-      right: -4%;
-      animation-delay: -4s;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          box-shadow: var(--shadow-card-hover);
+
+          .hero-map__arrow {
+            transform: translateX(0.1875rem);
+          }
+        }
+      }
     }
   }
 
-  &__avatar {
-    width: clamp(26px, 9.16cqw, 44px);
-    height: clamp(26px, 9.16cqw, 44px);
-    border-radius: 50%;
-    overflow: hidden;
+  &__arrow {
     flex-shrink: 0;
+    width: var(--icon-size-lg);
+    height: var(--icon-size-lg);
+    color: var(--color-primary);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+}
+
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// `translate` (not `transform`) so the float can run on top of card-rise without fighting it.
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.375rem;
   }
 }
 
 @keyframes pulse {
-  0% {
-    transform: scale3d(1, 1, 1);
-    opacity: 0.4;
+  from {
+    transform: scale(1);
+    opacity: 0.35;
   }
-  100% {
-    transform: scale3d(2.4, 2.4, 1);
+  to {
+    transform: scale(2.4);
     opacity: 0;
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
+@keyframes route-in {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: translate3d(0, -8px, 0);
+  to {
+    opacity: 1;
   }
 }
 
-@media (max-width: 1200px) {
-  .hero-art__card--top {
-    right: -2%;
-  }
-
-  .hero-art__card--mid {
-    left: -3%;
-  }
-
-  .hero-art__card--bottom {
-    right: 0;
+@keyframes route-march {
+  to {
+    stroke-dashoffset: -24;
   }
 }

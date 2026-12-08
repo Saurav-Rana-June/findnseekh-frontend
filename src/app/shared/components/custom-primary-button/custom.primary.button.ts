@@ -9,6 +9,10 @@ export type CustomButtonVariant =
   | 'cream'
   | 'secondary'
   | 'danger'
+  /** Text-only action (e.g. "Browse all teachers →"); keeps the control height as touch target. */
+  | 'link'
+  /** Transparent outline for dark / brand surfaces (e.g. secondary CTA on the green band). */
+  | 'outline-light'
   | 'custom';
 
 export type CustomButtonSize = 'sm' | 'md' | 'lg';
@@ -334,7 +338,36 @@ export type CustomButtonIcon = 'none' | 'search' | 'arrow-right' | 'arrow-left' 
       --_hover-bg: #b91c1c;
     }
 
+    .cp-btn[data-variant='link'] {
+      --_bg: transparent;
+      --_color: var(--color-primary, #174e38);
+      --_hover-bg: transparent;
+      --_px: 0;
+      --_gap: var(--space-2xs, 0.25rem);
+      text-underline-offset: 0.25em;
+    }
+
+    .cp-btn[data-variant='outline-light'] {
+      --_bg: transparent;
+      --_border: color-mix(in srgb, var(--color-cream, #f8f8f2) 45%, transparent);
+      --_color: var(--color-cream, #f8f8f2);
+      --_hover-bg: var(--color-primary-hover, #123e2d);
+      --_hover-border: var(--color-cream, #f8f8f2);
+    }
+
+    .cp-btn[data-variant='link'] .cp-btn__icon {
+      transition: transform var(--dur-fast, 150ms) var(--ease, ease);
+    }
+
     @media (hover: hover) and (pointer: fine) {
+      .cp-btn[data-variant='link']:hover:not(.is-disabled) {
+        text-decoration: underline;
+      }
+
+      .cp-btn[data-variant='link']:hover:not(.is-disabled) .cp-btn__icon {
+        transform: translateX(0.1875rem);
+      }
+
       .cp-btn:hover:not(.is-disabled) {
         background: var(--cp-btn-hover-bg, var(--_hover-bg));
         color: var(--cp-btn-hover-color, var(--_hover-color));
@@ -344,7 +377,11 @@ export type CustomButtonIcon = 'none' | 'search' | 'arrow-right' | 'arrow-left' 
     }
 
     .cp-btn:active:not(.is-disabled) {
-      transform: translateY(1px);
+      transform: scale(0.97);
+    }
+
+    .cp-btn[data-variant='link']:active:not(.is-disabled) {
+      transform: none;
     }
 
     .cp-btn.is-disabled {

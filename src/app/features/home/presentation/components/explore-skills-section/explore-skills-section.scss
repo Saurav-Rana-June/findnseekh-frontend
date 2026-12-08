@@ -1,10 +1,7 @@
-.section--white {
-  background: var(--color-white);
-}
-
-.grid {
+.skills-grid {
   display: grid;
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
 
   > li {
     display: flex;
@@ -15,26 +12,16 @@
       flex: 1;
     }
   }
-
-  &--cats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 1020px) {
-  .grid--cats {
+  .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 639px) {
-  .section-lead {
-    font-size: var(--text-lead);
-  }
-}
-
 @media (max-width: 560px) {
-  .grid--cats {
-    gap: 14px;
+  .skills-grid {
+    gap: var(--space-sm);
   }
 }

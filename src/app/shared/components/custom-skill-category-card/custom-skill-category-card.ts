@@ -21,10 +21,12 @@ export interface SkillCategoryCardData {
   readonly id: SkillCategoryIcon;
   readonly title: string;
   readonly description: string;
+  /** Optional cover photo; when absent the card renders the category icon art. */
+  readonly imageUrl?: string;
 }
 
 /**
- * Reusable skill / category discovery card with icon art, title, and description.
+ * Reusable skill / category discovery card: 4:3 media (photo or icon art), title, description and arrow.
  * Used on home Explore Skills and anywhere categories are browsed.
  */
 @Component({

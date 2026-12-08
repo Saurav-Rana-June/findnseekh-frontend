@@ -1,4 +1,13 @@
-<article class="t-card">
+<article class="t-card" [attr.data-layout]="layout()">
+  @if (layout() === 'media') {
+  <!-- Media layout: 4:3 portrait area with the mode badge pinned top-left -->
+  <div class="t-card__media">
+    <app-teacher-avatar class="t-card__media-avatar" [spec]="teacher().avatar" />
+    @if (showMode() && modeLabel(); as mode) {
+    <span class="t-card__media-pill">{{ mode }}</span>
+    }
+  </div>
+  } @else {
   <!-- Brand Header Banner with Radial Pattern & Floating Mode Badge (Ref: Teacher Profile Hero) -->
   <div class="t-card__banner" aria-hidden="true">
     <div class="t-card__banner-pattern"></div>
@@ -33,27 +42,24 @@
     </div>
     }
   </div>
+  }
 
   <!-- Content Body -->
   <div class="t-card__body">
+    @if (layout() === 'profile') {
     <!-- Circular Avatar overlapping Banner (Ref: Teacher Profile Hero) -->
     <div class="t-card__avatar-wrap" aria-hidden="true">
       <div class="t-card__avatar-frame">
         <app-teacher-avatar [spec]="teacher().avatar" />
       </div>
     </div>
+    }
     <header class="t-card__head">
       <div class="t-card__title-block">
         <div class="t-card__name-wrapper">
           <h3 class="t-card__name" [title]="teacher().name">{{ teacher().name }}</h3>
           @if (teacher().verified) {
-          <span class="t-card__verified" title="Verified Teacher">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" stroke="#174e38" stroke-width="2" fill="#eef4f0" />
-              <path d="m8.5 12 2.5 2.5 4.5-5" stroke="#174e38" stroke-width="2.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </span>
+          <app-custom-verified-badge class="t-card__verified" size="md" />
           }
         </div>
 
@@ -73,7 +79,9 @@
             points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
         <span class="t-card__rating-val">{{ rating.value.toFixed(1) }}</span>
+        @if (layout() === 'profile') {
         <span class="t-card__rating-count">({{ rating.count }})</span>
+        }
       </div>
       }
     </header>
@@ -133,9 +141,10 @@
       </div>
       }
 
-      <app-custom-primary-button class="t-card__cta" variant="outline" size="md" shape="pill" trailingIcon="arrow-right"
+      <app-custom-primary-button class="t-card__cta" [variant]="layout() === 'media' ? 'link' : 'outline'" size="md"
+        shape="pill" trailingIcon="arrow-right"
         [label]="primaryCtaLabel()" [srOnlyLabel]="' for ' + teacher().name"
-        [fullWidth]="!showPrice() || !teacher().hourlyRate" (clicked)="onViewProfile()" />
+        [fullWidth]="layout() === 'profile' && (!showPrice() || !teacher().hourlyRate)" (clicked)="onViewProfile()" />
     </div>
   </div>
 </article>

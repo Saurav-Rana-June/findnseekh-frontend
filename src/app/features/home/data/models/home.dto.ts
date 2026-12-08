@@ -161,24 +161,24 @@ export function toFeaturedTeacher(dto: TeacherCardDto, index: number): FeaturedT
   };
 }
 
-const DEFAULT_STEPS: readonly HowItWorksStep[] = [
+export const DEFAULT_STEPS: readonly HowItWorksStep[] = [
   {
     stepNumber: 1,
     icon: 'discover',
-    title: 'Discover',
-    description: 'Search for the skill you want to learn in your city.',
+    title: 'Search',
+    description: 'By skill and city to see who teaches in your neighbourhood or online.',
   },
   {
     stepNumber: 2,
     icon: 'explore',
-    title: 'Explore',
-    description: 'Browse teachers and their profiles to compare experience.',
+    title: 'Compare',
+    description: 'Experience, teaching mode and hourly rate side by side before reaching out.',
   },
   {
     stepNumber: 3,
     icon: 'connect',
-    title: 'Connect',
-    description: 'Find the right teacher and start learning.',
+    title: 'Enquire',
+    description: 'Send an enquiry directly to the teacher and arrange a trial class.',
   },
 ];
 

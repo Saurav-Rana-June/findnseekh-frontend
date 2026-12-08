@@ -1,23 +1,7 @@
-.section--cream {
-  background: var(--color-cream);
-  border-block: 1px solid var(--color-border);
-}
-
-.section-head--row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  max-width: none;
-}
-
-.grid {
+.teachers-grid {
   display: grid;
-  gap: 24px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
 
   > li {
     display: flex;
@@ -28,80 +12,36 @@
       flex: 1;
     }
   }
-
-  &--teachers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 56px 20px;
+  gap: var(--space-xs);
+  padding: var(--space-3xl) var(--space-lg);
   border: 1.5px dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
+  background: var(--color-white);
   text-align: center;
   color: var(--color-muted);
 
-  svg {
+  &__icon {
+    width: 2.25rem;
+    height: 2.25rem;
     color: var(--color-primary-300);
   }
 }
 
-.sample-note {
-  margin-top: 28px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--color-muted);
-}
-
-.section-foot__browse {
-  display: none;
-}
-
-@media (max-width: 639px) {
-  .section-lead {
-    font-size: var(--text-lead);
-  }
-
-  .section-head__browse--desktop {
-    display: none;
-  }
-
-  .section-foot__browse {
-    display: flex;
-    justify-content: center;
-    margin-top: 18px;
-  }
-
-  :host ::ng-deep .section-foot__browse app-custom-primary-button {
-    --cp-btn-min-height: var(--control-height-md);
-    --cp-btn-padding-x: var(--control-padding-x-md);
-    --cp-btn-font-size: var(--control-font-md);
-    --cp-btn-gap: var(--control-gap);
-  }
-
-  :host ::ng-deep .section-foot__browse .cp-btn {
-    width: auto;
-  }
-
-  :host ::ng-deep .section-foot__browse .cp-btn__icon {
-    width: var(--icon-size-md);
-    height: var(--icon-size-md);
-  }
-}
-
 @media (max-width: 1020px) {
-  .grid--teachers {
+  .teachers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .grid--teachers {
+@media (max-width: 639px) {
+  .teachers-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-md);
   }
 }

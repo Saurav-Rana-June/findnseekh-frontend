@@ -2,15 +2,17 @@
   [popularSkills]="store.popularSkills()"
   [locationOptions]="store.locationOptions()"
   [skillOptions]="store.skillOptions()"
-  [heroAvatars]="store.heroAvatars()"
+  [heroTeachers]="store.heroTeachers()"
   [initialQuery]="store.searchQuery()"
   (searchSubmitted)="onSearchSubmitted($event)"
   (popularSkillSelected)="onPopularSkillSelected($event)"
+  (teacherSelected)="onViewProfileClicked($event)"
 />
 
 <app-explore-skills-section
   [categories]="store.categories()"
   (categorySelected)="onCategorySelected($event)"
+  (browseAllClicked)="onBrowseAllClicked()"
 />
 
 <app-featured-teachers-section
@@ -20,8 +22,8 @@
   (viewProfileClicked)="onViewProfileClicked($event)"
 />
 
-<app-how-it-works-section [steps]="store.steps()" />
+<app-how-it-works-section [steps]="store.steps()" [previewTeachers]="store.heroTeachers()" />
 
 @if (!authStore.isTeacher()) {
-  <app-become-teacher-cta />
+  <app-become-teacher-cta [previewTeacher]="store.listingPreviewTeacher()" />
 }

@@ -1,20 +1,20 @@
-<section id="skills" class="section section--white" aria-labelledby="skills-title">
+<section id="skills" class="section section--white section--bordered" aria-labelledby="skills-title">
   <div class="page-container">
-    <div class="section-head section-head--center">
-      <h2 id="skills-title" class="section-title">Explore Skills</h2>
-      <p class="section-lead">
-        Discover something new and learn from people who are passionate about what they teach.
-      </p>
+    <div class="section-head section-head--row">
+      <div>
+        <h2 id="skills-title" class="section-title">Explore skills</h2>
+        <p class="section-lead">Pick a category to compare teachers in your area.</p>
+      </div>
+
+      <app-custom-primary-button variant="link" trailingIcon="arrow-right" label="See all categories"
+        (clicked)="browseAllClicked.emit()" />
     </div>
 
-    <ul class="grid grid--cats">
+    <ul class="skills-grid">
       @for (category of categories(); track category.id) {
-        <li>
-          <app-custom-skill-category-card
-            [category]="category"
-            (clicked)="categorySelected.emit($event)"
-          />
-        </li>
+      <li>
+        <app-custom-skill-category-card [category]="category" (clicked)="categorySelected.emit($event)" />
+      </li>
       }
     </ul>
   </div>

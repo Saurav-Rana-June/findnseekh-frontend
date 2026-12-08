@@ -1,64 +1,39 @@
-<section id="become-a-teacher" class="section section--become-teacher" aria-labelledby="cta-title">
-  <div class="page-container">
-    <div class="cta">
-      <!-- Background decorative rings & constellation aura -->
-      <div class="cta__bg-glow" aria-hidden="true"></div>
+<section id="become-a-teacher" class="section section--brand" aria-labelledby="cta-title">
+  <div class="page-container cta">
+    <div class="cta__copy">
+      <h2 id="cta-title" class="section-title cta__title">Teach what you know, in your neighbourhood.</h2>
+      <p class="cta__lead">
+        Create a free listing, choose online, in person or both, and receive enquiries from learners nearby.
+      </p>
 
-      <svg class="cta__mark" viewBox="0 0 240 240" aria-hidden="true">
-        <circle cx="120" cy="120" r="115" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
-        <circle cx="120" cy="120" r="90" fill="none" stroke="currentColor" stroke-width="1.5" />
-        <circle cx="120" cy="120" r="62" fill="none" stroke="currentColor" stroke-width="1.5" />
-        <circle cx="120" cy="120" r="34" fill="currentColor" opacity="0.3" />
-        <circle cx="120" cy="120" r="12" fill="currentColor" opacity="0.8" />
-      </svg>
-
-      <div class="cta__copy">
-        <span class="cta__badge" aria-hidden="true">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-          Teach on FindnSeekh
-        </span>
-
-        <h2 id="cta-title">Share Your Skills. Inspire Someone.</h2>
-        <p>
-          Are you passionate about teaching? Join FindnSeekh to connect with motivated learners in your neighborhood or online.
-        </p>
-
-        <!-- Value chips / checklist -->
-        <ul class="cta__features" aria-label="Teacher benefits">
-          <li class="cta__feature-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-            <span>Free to join</span>
-          </li>
-          <li class="cta__feature-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-            <span>Set your own schedule</span>
-          </li>
-          <li class="cta__feature-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
-            <span>Direct student enquiries</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="cta__action-wrap">
-        <app-custom-primary-button
-          class="cta__action"
-          variant="cream"
-          size="lg" 
-          trailingIcon="arrow-right"
-          label="Become a Teacher"
-          (clicked)="openTeacherRegister()"
-        />
-        <span class="cta__micro-note">No credit card required &bull; 2 min signup</span>
+      <div class="cta__actions">
+        <app-custom-primary-button variant="cream" size="lg" label="Create your free listing"
+          (clicked)="openTeacherRegister()" />
+        <app-custom-primary-button variant="outline-light" size="lg" label="See how it works" href="#how-it-works" />
       </div>
     </div>
+
+    @if (previewTeacher(); as teacher) {
+    <article class="listing" aria-label="Sample teacher listing">
+      <header class="listing__head">
+        <span class="listing__eyebrow">Listing preview</span>
+        @if (modeLabel(); as mode) {
+        <app-custom-status-pill variant="soft" size="sm" [label]="mode" />
+        }
+      </header>
+
+      <app-custom-teacher-summary [avatar]="teacher.avatar" [name]="teacher.name" [verified]="!!teacher.verified"
+        [accent]="teacher.specialty" />
+
+      <p class="listing__meta">{{ meta() }}</p>
+
+      <footer class="listing__foot">
+        @if (teacher.hourlyRate) {
+        <span class="listing__price">₹{{ teacher.hourlyRate }} / hour</span>
+        }
+        <span class="listing__status">Published</span>
+      </footer>
+    </article>
+    }
   </div>
 </section>

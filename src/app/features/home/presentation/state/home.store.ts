@@ -62,13 +62,15 @@ export class HomeStore {
     ];
   });
 
-  readonly heroAvatars = computed(() => {
-    const [vocal, , dancer, , yogi] = this._overview().featuredTeachers;
-    return {
-      vocal: vocal?.avatar ?? null,
-      dancer: dancer?.avatar ?? null,
-      yogi: yogi?.avatar ?? null,
-    };
+  /** Two teachers featured on the hero map card stack. */
+  readonly heroTeachers = computed<readonly FeaturedTeacher[]>(() =>
+    this._overview().featuredTeachers.slice(0, 2),
+  );
+
+  /** Sample teacher for the become-a-teacher "listing preview" card. */
+  readonly listingPreviewTeacher = computed<FeaturedTeacher | null>(() => {
+    const teachers = this._overview().featuredTeachers;
+    return teachers[2] ?? teachers[0] ?? null;
   });
 
   readonly featuredTeachers = computed<readonly FeaturedTeacher[]>(() => {

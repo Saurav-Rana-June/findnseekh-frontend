@@ -1,25 +1,70 @@
-<section id="how-it-works" class="section section--how-it-works" aria-labelledby="how-title">
+<section id="how-it-works" class="section section--white section--bordered" aria-labelledby="how-title">
   <div class="page-container">
-    <div class="section-head section-head--center">
-      <span class="eyebrow">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <path d="m10 15 5-3-5-3v6Z" />
-        </svg>
-        Simple Process
-      </span>
-      <h2 id="how-title" class="section-title">How FindnSeekh Works</h2>
-      <p class="section-lead">Three simple steps from curiosity to your first lesson.</p>
+    <div class="section-head">
+      <h2 id="how-title" class="section-title">How FindnSeekh works</h2>
+      <p class="section-lead">Three direct steps from search to your first trial class.</p>
     </div>
 
-    <div class="how-it-works__surface">
-      <ol class="steps">
-        @for (step of steps(); track step.stepNumber; let last = $last) {
-          <li class="steps__item">
-            <app-custom-how-it-works-step-tile [step]="step" [showConnector]="!last" />
-          </li>
-        }
-      </ol>
+    <div class="steps-container">
+    <!-- role="list": Safari drops list semantics when list-style is removed. -->
+    <ol class="steps" role="list">
+      @for (step of steps(); track step.stepNumber; let last = $last) {
+      <li class="steps__item">
+        <app-custom-how-it-works-step-tile [step]="step" [showConnector]="!last">
+          <!-- Illustrative mini screens (decorative: the step title + copy carry the meaning). -->
+          <div class="preview" aria-hidden="true">
+            @switch (step.icon) {
+            @case ('discover') {
+            <div class="preview__stack">
+              <span class="preview__caption preview__secondary">Find teachers near you</span>
+              <div class="preview__box">
+                <span class="preview__field">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  {{ sampleSearch().skill }}
+                </span>
+                <span class="preview__rule"></span>
+                <span class="preview__field">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  {{ sampleSearch().city }}
+                </span>
+              </div>
+            </div>
+            <div class="preview__row">
+              <app-custom-status-pill variant="soft" size="sm" [label]="sampleSearch().results" />
+              <app-custom-status-pill variant="solid" size="sm" label="Search" />
+            </div>
+            }
+            @case ('explore') {
+            <div class="preview__stack preview__stack--center">
+              @for (teacher of previewTeachers(); track teacher.id; let first = $first) {
+              <app-custom-teacher-summary class="preview__box" [class.preview__box--active]="first" size="sm"
+                [avatar]="teacher.avatar" [name]="teacher.name" [meta]="compareMeta(teacher)">
+                <span trailing class="preview__price">{{ rateLabel(teacher) }}</span>
+              </app-custom-teacher-summary>
+              }
+            </div>
+            }
+            @case ('connect') {
+            <div class="preview__stack">
+              <span class="preview__caption preview__caption--strong">Message {{ enquiryTeacher()?.name }}</span>
+              <p class="preview__box preview__message">
+                Hi {{ enquiryFirstName() }}, I’m looking for beginner classes on weekday evenings.
+              </p>
+            </div>
+            <app-custom-status-pill class="preview__send" variant="solid" size="lg" label="Send enquiry" />
+            }
+            }
+          </div>
+        </app-custom-how-it-works-step-tile>
+      </li>
+      }
+    </ol>
     </div>
   </div>
 </section>

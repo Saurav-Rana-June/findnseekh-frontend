@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RepaintBoundaryComponent } from '../repaint-boundary/repaint-boundary';
 
+/** Identifies the step's kind; parents use it to pick the preview they project into the tile. */
 export type HowItWorksStepIcon = 'discover' | 'explore' | 'connect';
 
 export interface HowItWorksStepTileData {
@@ -11,11 +11,11 @@ export interface HowItWorksStepTileData {
 }
 
 /**
- * Single step tile for process / how-it-works flows: icon, number badge, title, and copy.
+ * Single step tile for process / how-it-works flows: number badge + connector, an optional
+ * projected preview (`<ng-content>`), title and copy.
  */
 @Component({
   selector: 'app-custom-how-it-works-step-tile',
-  imports: [RepaintBoundaryComponent],
   templateUrl: './custom-how-it-works-step-tile.html',
   styleUrl: './custom-how-it-works-step-tile.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

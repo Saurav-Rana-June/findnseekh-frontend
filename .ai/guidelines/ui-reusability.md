@@ -47,9 +47,23 @@ Components should support configurable properties wherever relevant, including:
 - Custom child widgets or content slots.
 - Optional visibility and styling configurations.
 
+Preferred extension mechanisms, in order:
+
+1. **Variant / layout inputs** for alternative looks of the same thing (e.g. `custom-teacher-card` `layout="profile" | "media"`, `custom-primary-button` `variant="link" | "outline-light"`).
+2. **Content slots** (`<ng-content>`, `<ng-content select="[trailing]">`) when the parent owns feature-specific visuals (e.g. the how-it-works step tile's preview).
+3. **Optional data fields** with a sensible fallback (e.g. skill card `imageUrl`, falling back to icon art).
+4. **CSS custom properties** (`--cp-btn-*`, `--cp-pill-*`, `--cp-summary-*`) for per-usage sizing/colour tweaks.
+
 These properties should be implemented only when relevant to the component. Avoid unnecessarily complicating simple components.
 
 **Important:** Components must have sensible default values so they can be used without passing every customization property.
+
+## 3a. Styling Rules for Every Component
+
+- **No hardcoded colours** in component `.html` / `.scss` / inline styles — no hex, `rgb()` or `rgba()`. Use the colour tokens in `src/styles/_variables.scss`; for translucency use `color-mix(in srgb, var(--token) N%, transparent)`. Missing colour → add a token first.
+- **Relative units**: sizes in `rem` via spacing / radius / density tokens. `px` only for 1px hairlines and media-query breakpoints.
+- Shared formatting logic (labels, joins, currency) lives in `shared/utils`, not duplicated in components.
+- See [responsive-pattern.md](./responsive-pattern.md) §2 for the full unit and colour rules.
 
 ## 4. Global Component Organization
 
@@ -74,8 +88,12 @@ src/app/
 │   │   ├── custom-close-outlined-button/
 │   │   ├── custom-modal/
 │   │   ├── custom-primary-button/
+│   │   ├── custom-skill-category-card/
 │   │   ├── custom-status-pill/
+│   │   ├── custom-teacher-card/
+│   │   ├── custom-teacher-summary/
 │   │   ├── custom-textfield/
+│   │   ├── custom-verified-badge/
 │   │   ├── loader/
 │   │   ├── location-permission-modal/
 │   │   ├── logo/
@@ -83,7 +101,7 @@ src/app/
 │   ├── directives/
 │   ├── models/
 │   ├── pipes/
-│   └── utils/
+│   └── utils/            # e.g. teacher-format.utils.ts (mode label, city, rate, meta join)
 │
 ├── features/
 │   ├── auth/
@@ -133,7 +151,7 @@ Before implementing any UI requirement, follow this workflow:
 6. Extend existing components where appropriate.
 7. Create new global components only when necessary.
 8. Implement the requested UI using reusable components.
-9. Verify that no unnecessary duplicate components or styles have been introduced.
+9. Verify that no unnecessary duplicate components or styles have been introduced, and that no hardcoded colours or px sizes slipped in.
 10. Ensure existing screens and components continue functioning correctly after shared component modifications.
 
 ## 8. Refactoring Existing Components

@@ -1,58 +1,45 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="page-container hero__grid">
     <div class="hero__copy">
-      <app-custom-status-pill class="hero__eyebrow" variant="soft" size="md" icon="location"
-        ariaLabel="Skill teachers, right in your neighbourhood">
-        <span class="hero__eyebrow-label hero__eyebrow-label--full" aria-hidden="true">
-          Skill teachers, right in your neighbourhood
-        </span>
-        <span class="hero__eyebrow-label hero__eyebrow-label--short" aria-hidden="true">
-          Teachers nearby
-        </span>
-      </app-custom-status-pill>
-
-      <h1 id="hero-title" class="hero__title">
-        Discover Skills. <span>Find Your Teacher.</span> Start Learning.
-      </h1>
+      <h1 id="hero-title" class="hero__title">Find a local skill teacher near you.</h1>
 
       <p class="hero__lead">
-        Explore talented teachers and instructors near you. Find the right mentor and turn your
-        interests into skills.
+        Search guitar, Kathak, yoga, coding and more. Compare real teachers by experience, teaching mode and
+        hourly rate, then send an enquiry.
       </p>
 
-      <div class="hero__search">
-        <form class="search" role="search" aria-label="Find teachers near you" (submit)="onSubmit($event)">
-          <app-combo-field fieldId="search-location" label="Location" [showLabel]="false" icon="location"
-            placeholder="City or area" autoComplete="address-level2" freeTextPrefix="Search near" [value]="location()"
-            [options]="locationOptions()" (valueChange)="location.set($event)" />
+      <form class="search" role="search" aria-label="Find teachers near you" (submit)="onSubmit($event)">
+        <app-combo-field class="search__field" fieldId="search-location" label="Location" [showLabel]="false"
+          icon="location" placeholder="City or area" autoComplete="address-level2" freeTextPrefix="Search near"
+          [value]="location()" [options]="locationOptions()" (valueChange)="location.set($event)" />
 
-          <span class="search__divider" aria-hidden="true"></span>
+        <span class="search__divider" aria-hidden="true"></span>
 
-          <app-combo-field fieldId="search-skill" label="Skill" [showLabel]="false" icon="skill"
-            placeholder="Guitar, yoga, Python..." freeTextPrefix="Search for" [value]="skill()"
-            [options]="skillOptions()" (valueChange)="skill.set($event)" />
+        <app-combo-field class="search__field" fieldId="search-skill" label="Skill" [showLabel]="false" icon="skill"
+          placeholder="Guitar, yoga, Python…" freeTextPrefix="Search for" [value]="skill()" [options]="skillOptions()"
+          (valueChange)="skill.set($event)" />
 
-          <app-custom-primary-button class="search__submit" type="submit" variant="primary" size="md"
-            leadingIcon="search" label="Find Teachers" paddingInline="20px" />
-        </form>
-      </div>
+        <app-custom-primary-button class="search__submit" type="submit" variant="primary" size="lg"
+          label="Find teachers" />
+      </form>
 
       <div class="hero__popular">
-        <span>Popular:</span>
+        <span class="hero__popular-label">Popular:</span>
         <ul>
           @for (item of popularSkills(); track item.label) {
           <li>
-            <app-custom-status-pill variant="neutral" size="md" [interactive]="true" [label]="item.label"
+            <app-custom-status-pill variant="neutral" size="lg" [interactive]="true" [label]="item.label"
               (clicked)="onPopularSkillClick(item.label)" />
           </li>
           }
         </ul>
       </div>
+
+      <p class="hero__note">Free to search. Message teachers directly.</p>
     </div>
 
     <div class="hero__art">
-      <app-hero-map-visual [vocalAvatar]="heroAvatars().vocal" [dancerAvatar]="heroAvatars().dancer"
-        [yogiAvatar]="heroAvatars().yogi" />
+      <app-hero-map-visual [teachers]="heroTeachers()" (teacherSelected)="teacherSelected.emit($event)" />
     </div>
   </div>
 </section>

@@ -12,7 +12,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  scroll-padding-top: calc(var(--nav-height) + var(--space-md));
 }
 
 html,
@@ -58,25 +58,68 @@ button {
 
 .section {
   padding-block: clamp(var(--section-padding-y-min), 9vw, var(--section-padding-y-max));
+
+  /* Background modifiers — shared by every page section (Home reference) */
+  &--white {
+    background: var(--color-white);
+  }
+
+  &--cream {
+    background: var(--color-cream);
+  }
+
+  &--tint {
+    background: var(--color-primary-50);
+  }
+
+  &--brand {
+    background: var(--color-primary);
+    color: var(--color-cream);
+  }
+
+  &--bordered {
+    border-block: 1px solid var(--color-border);
+  }
 }
 
 .section-head {
-  max-width: 640px;
+  max-width: 40rem;
   margin-bottom: clamp(var(--section-head-margin-min), 5vw, var(--section-head-margin-max));
 
   &--center {
     margin-inline: auto;
     text-align: center;
   }
+
+  /* Title + lead on the left, a single action (link / button) aligned to the baseline on the right */
+  &--row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-lg);
+    max-width: none;
+  }
 }
 
 .section-title {
   font-size: var(--text-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .section-lead {
-  margin-top: 14px;
+  margin-top: var(--space-sm);
   font-size: var(--text-lg);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* Small print under a section's content (e.g. "Sample profiles shown…") */
+.section-note {
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
@@ -87,7 +130,7 @@ button {
   }
 
   .section-lead {
-    margin-top: 10px;
+    margin-top: var(--space-xs);
     font-size: var(--text-lead);
     line-height: 1.45;
   }

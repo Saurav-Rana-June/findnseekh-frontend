@@ -1,26 +1,14 @@
-.section--how-it-works {
-  background: var(--color-white);
-  padding-block: clamp(56px, 7vw, 88px) clamp(20px, 3vw, 36px);
-}
-
-.how-it-works__surface {
-  background: linear-gradient(180deg, rgba(240, 246, 242, 0.5) 0%, rgba(248, 251, 249, 0.7) 100%);
-  border: 1px solid rgba(23, 78, 56, 0.08);
-  border-radius: var(--radius-2xl, 28px);
-  padding: clamp(32px, 4.5vw, 48px) clamp(20px, 3.5vw, 40px);
-  box-shadow: 0 4px 20px rgba(23, 78, 56, 0.03);
-  position: relative;
-  overflow: hidden;
+// The list width (not the viewport) decides rail vs columns — see the step tile.
+.steps-container {
+  container: steps / inline-size;
 }
 
 .steps {
+  --how-step-gap: var(--space-xl);
+
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--how-step-gap);
 
   &__item {
     display: flex;
@@ -28,32 +16,170 @@
 
     > * {
       flex: 1;
-      display: flex;
     }
   }
 }
 
-@media (max-width: 760px) {
-  .section--how-it-works {
-    padding-block: clamp(40px, 6vw, 60px) 16px;
+// ── Mini screen shown inside each step tile ──
+// Compact by default (rail layout); grows into an equal-height card in the column layout.
+// Uses min-height, never a fixed height, so 200% text resize can't clip it.
+.preview {
+  container: preview / inline-size;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  max-width: 26rem;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-rest);
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+
+    &--center {
+      flex: 1;
+      justify-content: center;
+    }
   }
 
-  .how-it-works__surface {
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+  &__caption {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-muted);
+
+    &--strong {
+      color: var(--color-text);
+    }
   }
 
-  .steps {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  &__box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+
+    &--active {
+      border-color: var(--color-primary);
+    }
+  }
+
+  // Teacher summaries are rows, not stacks.
+  app-custom-teacher-summary.preview__box {
+    flex-direction: row;
+    gap: var(--space-sm);
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+    font-weight: 500;
+
+    svg {
+      width: var(--icon-size-md);
+      height: var(--icon-size-md);
+      color: var(--color-primary);
+    }
+  }
+
+  &__rule {
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+  }
+
+  &__price {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__message {
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+    color: var(--color-muted);
+  }
+
+  &__send {
+    display: flex;
+  }
+
+  // Secondary cues are dropped in the compact (rail) layout.
+  &__secondary {
+    display: none;
   }
 }
 
-@media (max-width: 639px) {
-  .section-lead {
-    font-size: var(--text-lead);
+:host ::ng-deep .preview__send .cp-pill {
+  width: 100%;
+}
+
+// Narrow mock (small phones, 3-up columns at ~1024px): drop the avatars so names + rates fit.
+@container preview (max-width: 20rem) {
+  :host ::ng-deep .preview .cp-teacher-summary__avatar {
+    display: none;
+  }
+}
+
+@container steps (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .preview {
+    gap: var(--space-md);
+    min-height: 16.25rem;
+    max-width: none;
+    padding: var(--card-padding);
+    border-radius: var(--radius-lg);
+
+    &__stack--center {
+      gap: var(--space-md);
+    }
+
+    &__caption {
+      font-size: var(--text-sm);
+    }
+
+    &__box {
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+    }
+
+    &__field,
+    &__price {
+      font-size: var(--text-md);
+    }
+
+    &__field svg {
+      width: var(--icon-size-lg);
+      height: var(--icon-size-lg);
+    }
+
+    &__message {
+      font-size: var(--text-sm);
+    }
+
+    &__secondary {
+      display: revert;
+    }
   }
 }
