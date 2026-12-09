@@ -62,38 +62,6 @@
   }
 }
 
-// Popular skill pills: full touch-height chips, primary outline on hover.
-:host ::ng-deep .hero__popular app-custom-status-pill {
-  --cp-pill-min-height: var(--control-height-md);
-  --cp-pill-padding: 0 var(--space-lg);
-  --cp-pill-border: var(--color-border-strong);
-}
-
-// ── Search pill: location | skill | submit ──
-.search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 4.5rem;
-  padding: var(--space-xs);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-white);
-  box-shadow: var(--shadow-rest);
-
-  &__divider {
-    flex-shrink: 0;
-    width: 1px;
-    height: var(--space-xl);
-    background: var(--color-border-strong);
-  }
-
-  &__submit {
-    flex-shrink: 0;
-    align-self: stretch;
-  }
-}
-
 @media (max-width: 1020px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -113,51 +81,12 @@
     line-height: 1.06;
   }
 
-  .search {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-xs);
-    padding: var(--space-sm);
-    border-radius: var(--radius-lg);
-
-    &__divider {
-      display: none;
-    }
-
-    &__submit {
-      width: 100%;
-    }
-  }
-
-  // Each combo field becomes its own bordered row inside the stacked card.
-  :host ::ng-deep .search app-combo-field .field {
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
-
-    &:hover,
-    &:focus-within {
-      background: var(--color-white);
-      border-color: var(--color-primary);
-    }
-  }
-
-  :host ::ng-deep .search__submit {
-    --cp-btn-min-height: var(--control-height-md);
-    --cp-btn-padding-x: var(--control-padding-x-md);
-    --cp-btn-font-size: var(--control-font-md);
-  }
-
   .hero__note {
     margin-top: calc(var(--space-xs) * -1);
   }
 }
 
 @media (max-width: 639px) {
-  :host ::ng-deep .hero__popular app-custom-status-pill {
-    --cp-pill-min-height: var(--control-height-sm);
-    --cp-pill-padding: var(--pill-padding-lg);
-  }
-
   .hero__popular-label,
   .hero__note {
     font-size: var(--text-sm);

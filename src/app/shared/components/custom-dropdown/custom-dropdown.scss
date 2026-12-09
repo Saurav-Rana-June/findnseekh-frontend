@@ -51,12 +51,13 @@
   justify-content: space-between;
   gap: 8px;
   background: var(--color-white, #ffffff);
-  border: 1.5px solid var(--color-border, #e5e7eb);
+  border: 1.5px solid var(--dropdown-trigger-border, var(--color-border));
   border-radius: var(--radius-pill, 999px);
-  padding: var(--combo-field-padding-block) var(--control-padding-x-sm);
+  padding: var(--combo-field-padding-block) var(--dropdown-trigger-padding-x, var(--control-padding-x-sm));
   font-family: inherit;
-  font-size: var(--control-font-sm);
-  min-height: var(--control-height-sm);
+  font-size: var(--dropdown-trigger-font-size, var(--control-font-sm));
+  /* Hooks let a toolbar match its sibling controls (e.g. --control-height-md). */
+  min-height: var(--dropdown-trigger-min-height, var(--control-height-sm));
   font-weight: 500;
   color: var(--color-text-primary, #1f2937);
   cursor: pointer;

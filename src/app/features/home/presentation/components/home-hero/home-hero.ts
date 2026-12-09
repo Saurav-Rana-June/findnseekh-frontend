@@ -1,9 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
-import {
-  ComboFieldComponent,
-  ComboOption,
-} from '../../../../../shared/components/combo-field/combo-field';
-import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
+import { ComboOption } from '../../../../../shared/components/combo-field/combo-field';
+import { CustomSearchBar } from '../../../../../shared/components/custom-search-bar/custom-search-bar';
 import { CustomStatusPill } from '../../../../../shared/components/custom-status-pill/custom.status.pill';
 import {
   FeaturedTeacher,
@@ -14,7 +11,7 @@ import { HeroMapVisual } from '../hero-map-visual/hero-map-visual';
 
 @Component({
   selector: 'app-home-hero',
-  imports: [ComboFieldComponent, CustomPrimaryButton, CustomStatusPill, HeroMapVisual],
+  imports: [CustomSearchBar, CustomStatusPill, HeroMapVisual],
   templateUrl: './home-hero.html',
   styleUrl: './home-hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,14 +36,6 @@ export class HomeHero {
       const query = this.initialQuery();
       this.location.set(query.location);
       this.skill.set(query.skill);
-    });
-  }
-
-  protected onSubmit(event: Event): void {
-    event.preventDefault();
-    this.searchSubmitted.emit({
-      location: this.location(),
-      skill: this.skill(),
     });
   }
 

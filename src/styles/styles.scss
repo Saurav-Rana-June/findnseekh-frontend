@@ -116,6 +116,46 @@ button {
   text-wrap: pretty;
 }
 
+/* Card grids (Home + teacher list). Collapse: --3 → 3/2/1, --4 → 4/2/2. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--card-grid-cols, 3), minmax(0, 1fr));
+  gap: var(--card-grid-gap, var(--space-lg));
+
+  > * {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // Cards wrapped in <li> stretch to the row height.
+  > li > * {
+    flex: 1;
+  }
+
+  &--4 {
+    --card-grid-cols: 4;
+  }
+
+  @media (max-width: 1020px) {
+    --card-grid-cols: 2;
+  }
+
+  @media (max-width: 639px) {
+    --card-grid-gap: var(--space-md);
+
+    &--3 {
+      --card-grid-cols: 1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    &--4 {
+      --card-grid-gap: var(--space-sm);
+    }
+  }
+}
+
 /* Small print under a section's content (e.g. "Sample profiles shown…") */
 .section-note {
   margin-top: var(--space-lg);

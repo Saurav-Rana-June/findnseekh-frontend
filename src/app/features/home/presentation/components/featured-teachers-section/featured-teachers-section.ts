@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { CustomEmptyState } from '../../../../../shared/components/custom-empty-state/custom-empty-state';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
 import { CustomTeacherCard } from '../../../../../shared/components/custom-teacher-card/custom-teacher-card';
 import { FeaturedTeacher } from '../../../domain/entities/home.entity';
 
 @Component({
   selector: 'app-featured-teachers-section',
-  imports: [CustomTeacherCard, CustomPrimaryButton],
+  imports: [CustomTeacherCard, CustomPrimaryButton, CustomEmptyState],
   templateUrl: './featured-teachers-section.html',
   styleUrl: './featured-teachers-section.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,234 +1,116 @@
-<div class="teachers-page">
-  <!-- Hero Section -->
-  <header class="teachers-hero" aria-labelledby="teachers-hero-title">
-    <div class="page-container">
-      <!-- Breadcrumb Navigation -->
-      <app-custom-breadcrumb [items]="breadcrumbs" />
+<!-- Search + category header (cream) -->
+<section class="section section--cream section--bordered list-head" aria-labelledby="teachers-title">
+  <div class="page-container">
+    <app-custom-breadcrumb [items]="breadcrumbs" />
 
-      <div class="teachers-hero__content">
-        <h1 id="teachers-hero-title" class="teachers-hero__title">
-          Find your perfect <span>skill teacher</span>
-        </h1>
+    <div class="list-head__content">
+      <div>
+        <h1 id="teachers-title" class="section-title">Find your perfect skill teacher</h1>
+        <p class="section-lead">Learn one-on-one from local teachers and online mentors across India.</p>
+      </div>
 
-        <p class="teachers-hero__lead">
-          Learn one-on-one from local teachers and online mentors.
-        </p>
+      <app-custom-search-bar class="list-head__search" idPrefix="teachers-search" [(location)]="localLocation"
+        [(skill)]="localSkill" [locationOptions]="store.locationOptions()" [skillOptions]="store.skillOptions()"
+        (submitted)="onSearchSubmit()" />
 
-        <!-- Search Section matching HomePage -->
-        <div class="hero__search">
-          <form class="search" role="search" aria-label="Find teachers near you" (submit)="onSearchSubmit($event)">
-            <app-combo-field
-              fieldId="search-location"
-              label="Location"
-              [showLabel]="false"
-              icon="location"
-              placeholder="Select Area"
-              autoComplete="address-level2"
-              freeTextPrefix="Search near"
-              [value]="localLocation()"
-              [options]="store.locationOptions()"
-              (valueChange)="localLocation.set($event)"
-            />
-
-            <span class="search__divider" aria-hidden="true"></span>
-
-            <app-combo-field
-              fieldId="search-skill"
-              label="Skill"
-              [showLabel]="false"
-              icon="skill"
-              placeholder="Select Skill"
-              freeTextPrefix="Search for"
-              [value]="localSkill()"
-              [options]="store.skillOptions()"
-              (valueChange)="localSkill.set($event)"
-            />
-
-            <app-custom-primary-button
-              class="search__submit"
-              type="submit"
-              variant="primary"
-              size="lg"
-              leadingIcon="search"
-              label="Find Teachers"
-              paddingInline="26px"
-            />
-          </form>
-        </div>
-
-        <!-- Category Pills Strip using reusable CustomStatusPill -->
-        <nav class="categories-strip" aria-label="Filter by category">
-          @for (cat of store.categories; track cat.id) {
-            <app-custom-status-pill
-              [variant]="store.selectedCategory() === cat.id ? 'solid' : 'surface'"
-              size="md"
-              [interactive]="true"
-              [label]="cat.label"
-              (clicked)="onCategorySelect(cat.id)"
-            />
-          }
-        </nav>
+      <div class="list-head__chips" role="group" aria-label="Filter by category">
+        @for (cat of store.categories; track cat.id) {
+        <app-custom-status-pill size="xl" [variant]="store.selectedCategory() === cat.id ? 'solid' : 'neutral'"
+          [interactive]="true" [active]="store.selectedCategory() === cat.id" [label]="cat.label"
+          (clicked)="onCategorySelect(cat.id)" />
+        }
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- Main Content & Results -->
-  <main class="page-container teachers-main">
-    <!-- Toolbar Section -->
-    <section class="toolbar-section" aria-label="Filter and sort results">
-      <div class="toolbar-section__left">
-        <p class="teachers-count">
-          <strong class="teachers-count__number">{{ store.totalCount() }}</strong>
-          <span class="teachers-count__label">teachers</span>
-        </p>
-      </div>
+<!-- Results (sage tint) -->
+<section class="section section--tint results" aria-label="Teachers">
+  <div class="page-container">
+    <div class="toolbar">
+      <p class="toolbar__count">
+        <strong>{{ store.totalCount() }}</strong> teachers available
+      </p>
 
-      <div class="toolbar-section__right">
-        <!-- Teaching Mode Capsule -->
-        <div class="mode-capsule" role="group" aria-label="Filter by teaching mode">
+      <div class="toolbar__actions">
+        <div class="segmented" role="group" aria-label="Teaching mode">
           @for (m of modeOptions; track m.id) {
-            <button
-              type="button"
-              class="mode-capsule__btn"
-              [class.mode-capsule__btn--active]="store.selectedMode() === m.id"
-              (click)="onModeSelect(m.id)"
-            >
-              {{ m.label }}
-            </button>
+          <button type="button" class="segmented__btn" [class.is-active]="store.selectedMode() === m.id"
+            [attr.aria-pressed]="store.selectedMode() === m.id" (click)="onModeSelect(m.id)">
+            {{ m.label }}
+          </button>
           }
         </div>
 
-        <!-- Filters Outline Button -->
-        <button
-          type="button"
-          class="toolbar-filter-btn"
-          [class.toolbar-filter-btn--active]="showFilterDrawer()"
-          (click)="toggleFilterDrawer()"
-          aria-label="Filter options"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" x2="20" y1="21" y2="21" />
-            <line x1="4" x2="20" y1="3" y2="3" />
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <circle cx="8" cy="12" r="3" />
-            <circle cx="16" cy="3" r="3" />
-            <circle cx="12" cy="21" r="3" />
+        <button type="button" class="toolbar__filters" [class.is-active]="showFilterDrawer()"
+          [attr.aria-expanded]="showFilterDrawer()" (click)="toggleFilterDrawer()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+            <circle cx="16" cy="6" r="2" />
+            <circle cx="10" cy="12" r="2" />
+            <circle cx="18" cy="18" r="2" />
           </svg>
           <span>Filters</span>
           @if (store.activeFilterCount() > 0) {
-            <span class="filter-count-badge">{{ store.activeFilterCount() }}</span>
+          <span class="toolbar__badge">{{ store.activeFilterCount() }}</span>
           }
         </button>
 
-        <!-- Sort Dropdown using CustomDropdown -->
-        <app-custom-dropdown
-          ariaLabel="Sort teachers"
-          [options]="sortOptions"
-          [value]="store.sortBy()"
-          align="right"
-          minWidth="205px"
-          (valueChange)="onSortChange($event)"
-        />
+        <app-custom-dropdown class="toolbar__sort" ariaLabel="Sort teachers" [options]="sortOptions"
+          [value]="store.sortBy()" align="right" minWidth="12.75rem" (valueChange)="onSortChange($event)" />
       </div>
-    </section>
+    </div>
 
-    <!-- Expanded Filter Drawer (When Filters button is clicked or filters active) -->
     @if (showFilterDrawer() || store.hasActiveFilters()) {
-      <div class="filters-drawer">
-        <div class="filters-drawer__row">
-          <div class="filters-drawer__group">
-            <app-custom-dropdown
-              label="Minimum Experience:"
-              ariaLabel="Minimum experience filter"
-              [options]="experienceOptions"
-              [value]="store.selectedExperience()"
-              align="left"
-              minWidth="195px"
-              (valueChange)="onExperienceChange($event)"
-            />
-          </div>
+    <div class="filters">
+      <app-custom-dropdown label="Minimum experience:" ariaLabel="Minimum experience filter"
+        [options]="experienceOptions" [value]="store.selectedExperience()" align="left" minWidth="12rem"
+        (valueChange)="onExperienceChange($event)" />
 
-          @if (store.hasActiveFilters()) {
-            <div class="active-chips">
-              @if (store.searchQuery()) {
-                <span class="active-chip">
-                  "{{ store.searchQuery() }}"
-                  <button type="button" (click)="onClearSkill()" aria-label="Remove skill filter">×</button>
-                </span>
-              }
-              @if (store.locationQuery()) {
-                <span class="active-chip">
-                  📍 {{ store.locationQuery() }}
-                  <button type="button" (click)="onClearLocation()" aria-label="Remove location filter">×</button>
-                </span>
-              }
-              @if (store.selectedCategory() !== 'all') {
-                <span class="active-chip">
-                  Category: {{ store.selectedCategory() }}
-                  <button type="button" (click)="onCategorySelect('all')" aria-label="Reset category">×</button>
-                </span>
-              }
-              @if (store.selectedMode() !== 'all') {
-                <span class="active-chip">
-                  Mode: {{ store.selectedMode() }}
-                  <button type="button" (click)="onModeSelect('all')" aria-label="Reset mode">×</button>
-                </span>
-              }
-              <button type="button" class="reset-all-link" (click)="onResetFilters()">
-                Clear all filters
-              </button>
-            </div>
-          }
-        </div>
-      </div>
-    }
-
-    <!-- Teachers Grid -->
-    @if (displayedTeachers().length > 0) {
-      <div class="teachers-grid">
-        @for (teacher of displayedTeachers(); track teacher.id) {
-          <app-custom-teacher-card
-            [teacher]="teacher"
-            (viewProfile)="onViewTeacherProfile($event)"
-          />
+      @if (store.hasActiveFilters()) {
+      <div class="filters__chips">
+        @if (store.searchQuery()) {
+        <app-custom-status-pill size="sm" [removable]="true" removeAriaLabel="Remove skill filter"
+          [label]="'“' + store.searchQuery() + '”'" (removed)="onClearSkill()" />
         }
+        @if (store.locationQuery()) {
+        <app-custom-status-pill size="sm" icon="location" [removable]="true" removeAriaLabel="Remove location filter"
+          [label]="store.locationQuery()" (removed)="onClearLocation()" />
+        }
+        @if (activeCategoryLabel(); as category) {
+        <app-custom-status-pill size="sm" [removable]="true" removeAriaLabel="Reset category" [label]="category"
+          (removed)="onCategorySelect('all')" />
+        }
+        @if (activeModeLabel(); as mode) {
+        <app-custom-status-pill size="sm" [removable]="true" removeAriaLabel="Reset teaching mode" [label]="mode"
+          (removed)="onModeSelect('all')" />
+        }
+        <app-custom-primary-button variant="link" size="sm" label="Clear all filters" (clicked)="onResetFilters()" />
       </div>
-
-      <!-- Bottom Pagination & Disclaimer -->
-      <footer class="teachers-pagination-footer">
-        <app-custom-pagination
-          [currentPage]="currentPage()"
-          [pageSize]="pageSize()"
-          [totalItems]="store.totalCount()"
-          (pageChange)="onPageChange($event)"
-        />
-
-        <p class="sample-disclaimer">
-          Sample teachers for demonstration. Ratings and verification badges are illustrative.
-        </p>
-      </footer>
-    } @else {
-      <!-- Empty State -->
-      <div class="empty-state">
-        <div class="empty-state__icon-box">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-            <path d="M8 11h6" />
-          </svg>
-        </div>
-        <h3 class="empty-state__title">No teachers match your search</h3>
-        <p class="empty-state__desc">
-          We couldn't find any instructors matching "{{ store.searchQuery() || store.locationQuery() || 'your current filters' }}". Try checking the spelling, resetting some filters, or exploring all categories.
-        </p>
-        <app-custom-primary-button
-          variant="outline"
-          size="md"
-          shape="pill"
-          label="Reset all filters"
-          (clicked)="onResetFilters()"
-        />
-      </div>
+      }
+    </div>
     }
-  </main>
-</div>
+
+    @if (displayedTeachers().length > 0) {
+    <ul class="card-grid card-grid--3">
+      @for (teacher of displayedTeachers(); track teacher.id) {
+      <li>
+        <app-custom-teacher-card layout="media" [teacher]="teacher" (viewProfile)="onViewTeacherProfile($event)" />
+      </li>
+      }
+    </ul>
+
+    <div class="results__foot">
+      <app-custom-pagination [currentPage]="currentPage()" [pageSize]="pageSize()" [totalItems]="store.totalCount()"
+        (pageChange)="onPageChange($event)" />
+    </div>
+    } @else {
+    <app-custom-empty-state title="No teachers match your search" [description]="emptyDescription()">
+      <app-custom-primary-button action variant="outline" label="Reset all filters" (clicked)="onResetFilters()" />
+    </app-custom-empty-state>
+    }
+
+    <p class="section-note">Sample profiles shown for demonstration. Ratings are illustrative.</p>
+  </div>
+</section>

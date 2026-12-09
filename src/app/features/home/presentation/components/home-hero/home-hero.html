@@ -8,27 +8,15 @@
         hourly rate, then send an enquiry.
       </p>
 
-      <form class="search" role="search" aria-label="Find teachers near you" (submit)="onSubmit($event)">
-        <app-combo-field class="search__field" fieldId="search-location" label="Location" [showLabel]="false"
-          icon="location" placeholder="City or area" autoComplete="address-level2" freeTextPrefix="Search near"
-          [value]="location()" [options]="locationOptions()" (valueChange)="location.set($event)" />
-
-        <span class="search__divider" aria-hidden="true"></span>
-
-        <app-combo-field class="search__field" fieldId="search-skill" label="Skill" [showLabel]="false" icon="skill"
-          placeholder="Guitar, yoga, Python…" freeTextPrefix="Search for" [value]="skill()" [options]="skillOptions()"
-          (valueChange)="skill.set($event)" />
-
-        <app-custom-primary-button class="search__submit" type="submit" variant="primary" size="lg"
-          label="Find teachers" />
-      </form>
+      <app-custom-search-bar idPrefix="hero-search" [(location)]="location" [(skill)]="skill"
+        [locationOptions]="locationOptions()" [skillOptions]="skillOptions()" (submitted)="searchSubmitted.emit($event)" />
 
       <div class="hero__popular">
         <span class="hero__popular-label">Popular:</span>
         <ul>
           @for (item of popularSkills(); track item.label) {
           <li>
-            <app-custom-status-pill variant="neutral" size="lg" [interactive]="true" [label]="item.label"
+            <app-custom-status-pill variant="neutral" size="xl" [interactive]="true" [label]="item.label"
               (clicked)="onPopularSkillClick(item.label)" />
           </li>
           }

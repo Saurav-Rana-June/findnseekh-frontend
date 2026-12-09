@@ -11,7 +11,7 @@
     </div>
 
     @if (teachers().length > 0) {
-    <ul class="teachers-grid">
+    <ul class="card-grid card-grid--3">
       @for (teacher of teachers(); track teacher.id) {
       <li>
         <app-custom-teacher-card layout="media" [teacher]="teacher" (viewProfile)="viewProfileClicked.emit(teacher)" />
@@ -19,18 +19,10 @@
       }
     </ul>
     } @else {
-    <div class="empty">
-      <svg class="empty__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        aria-hidden="true">
-        <path d="m13.5 8.5-5 5" />
-        <path d="m8.5 8.5 5 5" />
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.3-4.3" />
-      </svg>
-      <h3>No teachers to show yet</h3>
-      <p>Try searching for a skill in your city.</p>
-      <app-custom-primary-button variant="outline" label="Reset filters" (clicked)="browseAllClicked.emit()" />
-    </div>
+    <app-custom-empty-state icon="search-off" title="No teachers to show yet"
+      description="Try searching for a skill in your city.">
+      <app-custom-primary-button action variant="outline" label="Reset filters" (clicked)="browseAllClicked.emit()" />
+    </app-custom-empty-state>
     }
 
     <p class="section-note">Sample profiles shown for demonstration. Ratings are illustrative.</p>

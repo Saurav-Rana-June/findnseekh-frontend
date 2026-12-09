@@ -10,7 +10,7 @@
         (clicked)="browseAllClicked.emit()" />
     </div>
 
-    <ul class="skills-grid">
+    <ul class="card-grid card-grid--4">
       @for (category of categories(); track category.id) {
       <li>
         <app-custom-skill-category-card [category]="category" (clicked)="categorySelected.emit($event)" />

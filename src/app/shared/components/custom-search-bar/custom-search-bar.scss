@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 4.5rem;
+  padding: var(--space-xs);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  box-shadow: var(--shadow-rest);
+  text-align: left;
+
+  &__divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: var(--space-xl);
+    background: var(--color-border-strong);
+  }
+
+  &__submit {
+    flex-shrink: 0;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 760px) {
+  .search {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+
+    &__divider {
+      display: none;
+    }
+
+    &__submit {
+      width: 100%;
+    }
+  }
+
+  // Each combo field becomes its own bordered row inside the stacked card.
+  :host ::ng-deep app-combo-field .field {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+
+    &:hover,
+    &:focus-within {
+      background: var(--color-white);
+      border-color: var(--color-primary);
+    }
+  }
+
+  :host ::ng-deep .search__submit {
+    --cp-btn-min-height: var(--control-height-md);
+    --cp-btn-padding-x: var(--control-padding-x-md);
+    --cp-btn-font-size: var(--control-font-md);
+  }
+}

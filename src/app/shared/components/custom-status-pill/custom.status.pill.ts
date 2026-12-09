@@ -11,7 +11,8 @@ export type StatusPillVariant =
   | 'danger'
   | 'info';
 
-export type StatusPillSize = 'sm' | 'md' | 'lg';
+/** `xl` is the touch-height chip (2.75rem) used for filter / suggestion chips. */
+export type StatusPillSize = 'sm' | 'md' | 'lg' | 'xl';
 export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
 
 /**
@@ -212,6 +213,14 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
       --_ls: 0;
     }
 
+    .cp-pill[data-size='xl'] {
+      --_min-height: var(--pill-min-height-xl, 2.75rem);
+      --_padding: var(--pill-padding-xl, 0 1.5rem);
+      --_fs: var(--pill-font-xl, 0.9375rem);
+      --_fw: 500;
+      --_ls: 0;
+    }
+
     .cp-pill[data-variant='soft'] {
       --_bg: var(--color-primary-50, #eef4f0);
       --_border: var(--color-primary-100, #dce9e1);
@@ -234,6 +243,9 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
       --_bg: var(--color-primary, #174e38);
       --_border: var(--color-primary, #174e38);
       --_color: var(--color-cream, #f8f8f2);
+      --_hover-bg: var(--color-primary-hover, #123e2d);
+      --_hover-border: var(--color-primary-hover, #123e2d);
+      --_hover-color: var(--color-cream, #f8f8f2);
     }
 
     .cp-pill[data-variant='success'] {

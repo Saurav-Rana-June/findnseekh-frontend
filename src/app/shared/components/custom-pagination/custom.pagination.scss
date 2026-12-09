@@ -5,201 +5,153 @@
 
 .custom-pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-md);
   width: 100%;
-  box-sizing: border-box;
+  padding-block: var(--space-sm);
   user-select: none;
-  background: transparent;
-  border: none;
-  outline: none;
-  box-shadow: none;
-  padding: 12px 0;
-  transition: all var(--dur-normal, 200ms) ease;
 
   &--card {
-    background: var(--color-white, #ffffff);
-    border: 1px solid var(--color-border, #e5e7eb);
-    border-radius: var(--radius-md, 16px);
-    padding: 14px 22px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-rest);
   }
 
   &--inline {
-    justify-content: center;
     flex-direction: column;
-    gap: 14px;
-    padding: 8px 0;
-  }
-
-  &__info-wrap {
-    display: flex;
-    align-items: center;
+    justify-content: center;
   }
 
   &__info {
-    font-size: var(--text-sm, 0.875rem);
-    color: var(--color-muted, #6b7280);
-    margin: 0;
-    line-height: var(--leading-normal, 1.5);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
 
     strong {
-      color: var(--color-text-primary, #111827);
       font-weight: 600;
+      color: var(--color-text);
     }
   }
 
   &__controls {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-xs);
     margin-left: auto;
   }
 
   &__pages {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-xs);
   }
 
   &__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: inherit;
-    font-size: var(--text-sm, 0.875rem);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-md);
     font-weight: 500;
     line-height: 1;
-    color: var(--color-text-primary, #374151);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill, 9999px);
     cursor: pointer;
-    transition: all var(--dur-fast, 150ms) ease;
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary, #174e38);
-      outline-offset: 2px;
-    }
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
 
     &--page {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      border-radius: 50%;
-      color: #4b5563;
-
-      &:hover:not(.is-active) {
-        background: var(--color-primary-50, #eef4f0);
-        color: var(--color-primary, #174e38);
-        font-weight: 600;
-      }
+      width: var(--control-height-md);
+      height: var(--control-height-md);
+      border-color: var(--color-border-strong);
+      background: var(--color-white);
+      font-variant-numeric: tabular-nums;
 
       &.is-active {
-        background: var(--color-primary, #174e38);
-        border-color: var(--color-primary, #174e38);
-        color: #ffffff;
-        font-weight: 700;
-        box-shadow: 0 2px 6px rgba(23, 78, 56, 0.25);
+        border-color: var(--color-primary);
+        background: var(--color-primary);
+        color: var(--color-cream);
         cursor: default;
       }
     }
 
     &--nav {
-      height: 38px;
-      padding: 0 14px;
-      gap: 6px;
-      font-weight: 600;
-      color: var(--color-text-primary, #1f2937);
-      background: transparent;
-      border: 1px solid transparent;
-
-      &:hover:not(:disabled) {
-        color: var(--color-primary, #174e38);
-        background: var(--color-primary-50, #eef4f0);
-      }
+      gap: var(--space-2xs);
+      min-height: var(--control-height-md);
+      padding-inline: var(--space-xs);
 
       &:disabled {
-        color: #d1d5db;
-        background: transparent;
-        border-color: transparent;
+        color: var(--color-muted);
+        opacity: 0.55;
         cursor: not-allowed;
+      }
+    }
 
-        .custom-pagination__icon {
-          color: #d1d5db;
-        }
+    @media (hover: hover) and (pointer: fine) {
+      &--page:hover:not(.is-active) {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+
+      &--nav:hover:not(:disabled) {
+        color: var(--color-primary);
       }
     }
   }
 
   &__icon {
     flex-shrink: 0;
-    transition: transform var(--dur-fast, 150ms) ease;
+    width: var(--icon-size-md);
+    height: var(--icon-size-md);
+    transition: transform var(--dur-fast) var(--ease);
   }
 
-  &__btn--prev:hover:not(:disabled) &__icon {
-    transform: translateX(-2px);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    &__btn--prev:hover:not(:disabled) &__icon {
+      transform: translateX(-0.125rem);
+    }
 
-  &__btn--next:hover:not(:disabled) &__icon {
-    transform: translateX(2px);
+    &__btn--next:hover:not(:disabled) &__icon {
+      transform: translateX(0.125rem);
+    }
   }
 
   &__ellipsis {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 38px;
-    font-size: var(--text-sm, 0.875rem);
-    font-weight: 700;
-    color: #9ca3af;
-    letter-spacing: 0.08em;
+    width: var(--space-lg);
+    color: var(--color-muted);
+    font-weight: 600;
   }
 }
 
-/* Responsive Overrides (≤639px) */
 @media (max-width: 639px) {
   .custom-pagination {
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 0;
-
-    &__info-wrap {
-      width: 100%;
-      justify-content: center;
-    }
+    gap: var(--space-sm);
 
     &__controls {
-      width: 100%;
-      justify-content: center;
-      gap: 4px;
       margin-left: 0;
+      gap: var(--space-2xs);
     }
 
     &__pages {
-      gap: 3px;
+      gap: var(--space-2xs);
     }
 
-    &__btn {
-      &--page {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-        font-size: 0.84rem;
-      }
-
-      &--nav {
-        height: 36px;
-        padding: 0 10px;
-        font-size: 0.84rem;
-      }
-    }
-
-    &__ellipsis {
-      width: 20px;
-      height: 36px;
+    // Icons alone carry prev/next on phones; the buttons keep their aria-labels.
+    &__nav-label {
+      display: none;
     }
   }
 }

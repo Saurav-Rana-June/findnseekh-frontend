@@ -8,34 +8,34 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BreadcrumbItem, CustomBreadcrumb } from '../../../../../shared/components/custom-breadcrumb/custom-breadcrumb';
-import { ComboFieldComponent } from '../../../../../shared/components/combo-field/combo-field';
 import { CustomDropdown, CustomDropdownOption } from '../../../../../shared/components/custom-dropdown/custom-dropdown';
+import { CustomEmptyState } from '../../../../../shared/components/custom-empty-state/custom-empty-state';
 import { CustomPagination } from '../../../../../shared/components/custom-pagination/custom.pagination';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
+import { CustomSearchBar } from '../../../../../shared/components/custom-search-bar/custom-search-bar';
 import { CustomStatusPill } from '../../../../../shared/components/custom-status-pill/custom.status.pill';
 import {
   CustomTeacherCard,
   TeacherCardData,
   TeachingMode,
 } from '../../../../../shared/components/custom-teacher-card/custom-teacher-card';
-import { Teacher, TeacherSortOption } from '../../../domain/entities/teacher.entity';
+import { teachingModeLabel } from '../../../../../shared/utils/teacher-format.utils';
+import { TeacherSortOption } from '../../../domain/entities/teacher.entity';
 import { TeachersStore } from '../../state/teachers.store';
 
 @Component({
   selector: 'app-teacher-list-page',
   imports: [
-    FormsModule,
-    ReactiveFormsModule,
     CustomBreadcrumb,
     CustomTeacherCard,
-    ComboFieldComponent,
+    CustomSearchBar,
     CustomDropdown,
     CustomPagination,
     CustomPrimaryButton,
     CustomStatusPill,
+    CustomEmptyState,
   ],
   templateUrl: './teacher-list-page.html',
   styleUrl: './teacher-list-page.scss',
@@ -66,6 +66,21 @@ export class TeacherListPage implements OnInit {
   protected readonly displayedTeachers = computed(() => {
     const start = (this.currentPage() - 1) * this.pageSize();
     return this.store.filteredTeachers().slice(start, start + this.pageSize());
+  });
+
+  protected readonly activeCategoryLabel = computed(() => {
+    const id = this.store.selectedCategory();
+    return id === 'all' ? null : (this.store.categories.find((c) => c.id === id)?.label ?? id);
+  });
+
+  protected readonly activeModeLabel = computed(() => {
+    const mode = this.store.selectedMode();
+    return mode === 'all' ? null : teachingModeLabel(mode);
+  });
+
+  protected readonly emptyDescription = computed(() => {
+    const term = this.store.searchQuery() || this.store.locationQuery() || 'your current filters';
+    return `We couldn't find any teachers matching "${term}". Check the spelling, reset some filters, or explore all categories.`;
   });
 
   protected readonly modeOptions: readonly { readonly id: TeachingMode | 'all'; readonly label: string }[] = [
@@ -111,10 +126,7 @@ export class TeacherListPage implements OnInit {
       });
   }
 
-  protected onSearchSubmit(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-    }
+  protected onSearchSubmit(): void {
     this.currentPage.set(1);
     this.store.setSearchQuery(this.localSkill());
     this.store.setLocationQuery(this.localLocation());
@@ -139,18 +151,6 @@ export class TeacherListPage implements OnInit {
   }
 
   protected onSortChange(value: TeacherSortOption): void {
-    this.currentPage.set(1);
-    this.store.setSortBy(value);
-  }
-
-  protected onExperienceSelect(event: Event): void {
-    const value = Number((event.target as HTMLSelectElement).value);
-    this.currentPage.set(1);
-    this.store.setSelectedExperience(value);
-  }
-
-  protected onSortSelect(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value as TeacherSortOption;
     this.currentPage.set(1);
     this.store.setSortBy(value);
   }

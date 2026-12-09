@@ -1,0 +1,14 @@
+<form class="search" role="search" [attr.aria-label]="ariaLabel()" (submit)="onSubmit($event)">
+  <app-combo-field [fieldId]="idPrefix() + '-location'" label="Location" [showLabel]="false" icon="location"
+    [placeholder]="locationPlaceholder()" autoComplete="address-level2" freeTextPrefix="Search near"
+    [value]="location()" [options]="locationOptions()" (valueChange)="location.set($event)" />
+
+  <span class="search__divider" aria-hidden="true"></span>
+
+  <app-combo-field [fieldId]="idPrefix() + '-skill'" label="Skill" [showLabel]="false" icon="skill"
+    [placeholder]="skillPlaceholder()" freeTextPrefix="Search for" [value]="skill()" [options]="skillOptions()"
+    (valueChange)="skill.set($event)" />
+
+  <app-custom-primary-button class="search__submit" type="submit" variant="primary" size="lg"
+    [label]="submitLabel()" />
+</form>

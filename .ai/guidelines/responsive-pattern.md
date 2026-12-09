@@ -90,6 +90,10 @@ When adding a new section, pick the **smallest set** of breakpoints you need: us
 | `section-title` | `var(--text-display)`, 700, balanced; at **639px** → `var(--text-2xl)` |
 | `section-lead` | `var(--text-lg)`, muted; at **639px** → `var(--text-lead)` |
 | `section-note` | Muted `--text-sm` small print below content |
+| `card-grid card-grid--3` | Card grid 3 → 2 @1020 → 1 @639 (teacher cards) |
+| `card-grid card-grid--4` | Card grid 4 → 2 @1020, tighter gap @560 (skill cards) |
+
+Grids of cards always use `.card-grid` — do not write a per-section grid.
 
 Section `.scss` files should only contain **layout** (grids, rows) and section-specific pieces. Do **not** redefine background modifiers, `.section-title` or `.section-lead`. On the brand band, reuse `.section-title` and only override its colour.
 
@@ -109,6 +113,18 @@ Order in `home-page.html`:
 | 5 | `app-become-teacher-cta` | `section--brand`; 7fr/5fr → 1 col @1020 | CTA tokens @639; buttons full width @560 |
 
 ---
+
+## 5a. Teacher list page (second reference screen)
+
+`teacher-list-page.html` follows the same shell:
+
+| Block | Classes / components |
+|-------|----------------------|
+| Header | `section section--cream section--bordered` → breadcrumb → centred `section-title` + `section-lead` → `app-custom-search-bar` → category chips (`app-custom-status-pill size="xl"`, `solid` when selected, `neutral` otherwise) |
+| Results | `section section--tint` → toolbar (count · segmented mode control · Filters · sort dropdown) → optional filters panel (removable `sm` pills) → `card-grid card-grid--3` of `layout="media"` teacher cards → pagination → `section-note` |
+| Empty | `app-custom-empty-state` with an `[action]` reset button |
+
+Mobile (≤639px): category chips become one horizontally scrolling row bleeding to the screen edges; toolbar wraps (mode + Filters, then sort); pagination hides the Prev/Next words and keeps the icons.
 
 ## 6. Token cheat sheet
 
@@ -130,6 +146,8 @@ Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
 **Motion** — `--dur-fast` 150ms, `--dur` 260ms, `--dur-enter` 420ms, `--ease`, `--ease-emphasized`
 
 **Typography (density)** — `--text-xs … --text-3xl`, `--text-display`, `--text-hero`, `--text-lead`
+
+**Pills (density)** — `--pill-*-sm|md|lg|xl`; `xl` = touch-height chip (2.75rem → 2.25rem @639)
 
 **Controls (density)** — `--control-height-sm|md|lg`, `--control-padding-x-*`, `--control-font-*`, `--control-gap`, `--icon-size-sm|md|lg`
 
@@ -175,6 +193,11 @@ Keep **HTML** `size="lg"` or `size="md"` for desktop; mobile appearance is drive
 | `custom-how-it-works-step-tile` | Number + connector (`--how-step-gap` on parent), title + copy, **`<ng-content>` preview slot**. Rail by default; columns inside a `steps` container ≥48rem (§8a) |
 | `custom-teacher-summary` | Avatar + name + verified + accent + meta row, `sm|md|lg`, `[trailing]` slot. Used by hero cards, step previews, CTA listing preview |
 | `custom-verified-badge` | Filled seal, `currentColor`, `sm|md|lg` |
+| `custom-search-bar` | Location / skill / submit pill; stacks into a card @760. Two-way `[(location)]`, `[(skill)]`, `(submitted)`. Home hero + teacher list |
+| `custom-empty-state` | Dashed panel, icon, title, description, `[action]` slot |
+| `custom-status-pill` | Chips; `size="xl"` for filter/suggestion chips; `removable` for active-filter chips |
+| `custom-pagination` | 2.75rem page circles (active = primary), text Prev/Next (icons only @639) |
+| `custom-dropdown` | Trigger hooks: `--dropdown-trigger-min-height`, `-padding-x`, `-font-size`, `-border` to match toolbar controls |
 
 ### 8a. Sequential steps: rail on narrow, columns on wide
 
@@ -272,6 +295,10 @@ Not in `home-page.html`, but the same **639px density** idea applies (header: sm
 | Become teacher CTA | `.../become-teacher-cta/` |
 | Skill card | `shared/.../custom-skill-category-card/` |
 | Teacher card | `shared/.../custom-teacher-card/` |
+| Search bar | `shared/.../custom-search-bar/` |
+| Empty state | `shared/.../custom-empty-state/` |
+| Pagination | `shared/.../custom-pagination/` |
+| Teacher list page | `src/app/features/teachers/presentation/pages/teacher-list-page/` |
 | Teacher summary row | `shared/.../custom-teacher-summary/` |
 | Verified badge | `shared/.../custom-verified-badge/` |
 | Primary button | `shared/.../custom-primary-button/` |
