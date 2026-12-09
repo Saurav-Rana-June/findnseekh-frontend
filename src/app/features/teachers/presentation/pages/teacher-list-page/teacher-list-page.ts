@@ -14,6 +14,10 @@ import { CustomDropdown, CustomDropdownOption } from '../../../../../shared/comp
 import { CustomEmptyState } from '../../../../../shared/components/custom-empty-state/custom-empty-state';
 import { CustomPagination } from '../../../../../shared/components/custom-pagination/custom.pagination';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
+import {
+  CustomSegmentedControl,
+  SegmentedOption,
+} from '../../../../../shared/components/custom-segmented-control/custom-segmented-control';
 import { CustomSearchBar } from '../../../../../shared/components/custom-search-bar/custom-search-bar';
 import { CustomStatusPill } from '../../../../../shared/components/custom-status-pill/custom.status.pill';
 import {
@@ -36,6 +40,7 @@ import { TeachersStore } from '../../state/teachers.store';
     CustomPrimaryButton,
     CustomStatusPill,
     CustomEmptyState,
+    CustomSegmentedControl,
   ],
   templateUrl: './teacher-list-page.html',
   styleUrl: './teacher-list-page.scss',
@@ -83,10 +88,10 @@ export class TeacherListPage implements OnInit {
     return `We couldn't find any teachers matching "${term}". Check the spelling, reset some filters, or explore all categories.`;
   });
 
-  protected readonly modeOptions: readonly { readonly id: TeachingMode | 'all'; readonly label: string }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'online', label: 'Online' },
-    { id: 'offline', label: 'In person' },
+  protected readonly modeOptions: readonly SegmentedOption<TeachingMode | 'all'>[] = [
+    { value: 'all', label: 'All' },
+    { value: 'online', label: 'Online' },
+    { value: 'offline', label: 'In person' },
   ];
 
   protected readonly experienceOptions: readonly CustomDropdownOption<number>[] = [

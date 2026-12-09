@@ -4,121 +4,129 @@
 }
 
 .course-card {
-  background: var(--color-white, #ffffff);
-  border: 1px solid var(--color-border, #e4e7e0);
-  border-radius: var(--radius-md, 16px);
-  padding: 18px 20px 16px;
-  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: var(--card-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-rest);
   transition:
-    border-color var(--dur-fast, 150ms) ease,
-    box-shadow var(--dur-fast, 150ms) ease;
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      border-color: var(--color-primary-200, #bcd3c6);
-      box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
+      transform: translateY(-0.125rem);
+      border-color: var(--color-primary-200);
+      box-shadow: var(--shadow-card-hover);
     }
   }
 
   &.is-selected {
-    border-color: var(--color-primary, #174e38);
-    background: #fbfdfc;
-    box-shadow: 0 0 0 1px var(--color-primary, #174e38);
+    border-color: var(--color-primary);
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    align-self: flex-start;
   }
 
   &__top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-sm);
   }
 
   &__main {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-2xs);
     min-width: 0;
   }
 
   &__title {
-    margin: 0;
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     font-weight: 600;
-    color: var(--color-text-primary, #111827);
+    line-height: 1.3;
+    text-wrap: balance;
   }
 
   &__meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-2xs);
     font-size: var(--text-sm);
+    color: var(--color-muted);
   }
 
   &__category {
-    color: var(--color-primary, #174e38);
+    color: var(--color-primary);
     font-weight: 500;
   }
 
-  &__bullet {
-    color: #9ca3af;
-    font-size: var(--text-xs);
-  }
-
   &__level {
-    color: #4b5563;
     text-transform: capitalize;
   }
 
-  &__mode {
-    color: var(--color-muted, #6b7280);
-  }
-
-  &__badge {
-    flex-shrink: 0;
-  }
-
   &__desc {
-    margin: 12px 0 0;
-    font-size: var(--text-sm);
-    color: #374151;
-    line-height: var(--leading-normal, 1.5);
     display: -webkit-box;
+    overflow: hidden;
+    margin-top: var(--space-2xs);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    color: var(--color-muted);
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   &__footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid #f3f4f6;
+    gap: var(--space-sm);
+    margin-top: auto;
+    padding-top: var(--space-md);
+    // (the parent gap keeps it off a short description)
+    border-top: 1px solid var(--color-border);
   }
 
   &__price-amount {
     font-size: var(--text-md);
     font-weight: 600;
-    color: var(--color-primary, #174e38);
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__price-value {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  &__price-unit {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-muted);
   }
 
   &__actions-group {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    gap: var(--space-xs);
   }
 }
 
 @media (max-width: 639px) {
   .course-card {
-    padding: 14px 14px 12px;
-
     &__title {
-      font-size: var(--text-md);
+      font-size: var(--text-lg);
     }
 
     &__meta {
@@ -127,29 +135,10 @@
 
     &__desc {
       font-size: var(--text-sm);
-      line-height: var(--leading-normal, 1.45);
     }
 
-    &__footer {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    &__price {
-      min-width: 0;
-      flex: 1;
-    }
-
-    &__price-amount {
-      font-size: var(--text-sm);
-    }
-
-    &__actions-group {
-      flex-shrink: 0;
-      margin-left: auto;
-      justify-content: flex-end;
+    &__price-value {
+      font-size: var(--text-lg);
     }
   }
 }

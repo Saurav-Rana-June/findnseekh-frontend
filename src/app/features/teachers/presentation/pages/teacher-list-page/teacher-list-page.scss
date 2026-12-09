@@ -126,42 +126,6 @@
   --dropdown-trigger-border: var(--color-border-strong);
 }
 
-// ── Teaching-mode segmented control ──
-.segmented {
-  display: inline-flex;
-  padding: var(--space-2xs);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-white);
-
-  &__btn {
-    min-height: var(--control-height-sm);
-    padding-inline: var(--space-md);
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: var(--color-muted);
-    font: inherit;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      background-color var(--dur-fast) var(--ease),
-      color var(--dur-fast) var(--ease);
-
-    &.is-active {
-      background: var(--color-primary);
-      color: var(--color-cream);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not(.is-active) {
-        color: var(--color-text);
-      }
-    }
-  }
-}
-
 // ── Expanded filters ──
 .filters {
   display: flex;
@@ -239,11 +203,6 @@
   :host ::ng-deep .toolbar__sort {
     --dropdown-trigger-padding-x: var(--space-md);
     --dropdown-trigger-font-size: var(--text-sm);
-  }
-
-  .segmented__btn {
-    padding-inline: var(--space-sm);
-    font-size: var(--text-xs);
   }
 
   .filters {

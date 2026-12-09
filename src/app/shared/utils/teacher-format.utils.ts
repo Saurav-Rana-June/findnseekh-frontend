@@ -14,6 +14,12 @@ export function teachingModeLabel(mode: TeachingMode | undefined): string | null
   }
 }
 
+/** "beginner_to_intermediate" → "Beginner to intermediate" (falls back to "All levels"). */
+export function levelLabel(level: string | null | undefined): string {
+  const text = (level || 'all levels').replace(/_/g, ' ').trim();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** First segment of a "City, State" location string. */
 export function cityOf(location: string): string {
   return location.split(',')[0].trim();

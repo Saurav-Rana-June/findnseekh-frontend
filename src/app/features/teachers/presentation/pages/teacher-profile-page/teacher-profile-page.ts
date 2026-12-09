@@ -20,15 +20,25 @@ import {
   CourseCardData,
   CustomCourseCard,
 } from '../../../../../shared/components/custom-course-card/custom-course-card';
+import { CustomEmptyState } from '../../../../../shared/components/custom-empty-state/custom-empty-state';
+import { CustomInlineAlert } from '../../../../../shared/components/custom-inline-alert/custom-inline-alert';
 import { CustomModal } from '../../../../../shared/components/custom-modal/custom.modal';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
+import {
+  CustomSegmentedControl,
+  SegmentedOption,
+} from '../../../../../shared/components/custom-segmented-control/custom-segmented-control';
+import { CustomStarRating } from '../../../../../shared/components/custom-star-rating/custom-star-rating';
 import { CustomStatusPill } from '../../../../../shared/components/custom-status-pill/custom.status.pill';
 import {
   CustomTeacherCard,
   TeacherCardData,
   TeachingMode,
 } from '../../../../../shared/components/custom-teacher-card/custom-teacher-card';
+import { CustomVerifiedBadge } from '../../../../../shared/components/custom-verified-badge/custom-verified-badge';
+import { LoaderComponent } from '../../../../../shared/components/loader/loader';
 import { TeacherAvatarComponent } from '../../../../../shared/components/teacher-avatar/teacher-avatar';
+import { levelLabel, teachingModeLabel } from '../../../../../shared/utils/teacher-format.utils';
 import { Teacher, TeacherListing, TeacherReview } from '../../../domain/entities/teacher.entity';
 import { TeachersRepository } from '../../../domain/repositories/teachers.repository';
 import { GetTeacherByIdUseCase } from '../../../domain/use-cases/get-teacher-by-id.use-case';
@@ -46,6 +56,12 @@ import { SendTeacherEnquiryUseCase } from '../../../domain/use-cases/send-teache
     TeacherAvatarComponent,
     CustomTeacherCard,
     CustomModal,
+    CustomEmptyState,
+    CustomInlineAlert,
+    CustomSegmentedControl,
+    CustomStarRating,
+    CustomVerifiedBadge,
+    LoaderComponent,
   ],
   templateUrl: './teacher-profile-page.html',
   styleUrl: './teacher-profile-page.scss',
@@ -115,19 +131,28 @@ export class TeacherProfilePage implements OnInit {
     ];
   });
 
-  protected readonly modeBadge = computed(() => {
-    const t = this.teacher();
-    if (!t) return null;
-    switch (t.teachingMode) {
-      case 'online':
-        return { label: 'Online Only', icon: '💻' };
-      case 'offline':
-        return { label: `In-Person (${t.city || 'Local'})`, icon: '👤' };
-      case 'both':
-        return { label: 'Online & in person', icon: '👥' };
-      default:
-        return null;
+  protected readonly levelLabel = levelLabel;
+
+  protected readonly modeLabel = computed(() => teachingModeLabel(this.teacher()?.teachingMode));
+
+  protected readonly offersOnline = computed(() => {
+    const mode = this.teacher()?.teachingMode;
+    return mode === 'online' || mode === 'both';
+  });
+
+  protected readonly offersInPerson = computed(() => {
+    const mode = this.teacher()?.teachingMode;
+    return mode === 'offline' || mode === 'both';
+  });
+
+  /** Modes the learner can pick in the enquiry modal (only those the teacher offers). */
+  protected readonly bookingModeOptions = computed<readonly SegmentedOption<TeachingMode>[]>(() => {
+    const options: SegmentedOption<TeachingMode>[] = [];
+    if (this.offersOnline()) options.push({ value: 'online', label: 'Online' });
+    if (this.offersInPerson()) {
+      options.push({ value: 'offline', label: `In person (${this.teacher()?.city || 'local'})` });
     }
+    return options;
   });
 
   private formatDate(date: Date): string {

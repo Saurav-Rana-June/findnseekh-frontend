@@ -45,7 +45,7 @@ describe('TeacherListPage', () => {
     expect(component['displayedTeachers']().length).toBeLessThanOrEqual(9);
 
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('.teachers-grid')).toBeTruthy();
+    expect(el.querySelector('.card-grid')).toBeTruthy();
     expect(el.querySelector('app-custom-pagination')).toBeTruthy();
   });
 

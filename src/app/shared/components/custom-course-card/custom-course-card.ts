@@ -6,6 +6,7 @@ import {
   output,
 } from '@angular/core';
 import {
+  CustomButtonSize,
   CustomButtonVariant,
   CustomPrimaryButton,
 } from '../custom-primary-button/custom.primary.button';
@@ -57,6 +58,9 @@ export class CustomCourseCard {
   readonly showAction = input<boolean>(true);
   readonly badgeLabel = input<string>('');
   readonly badgeVariant = input<StatusPillVariant>('surface');
+  /** `side`: badge beside the title (listings dashboard). `top`: eyebrow badge above it (profile). */
+  readonly badgePosition = input<'side' | 'top'>('side');
+  readonly actionSize = input<CustomButtonSize>('sm');
   /** When true, the actions area is the projected `[course-actions]` content. */
   readonly customActions = input<boolean>(false);
   /** Optional price string. Falls back to the built-in currency formatter. */
@@ -82,15 +86,11 @@ export class CustomCourseCard {
     return lvl.replace(/_/g, ' ');
   });
 
-  protected readonly priceFormatted = computed(() => {
-    const override = this.priceLabel();
-    if (override) {
-      return override;
-    }
+  /** "₹1,050" — the unit is rendered separately in a muted style. */
+  protected readonly priceValue = computed(() => {
     const c = this.course();
     const curr = c.currency === 'USD' ? '$' : '₹';
-    const unit = c.priceUnit ? ` / ${c.priceUnit}` : '';
-    return `${curr}${c.priceAmount}${unit}`;
+    return `${curr}${c.priceAmount.toLocaleString('en-IN')}`;
   });
 
   protected onActionClick(): void {

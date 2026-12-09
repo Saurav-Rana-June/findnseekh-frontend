@@ -88,6 +88,7 @@ When adding a new section, pick the **smallest set** of breakpoints you need: us
 | `section-head` | Bottom margin via section-head tokens; `--center` centres it |
 | `section-head--row` | Title block left, single action right (baseline-aligned); wraps under the title on narrow screens |
 | `section-title` | `var(--text-display)`, 700, balanced; at **639px** → `var(--text-2xl)` |
+| `section-title--sm` | In-page sub-section heading (`--text-3xl` → `--text-2xl` @639): profile "About", "Reviews"… |
 | `section-lead` | `var(--text-lg)`, muted; at **639px** → `var(--text-lead)` |
 | `section-note` | Muted `--text-sm` small print below content |
 | `card-grid card-grid--3` | Card grid 3 → 2 @1020 → 1 @639 (teacher cards) |
@@ -125,6 +126,20 @@ Order in `home-page.html`:
 | Empty | `app-custom-empty-state` with an `[action]` reset button |
 
 Mobile (≤639px): category chips become one horizontally scrolling row bleeding to the screen edges; toolbar wraps (mode + Filters, then sort); pagination hides the Prev/Next words and keeps the icons.
+
+## 5b. Teacher profile page (third reference screen)
+
+`teacher-profile-page.html` alternates section backgrounds so every block is its own band:
+
+| # | Band | Content |
+|---|------|---------|
+| 1 | `section--cream --bordered` | Back button + breadcrumb → profile card (`--radius-xl`): square avatar, name (`section-title`) + Verified pill, specialty, meta line (category · mode · stars), actions (Save / Share = `variant="secondary"` with `heart`/`share` icons, Send Enquiry = primary), `<dl>` stats 4 → 2 @1020 |
+| 2 | `section--white --bordered` | `tp-split--7-5`: About / Skills (soft `lg` pills) / Qualifications (verified badges) | "How lessons work" format cards |
+| 3 | `section--tint --bordered` | Courses: `card-grid--3` of `app-custom-course-card badgePosition="top" actionSize="md"`, centred "View all" (`secondary`) |
+| 4 | `section--white --bordered` | `tp-split--5-7`: reviews panel (score + `app-custom-star-rating`) | FAQ accordion (`aria-expanded`, `aria-controls`) |
+| 5 | `section--tint` | More teachers: `section-head--row` + `link` action, `card-grid--3` media cards |
+
+Splits collapse to one column @1020. @639 the profile card actions become Save | Share on one row and a full-width Send Enquiry below; the avatar shrinks to 4.5rem. Loading uses `app-loader`, not-found uses `app-custom-empty-state`. The enquiry modal uses `app-custom-segmented-control` for the teaching mode and `app-custom-inline-alert` for errors.
 
 ## 6. Token cheat sheet
 
@@ -197,6 +212,10 @@ Keep **HTML** `size="lg"` or `size="md"` for desktop; mobile appearance is drive
 | `custom-empty-state` | Dashed panel, icon, title, description, `[action]` slot |
 | `custom-status-pill` | Chips; `size="xl"` for filter/suggestion chips; `removable` for active-filter chips |
 | `custom-pagination` | 2.75rem page circles (active = primary), text Prev/Next (icons only @639) |
+| `custom-course-card` | `badgePosition="side"` (listings dashboard) or `"top"` (profile); price renders as bold value + muted unit; `actionSize` |
+| `custom-segmented-control` | Single-choice pill toggle, `[(value)]`, `aria-pressed`; list-page mode filter, enquiry modal mode |
+| `custom-star-rating` | Five read-only stars (`--color-star`), `sm|md`, accessible "N out of 5 stars" |
+| `custom-primary-button` | Variants incl. `secondary` (white outlined pill: Save, Share, "View all …"), `link`, `outline-light`; icons incl. `heart`, `heart-filled`, `share` |
 | `custom-dropdown` | Trigger hooks: `--dropdown-trigger-min-height`, `-padding-x`, `-font-size`, `-border` to match toolbar controls |
 
 ### 8a. Sequential steps: rail on narrow, columns on wide
@@ -298,6 +317,9 @@ Not in `home-page.html`, but the same **639px density** idea applies (header: sm
 | Search bar | `shared/.../custom-search-bar/` |
 | Empty state | `shared/.../custom-empty-state/` |
 | Pagination | `shared/.../custom-pagination/` |
+| Teacher profile page | `src/app/features/teachers/presentation/pages/teacher-profile-page/` |
+| Segmented control | `shared/.../custom-segmented-control/` |
+| Star rating | `shared/.../custom-star-rating/` |
 | Teacher list page | `src/app/features/teachers/presentation/pages/teacher-list-page/` |
 | Teacher summary row | `shared/.../custom-teacher-summary/` |
 | Verified badge | `shared/.../custom-verified-badge/` |

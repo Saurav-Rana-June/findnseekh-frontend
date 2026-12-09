@@ -1,43 +1,45 @@
-<article class="course-card" [class.is-selected]="isSelected()">
-  <!-- Top Row: Title, Meta Info, Optional Badge -->
+<article class="course-card" [class.is-selected]="isSelected()" [attr.data-badge]="badgePosition()">
+  @if (badgeLabel() && badgePosition() === 'top') {
+    <app-custom-status-pill class="course-card__badge" [label]="badgeLabel()" [variant]="badgeVariant()" size="sm" />
+  }
+
   <div class="course-card__top">
     <div class="course-card__main">
       <h3 class="course-card__title">{{ course().title }}</h3>
       <div class="course-card__meta">
         @if (course().categoryName) {
           <span class="course-card__category">{{ course().categoryName }}</span>
-          <span class="course-card__bullet" aria-hidden="true">&bull;</span>
+          <span class="course-card__bullet" aria-hidden="true">&middot;</span>
         }
         <span class="course-card__level">{{ levelFormatted() }}</span>
-        <span class="course-card__bullet" aria-hidden="true">&bull;</span>
+        <span class="course-card__bullet" aria-hidden="true">&middot;</span>
         <span class="course-card__mode">
           {{ modeFormatted() }}
           @if (course().city) {
-            &bull; {{ course().city }}{{ course().area ? ' (' + course().area + ')' : '' }}
+            &middot; {{ course().city }}{{ course().area ? ' (' + course().area + ')' : '' }}
           }
         </span>
       </div>
     </div>
 
-    @if (badgeLabel()) {
-      <div class="course-card__badge">
-        <app-custom-status-pill
-          [label]="badgeLabel()"
-          [variant]="badgeVariant()"
-          size="sm"
-        />
-      </div>
+    @if (badgeLabel() && badgePosition() === 'side') {
+      <app-custom-status-pill class="course-card__badge" [label]="badgeLabel()" [variant]="badgeVariant()" size="sm" />
     }
   </div>
 
-  <!-- Description -->
   <p class="course-card__desc">{{ course().description }}</p>
 
-  <!-- Actions Footer: Price on left, Actions on right (matching listings-page) -->
   <div class="course-card__footer">
-    <div class="course-card__price">
-      <span class="course-card__price-amount">{{ priceFormatted() }}</span>
-    </div>
+    <span class="course-card__price-amount">
+      @if (priceLabel()) {
+        {{ priceLabel() }}
+      } @else {
+        <strong class="course-card__price-value">{{ priceValue() }}</strong>
+        @if (course().priceUnit) {
+          <span class="course-card__price-unit"> / {{ course().priceUnit }}</span>
+        }
+      }
+    </span>
 
     @if (showAction() || customActions()) {
       <div class="course-card__actions-group">
@@ -47,7 +49,7 @@
           <app-custom-primary-button
             type="button"
             [variant]="actionVariant()"
-            size="sm"
+            [size]="actionSize()"
             [label]="isSelected() && selectedLabel() !== 'Send Enquiry' ? selectedLabel() : actionLabel()"
             (clicked)="onActionClick()"
           />

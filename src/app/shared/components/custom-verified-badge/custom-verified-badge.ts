@@ -11,10 +11,11 @@ export type VerifiedBadgeSize = 'sm' | 'md' | 'lg';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'cp-verified',
-    role: 'img',
+    '[attr.role]': 'label() ? "img" : null',
+    '[attr.aria-hidden]': 'label() ? null : "true"',
     '[attr.data-size]': 'size()',
-    '[attr.aria-label]': 'label()',
-    '[attr.title]': 'label()',
+    '[attr.aria-label]': 'label() || null',
+    '[attr.title]': 'label() || null',
   },
   template: `
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -68,5 +69,6 @@ export type VerifiedBadgeSize = 'sm' | 'md' | 'lg';
 })
 export class CustomVerifiedBadge {
   readonly size = input<VerifiedBadgeSize>('md');
+  /** Accessible name; pass '' when the badge is purely decorative. */
   readonly label = input<string>('Verified teacher');
 }

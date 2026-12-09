@@ -90,7 +90,9 @@ src/app/
 │   │   ├── custom-modal/
 │   │   ├── custom-primary-button/
 │   │   ├── custom-search-bar/
+│   │   ├── custom-segmented-control/
 │   │   ├── custom-skill-category-card/
+│   │   ├── custom-star-rating/
 │   │   ├── custom-status-pill/
 │   │   ├── custom-teacher-card/
 │   │   ├── custom-teacher-summary/

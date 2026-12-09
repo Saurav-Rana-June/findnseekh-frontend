@@ -6,6 +6,6 @@ export const environment: AppEnvironment = {
   apiBaseUrl: PUBLIC_API_BASE_URL,
   apiTimeoutMs: 30_000,
   appName: 'Findnseekh',
-  prototypeMode: false,
+  prototypeMode: true,
   prototypeUserRole: null,
 };

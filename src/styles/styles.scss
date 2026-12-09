@@ -109,6 +109,12 @@ button {
   text-wrap: balance;
 }
 
+/* Sub-section heading inside a page (profile "About", "Reviews"…): 1.875rem → 1.5rem @639 */
+.section-title--sm {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+}
+
 .section-lead {
   margin-top: var(--space-sm);
   font-size: var(--text-lg);

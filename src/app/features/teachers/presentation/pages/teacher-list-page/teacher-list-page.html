@@ -33,14 +33,8 @@
       </p>
 
       <div class="toolbar__actions">
-        <div class="segmented" role="group" aria-label="Teaching mode">
-          @for (m of modeOptions; track m.id) {
-          <button type="button" class="segmented__btn" [class.is-active]="store.selectedMode() === m.id"
-            [attr.aria-pressed]="store.selectedMode() === m.id" (click)="onModeSelect(m.id)">
-            {{ m.label }}
-          </button>
-          }
-        </div>
+        <app-custom-segmented-control ariaLabel="Teaching mode" [options]="modeOptions"
+          [value]="store.selectedMode()" (valueChange)="onModeSelect($event)" />
 
         <button type="button" class="toolbar__filters" [class.is-active]="showFilterDrawer()"
           [attr.aria-expanded]="showFilterDrawer()" (click)="toggleFilterDrawer()">

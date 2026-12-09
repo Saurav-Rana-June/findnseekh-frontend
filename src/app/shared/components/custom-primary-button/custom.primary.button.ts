@@ -18,7 +18,17 @@ export type CustomButtonVariant =
 export type CustomButtonSize = 'sm' | 'md' | 'lg';
 export type CustomButtonShape = 'pill' | 'rounded' | 'square';
 export type CustomButtonType = 'button' | 'submit' | 'reset';
-export type CustomButtonIcon = 'none' | 'search' | 'arrow-right' | 'arrow-left' | 'plus' | 'user' | 'check';
+export type CustomButtonIcon =
+  | 'none'
+  | 'search'
+  | 'arrow-right'
+  | 'arrow-left'
+  | 'plus'
+  | 'user'
+  | 'check'
+  | 'heart'
+  | 'heart-filled'
+  | 'share';
 
 /**
  * Globally reusable, dynamic primary button component supporting button, link,
@@ -71,6 +81,27 @@ export type CustomButtonIcon = 'none' | 'search' | 'arrow-right' | 'arrow-left' 
 
     <ng-template #iconTpl let-iconName>
       @switch (iconName) {
+        @case ('heart') {
+          <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" />
+          </svg>
+        }
+        @case ('heart-filled') {
+          <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" />
+          </svg>
+        }
+        @case ('share') {
+          <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+          </svg>
+        }
         @case ('search') {
           <svg
             class="cp-btn__icon"
@@ -325,11 +356,14 @@ export type CustomButtonIcon = 'none' | 'search' | 'arrow-right' | 'arrow-left' 
       --_hover-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
 
+    /* White outlined pill for neutral actions (Save, Share, "View all …"). */
     .cp-btn[data-variant='secondary'] {
-      --_bg: var(--color-surface, #f8fafc);
-      --_border: var(--color-border, #e4e7e0);
+      --_bg: var(--color-white, #ffffff);
+      --_border: var(--color-border-strong, #d3d8ce);
       --_color: var(--color-text, #1f2937);
-      --_hover-bg: var(--color-primary-50, #eef4f0);
+      --_hover-bg: var(--color-white, #ffffff);
+      --_hover-border: var(--color-primary, #174e38);
+      --_fw: 500;
     }
 
     .cp-btn[data-variant='danger'] {
