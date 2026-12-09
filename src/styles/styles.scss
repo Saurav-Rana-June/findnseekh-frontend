@@ -109,15 +109,15 @@ button {
   text-wrap: balance;
 }
 
-/* Sub-section heading inside a page (profile "About", "Reviews"…): 1.875rem → 1.5rem @639 */
+/* Sub-section heading inside a page (profile "About", "Reviews"…): 24px → 20px @639 */
 .section-title--sm {
-  font-size: var(--text-3xl);
+  font-size: var(--text-title);
   font-weight: 600;
 }
 
 .section-lead {
   margin-top: var(--space-sm);
-  font-size: var(--text-lg);
+  font-size: var(--text-lead);
   color: var(--color-muted);
   text-wrap: pretty;
 }
@@ -170,14 +170,8 @@ button {
 }
 
 @media (max-width: 639px) {
-  .section-title {
-    font-size: var(--text-2xl);
-    line-height: var(--leading-tight);
-  }
-
   .section-lead {
     margin-top: var(--space-xs);
-    font-size: var(--text-lead);
     line-height: 1.45;
   }
 

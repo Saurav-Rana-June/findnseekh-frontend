@@ -61,6 +61,7 @@ These properties should be implemented only when relevant to the component. Avoi
 ## 3a. Styling Rules for Every Component
 
 - **No hardcoded colours** in component `.html` / `.scss` / inline styles — no hex, `rgb()` or `rgba()`. Use the colour tokens in `src/styles/_variables.scss`; for translucency use `color-mix(in srgb, var(--token) N%, transparent)`. Missing colour → add a token first.
+- **One type scale**: font sizes only from `--text-xs … --text-6xl` or the role tokens (`--text-hero`, `--text-display`, `--text-title`, `--text-lead`). No raw rem/em/clamp font sizes. See [responsive-pattern.md](./responsive-pattern.md) §2a.
 - **Relative units**: sizes in `rem` via spacing / radius / density tokens. `px` only for 1px hairlines and media-query breakpoints.
 - Shared formatting logic (labels, joins, currency) lives in `shared/utils`, not duplicated in components.
 - See [responsive-pattern.md](./responsive-pattern.md) §2 for the full unit and colour rules.

@@ -161,7 +161,7 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
     .cp-pill {
       --_min-height: auto;
       --_padding: var(--pill-padding-md, 6px 14px);
-      --_fs: var(--pill-font-md, 0.82rem);
+      --_fs: var(--pill-font-md, 0.875rem);
       --_fw: 600;
       --_ls: 0.01em;
       --_gap: var(--pill-gap, 8px);
@@ -199,7 +199,7 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
 
     .cp-pill[data-size='sm'] {
       --_padding: var(--pill-padding-sm, 4px 12px);
-      --_fs: var(--pill-font-sm, 0.78rem);
+      --_fs: var(--pill-font-sm, 0.75rem);
       --_fw: 600;
       --_ls: 0;
       --_gap: var(--pill-gap, 6px);
@@ -208,7 +208,7 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
     .cp-pill[data-size='lg'] {
       --_min-height: var(--pill-min-height-lg, 36px);
       --_padding: var(--pill-padding-lg, 0 16px);
-      --_fs: var(--pill-font-lg, 0.88rem);
+      --_fs: var(--pill-font-lg, 0.875rem);
       --_fw: 500;
       --_ls: 0;
     }
@@ -216,7 +216,7 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
     .cp-pill[data-size='xl'] {
       --_min-height: var(--pill-min-height-xl, 2.75rem);
       --_padding: var(--pill-padding-xl, 0 1.5rem);
-      --_fs: var(--pill-font-xl, 0.9375rem);
+      --_fs: var(--pill-font-xl, 1rem);
       --_fw: 500;
       --_ls: 0;
     }

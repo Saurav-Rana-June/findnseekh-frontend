@@ -3,6 +3,8 @@
 // All sizes are rem (16px root) so they follow the user's browser font size.
 //
 // Desktop (640px+)     Mobile (≤639px)
+// --text-hero          60px (48 ≤1020)  36px
+// --text-display       36px              24px
 // --control-height-md  2.75rem (44px)    2.5rem (40px)
 // --control-font-md    0.95rem           0.875rem
 // --pill-font-md       0.82rem           0.75rem
@@ -12,17 +14,26 @@
 // --text-hero          clamp(2.5rem…)    clamp(2rem…)
 
 :root {
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 1rem;
-  --text-md: 0.9375rem;
-  --text-lg: 1.0625rem;
-  --text-xl: 1.125rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-display: clamp(var(--text-3xl), 3.6vw, 2.75rem);
-  --text-hero: clamp(2.5rem, 5.2vw, 4.25rem);
-  --text-lead: clamp(1.02rem, 1.4vw, 1.18rem);
+  /* ── Type scale (Refactoring UI): 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 · 48 · 60 ──
+     These never change with the viewport: a --text-sm is always 14px.
+     Pick a size from this list only; responsive headings use the role tokens below. */
+  --text-xs: 0.75rem; /* 12 — captions, badges, fine print */
+  --text-sm: 0.875rem; /* 14 — secondary text, meta, labels */
+  --text-md: 1rem; /* 16 — body / UI default */
+  --text-base: var(--text-md);
+  --text-lg: 1.125rem; /* 18 — lead paragraphs, emphasis */
+  --text-xl: 1.25rem; /* 20 — card titles */
+  --text-2xl: 1.5rem; /* 24 */
+  --text-3xl: 1.875rem; /* 30 */
+  --text-4xl: 2.25rem; /* 36 */
+  --text-5xl: 3rem; /* 48 */
+  --text-6xl: 3.75rem; /* 60 */
+
+  /* ── Role tokens: step down the same scale on smaller screens ── */
+  --text-hero: var(--text-6xl); /* page h1        60 → 48 (≤1020) → 36 (≤639) */
+  --text-display: var(--text-4xl); /* section title  36 → 24 */
+  --text-title: var(--text-2xl); /* sub-section    24 → 20 */
+  --text-lead: var(--text-lg); /* lead paragraph 18 → 16 */
 
   --leading-tight: 1.12;
   --leading-normal: 1.5;
@@ -34,14 +45,14 @@
   --control-padding-x-sm: 1rem;
   --control-padding-x-md: 1.375rem;
   --control-padding-x-lg: 1.875rem;
-  --control-font-sm: 0.86rem;
-  --control-font-md: 0.95rem;
-  --control-font-lg: 1rem;
+  --control-font-sm: var(--text-sm);
+  --control-font-md: var(--text-md);
+  --control-font-lg: var(--text-md);
   --control-gap: 0.5rem;
 
-  --pill-font-sm: 0.78rem;
-  --pill-font-md: 0.82rem;
-  --pill-font-lg: 0.88rem;
+  --pill-font-sm: var(--text-xs);
+  --pill-font-md: var(--text-sm);
+  --pill-font-lg: var(--text-sm);
   --pill-padding-sm: 0.25rem 0.75rem;
   --pill-padding-md: 0.375rem 0.875rem;
   --pill-padding-lg: 0 1rem;
@@ -49,25 +60,25 @@
   /* xl = touch-height chip (popular skills, category filters) */
   --pill-min-height-xl: 2.75rem;
   --pill-padding-xl: 0 1.5rem;
-  --pill-font-xl: 0.9375rem;
+  --pill-font-xl: var(--text-md);
   --pill-gap: 0.5rem;
 
   --field-min-height-sm: 2.5rem;
   --field-min-height-md: 3rem;
   --field-min-height-lg: 3.375rem;
-  --field-font-sm: 0.88rem;
-  --field-font-md: 0.95rem;
-  --field-font-lg: 1rem;
+  --field-font-sm: var(--text-sm);
+  --field-font-md: var(--text-md);
+  --field-font-lg: var(--text-md);
   --field-padding-x-sm: 0.75rem;
   --field-padding-x-md: 0.875rem;
   --field-padding-x-lg: 1rem;
-  --field-label-font: 0.85rem;
+  --field-label-font: var(--text-sm);
 
-  --combo-input-font: 1rem;
+  --combo-input-font: var(--text-md);
   --combo-field-padding-block: 0.5rem;
   --combo-field-padding-inline: 1.25rem;
-  --combo-label-font: 0.74rem;
-  --combo-option-font: 0.95rem;
+  --combo-label-font: var(--text-xs);
+  --combo-option-font: var(--text-sm);
 
   --icon-size-sm: 0.875rem;
   --icon-size-md: 1.125rem;
@@ -78,7 +89,7 @@
   --section-head-margin-min: 2rem;
   --section-head-margin-max: 3.5rem;
 
-  --eyebrow-font: 0.82rem;
+  --eyebrow-font: var(--text-sm);
   --eyebrow-padding: 0.375rem 0.875rem;
   --eyebrow-gap: 0.5rem;
 
@@ -89,15 +100,18 @@
   --card-gap: 1rem;
 }
 
-@media (max-width: 39.9375rem) {
+@media (max-width: 1020px) {
   :root {
-    --text-lg: 1rem;
-    --text-xl: 1.0625rem;
-    --text-2xl: 1.375rem;
-    --text-3xl: 1.625rem;
-    --text-display: clamp(1.625rem, 5vw, 2.75rem);
-    --text-hero: clamp(2rem, 8.5vw, 4.25rem);
-    --text-lead: clamp(0.9375rem, 2.5vw, 1.18rem);
+    --text-hero: var(--text-5xl);
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-hero: var(--text-4xl);
+    --text-display: var(--text-2xl);
+    --text-title: var(--text-xl);
+    --text-lead: var(--text-md);
 
     --control-height-sm: 2.125rem;
     --control-height-md: 2.5rem;
@@ -105,35 +119,27 @@
     --control-padding-x-sm: 0.875rem;
     --control-padding-x-md: 1.125rem;
     --control-padding-x-lg: 1.5rem;
-    --control-font-sm: 0.8125rem;
-    --control-font-md: 0.875rem;
-    --control-font-lg: 0.9375rem;
+    --control-font-md: var(--text-sm);
     --control-gap: 0.375rem;
 
-    --pill-font-sm: 0.72rem;
-    --pill-font-md: 0.75rem;
-    --pill-font-lg: 0.8125rem;
+    --pill-font-md: var(--text-xs);
     --pill-padding-sm: 0.1875rem 0.625rem;
     --pill-padding-md: 0.25rem 0.6875rem;
     --pill-padding-lg: 0 0.875rem;
     --pill-min-height-lg: 2rem;
     --pill-min-height-xl: 2.25rem;
     --pill-padding-xl: 0 1rem;
-    --pill-font-xl: 0.8125rem;
+    --pill-font-xl: var(--text-sm);
     --pill-gap: 0.375rem;
 
     --field-min-height-sm: 2.375rem;
     --field-min-height-md: 2.75rem;
     --field-min-height-lg: 3rem;
-    --field-font-sm: 0.8125rem;
-    --field-font-md: 0.875rem;
-    --field-font-lg: 0.9375rem;
-    --field-label-font: 0.8125rem;
+    /* Inputs stay at 16px on phones: iOS zooms the page into any smaller field. */
+    --field-font-sm: var(--text-md);
 
-    --combo-input-font: 0.9375rem;
     --combo-field-padding-block: 0.375rem;
     --combo-field-padding-inline: 0.875rem;
-    --combo-option-font: 0.875rem;
 
     --icon-size-sm: 0.8125rem;
     --icon-size-md: 1rem;
@@ -144,7 +150,7 @@
     --section-head-margin-min: 1.5rem;
     --section-head-margin-max: 2.5rem;
 
-    --eyebrow-font: 0.75rem;
+    --eyebrow-font: var(--text-xs);
     --eyebrow-padding: 0.25rem 0.6875rem;
     --eyebrow-gap: 0.375rem;
 

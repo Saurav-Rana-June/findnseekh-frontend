@@ -32,6 +32,48 @@ Related: [ui-reusability.md](./ui-reusability.md), tokens in `src/styles/_variab
 5. SVG art: set colours with CSS classes (`fill: var(--color-…)`, `stroke: var(--color-…)`) or `currentColor`, never `fill="#…"` attributes. Data-driven colours (e.g. `TeacherAvatarSpec`) are the only exception.
 6. New colours, shadows, radii or motion curves are added to `_variables.scss` first, then used.
 
+## 2a. Type scale (one scale, everywhere)
+
+Every font size on every screen comes from **one scale** (Refactoring UI):
+
+| Token | px | Use |
+|-------|----|-----|
+| `--text-xs` | 12 | captions, badges, fine print, chips |
+| `--text-sm` | 14 | secondary text, meta lines, labels, notes |
+| `--text-md` (= `--text-base`) | 16 | body, UI default, inputs |
+| `--text-lg` | 18 | lead paragraphs, emphasised values |
+| `--text-xl` | 20 | card titles |
+| `--text-2xl` | 24 | large card / summary titles |
+| `--text-3xl` | 30 | — |
+| `--text-4xl` | 36 | — |
+| `--text-5xl` | 48 | — |
+| `--text-6xl` | 60 | — |
+
+Rules:
+
+1. **Scale tokens never change with the viewport.** A `--text-sm` is 14px on every screen. To make something smaller on phones, step to the next token down in a media query (e.g. card title `--text-xl` → `--text-lg` @639).
+2. **Responsive headings use role tokens**, which step down the same scale:
+
+   | Role | Desktop | ≤1020 | ≤639 | Used by |
+   |------|---------|-------|------|---------|
+   | `--text-hero` | 60 | 48 | 36 | page `h1` (Home hero) |
+   | `--text-display` | 36 | 36 | 24 | `.section-title` |
+   | `--text-title` | 24 | 24 | 20 | `.section-title--sm` |
+   | `--text-lead` | 18 | 18 | 16 | `.section-lead`, hero / CTA lead |
+
+3. **Never** write `font-size: 0.95rem`, `1.375rem`, `em` values, `clamp(… vw …)` or `cqw` font sizes, and never hide a raw size inside the `font:` shorthand. Control / pill / field font tokens (`--control-font-*`, `--pill-font-*`, `--field-font-*`) are aliases of scale tokens.
+4. **Inputs stay at 16px on phones** (`--field-font-*`, `--combo-input-font`): iOS zooms the page into any smaller field.
+5. Hierarchy comes from **weight and colour first** (600/700 vs 400; `--color-text` vs `--color-muted`), size second. Two weights for UI text: 400/500 and 600/700.
+6. **12px is for captions only** — chips, badges, uppercase footer headings, copyright. Meta lines (location · experience, course meta), breadcrumbs, links and control labels stay at 14px or more on every screen.
+7. **Size by importance, not by look.** A display numeral (review score) can be large, but never larger than the page title (`h1`). Use `--text-hero` only for the Home `h1`.
+8. Rendered sizes (verified in the browser):
+
+   | Page | Desktop | Mobile |
+   |------|---------|--------|
+   | Home | 12 · 14 · 16 · 18 · 20 · 24 · 36 · 60 | 12 · 14 · 16 · 18 · 20 · 24 · 36 |
+   | Teacher list | 12 · 14 · 16 · 18 · 20 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
+   | Teacher profile (+ modal) | 12 · 14 · 16 · 18 · 20 · 24 · 36 | 12 · 14 · 16 · 18 · 20 · 24 · 30 |
+
 ---
 
 ## 3. Breakpoint ladder
@@ -87,9 +129,9 @@ When adding a new section, pick the **smallest set** of breakpoints you need: us
 | `section--bordered` | Hairline top + bottom border between same-coloured neighbours |
 | `section-head` | Bottom margin via section-head tokens; `--center` centres it |
 | `section-head--row` | Title block left, single action right (baseline-aligned); wraps under the title on narrow screens |
-| `section-title` | `var(--text-display)`, 700, balanced; at **639px** → `var(--text-2xl)` |
-| `section-title--sm` | In-page sub-section heading (`--text-3xl` → `--text-2xl` @639): profile "About", "Reviews"… |
-| `section-lead` | `var(--text-lg)`, muted; at **639px** → `var(--text-lead)` |
+| `section-title` | `var(--text-display)` (36 → 24 @639), 700, balanced |
+| `section-title--sm` | In-page sub-section heading (`--text-title`: 24 → 20 @639): profile "About", "Reviews"… |
+| `section-lead` | `var(--text-lead)` (18 → 16 @639), muted |
 | `section-note` | Muted `--text-sm` small print below content |
 | `card-grid card-grid--3` | Card grid 3 → 2 @1020 → 1 @639 (teacher cards) |
 | `card-grid card-grid--4` | Card grid 4 → 2 @1020, tighter gap @560 (skill cards) |
@@ -160,7 +202,7 @@ Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
 
 **Motion** — `--dur-fast` 150ms, `--dur` 260ms, `--dur-enter` 420ms, `--ease`, `--ease-emphasized`
 
-**Typography (density)** — `--text-xs … --text-3xl`, `--text-display`, `--text-hero`, `--text-lead`
+**Typography** — scale `--text-xs … --text-6xl` (fixed, §2a); roles `--text-hero`, `--text-display`, `--text-title`, `--text-lead` (responsive)
 
 **Pills (density)** — `--pill-*-sm|md|lg|xl`; `xl` = touch-height chip (2.75rem → 2.25rem @639)
 
@@ -232,7 +274,7 @@ Compact tier (≤560px) for the skill card:
 
 | Element | ≤560px |
 |---------|--------|
-| Title / name | `0.95rem`, font-weight ~550 |
+| Title / name | `var(--text-md)`, 600 |
 | Description | `var(--text-xs)`, `line-height: 1.45` |
 
 Put compact tiers in the **shared component** SCSS, not in every feature section. (The step tile no longer needs one: its rail layout is already the compact form.)

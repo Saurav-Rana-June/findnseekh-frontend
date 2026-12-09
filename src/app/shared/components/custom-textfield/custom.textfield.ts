@@ -347,12 +347,12 @@ let nextTextFieldId = 0;
     }
 
     .cp-tf__error {
-      font-size: 0.8rem;
+      font-size: var(--text-xs);
       color: var(--color-danger, #dc2626);
     }
 
     .cp-tf__hint {
-      font-size: 0.8rem;
+      font-size: var(--text-xs);
       color: var(--color-muted, #6b7280);
     }
   `,

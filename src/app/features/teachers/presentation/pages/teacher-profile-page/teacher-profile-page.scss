@@ -308,9 +308,10 @@
   padding: var(--card-padding);
   border-bottom: 1px solid var(--color-border);
 
+  // Big numeral, but never larger than the page title (the teacher's name).
   &__value {
     font-family: var(--font-display);
-    font-size: var(--text-hero);
+    font-size: var(--text-4xl);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -572,6 +573,10 @@
 
   .tp-prose {
     font-size: var(--text-md);
+  }
+
+  .tp-score__value {
+    font-size: var(--text-3xl);
   }
 
   .tp-faq__trigger {

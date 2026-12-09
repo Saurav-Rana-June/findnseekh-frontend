@@ -72,7 +72,7 @@ import { CustomStatusPill } from '../custom-status-pill/custom.status.pill';
     }
 
     .location-modal__note {
-      font-size: 0.9rem;
+      font-size: var(--text-sm);
       line-height: 1.5;
       color: var(--color-muted, #6b7280);
     }
@@ -83,7 +83,7 @@ import { CustomStatusPill } from '../custom-status-pill/custom.status.pill';
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: var(--color-danger, #dc2626);
-      font-size: 0.875rem;
+      font-size: var(--text-sm);
       font-weight: 500;
     }
 

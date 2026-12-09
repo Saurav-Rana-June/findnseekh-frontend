@@ -149,14 +149,14 @@ let nextCustomModalId = 0;
     }
 
     .cp-modal__title {
-      font-size: 1.5rem;
+      font-size: var(--text-2xl);
       font-weight: 600;
       color: var(--cp-modal-title-color, var(--color-text, #1f2937));
     }
 
     .cp-modal__subtitle {
       margin-top: 6px;
-      font-size: 0.92rem;
+      font-size: var(--text-sm);
       color: var(--cp-modal-subtitle-color, var(--color-muted, #6b7280));
     }
 

@@ -154,8 +154,8 @@
 @media (max-width: 560px) {
   .skill-cat-card {
     &__name {
-      font-size: 0.95rem;
-      font-weight: 550;
+      font-size: var(--text-md);
+      font-weight: 600;
     }
 
     &__desc {

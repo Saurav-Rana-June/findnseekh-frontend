@@ -64,7 +64,7 @@ export type TeacherSummarySize = 'sm' | 'md' | 'lg';
 
     :host([data-size='lg']) {
       --_avatar: 4rem;
-      --_name: 1.375rem;
+      --_name: var(--text-2xl);
     }
 
     .cp-teacher-summary__avatar {

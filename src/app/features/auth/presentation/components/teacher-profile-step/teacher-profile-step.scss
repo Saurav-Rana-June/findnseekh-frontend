@@ -10,7 +10,7 @@
   border: 1px solid rgba(220, 38, 38, 0.25);
   background: rgba(220, 38, 38, 0.08);
   color: var(--color-danger);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -21,7 +21,7 @@
 }
 
 .teacher-form__label {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text);
 }
@@ -35,7 +35,7 @@
   background: var(--color-white);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   line-height: 1.5;
   resize: vertical;
   transition:
@@ -70,7 +70,7 @@
   background: var(--color-white);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
   transition:

@@ -267,7 +267,7 @@ export type CustomButtonIcon =
     .cp-btn {
       --_height: var(--control-height-md, 44px);
       --_px: var(--control-padding-x-md, 22px);
-      --_fs: var(--control-font-md, 0.95rem);
+      --_fs: var(--control-font-md, 1rem);
       --_fw: 600;
       --_gap: var(--control-gap, 8px);
       --_radius: var(--radius-pill, 999px);
@@ -309,7 +309,7 @@ export type CustomButtonIcon =
     .cp-btn[data-size='sm'] {
       --_height: var(--control-height-sm, 36px);
       --_px: var(--control-padding-x-sm, 16px);
-      --_fs: var(--control-font-sm, 0.86rem);
+      --_fs: var(--control-font-sm, 0.875rem);
     }
 
     .cp-btn[data-size='lg'] {

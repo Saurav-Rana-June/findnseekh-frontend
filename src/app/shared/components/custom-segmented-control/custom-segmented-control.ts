@@ -89,7 +89,6 @@ export interface SegmentedOption<T extends string = string> {
     @media (max-width: 639px) {
       :host {
         --_px: var(--space-sm);
-        --_fs: var(--text-xs);
       }
 
       :host([data-size='md']) {
