@@ -1,12 +1,13 @@
 <section
   class="teacher-location"
   [class.teacher-location--compact]="compact()"
+  [class.teacher-location--plain]="appearance() === 'plain'"
   aria-labelledby="teacher-location-title"
 >
   <div class="teacher-location__head">
     <div class="teacher-location__title-row">
       <span class="teacher-location__icon" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3" />
           <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
           <circle cx="12" cy="12" r="9" />
@@ -15,19 +16,18 @@
       <div>
         <h3 id="teacher-location-title" class="teacher-location__title">Teaching coordinates</h3>
         <p class="teacher-location__hint">
-          Required for matching you with nearby learners. We use coordinates for discovery — not your
-          exact home address on your public profile.
+          Required for neighbourhood discovery — your street address is never shown.
         </p>
       </div>
     </div>
 
     <app-custom-primary-button
       type="button"
-      variant="outline"
-      size="sm"
+      variant="tonal"
+      leadingIcon="navigation"
       [loading]="geoLoading()"
       [disabled]="geoLoading()"
-      label="Enable location"
+      label="Use current location"
       (clicked)="enableCurrentLocation()"
     />
   </div>
@@ -49,7 +49,6 @@
       type="number"
       [required]="true"
       placeholder="e.g. 28.613939"
-      leadingIcon="location"
       [formControl]="latitudeControl()"
     />
     <app-custom-textfield
@@ -58,7 +57,6 @@
       type="number"
       [required]="true"
       placeholder="e.g. 77.209023"
-      leadingIcon="location"
       [formControl]="longitudeControl()"
     />
   </div>
@@ -67,8 +65,8 @@
     fieldId="teacher-google-map-link"
     label="Google Maps link (optional)"
     type="url"
-    placeholder="https://maps.google.com/..."
-    leadingIcon="location"
+    placeholder="https://maps.google.com/…"
+    leadingIcon="link"
     [formControl]="googleMapLinkControl()"
   />
 </section>

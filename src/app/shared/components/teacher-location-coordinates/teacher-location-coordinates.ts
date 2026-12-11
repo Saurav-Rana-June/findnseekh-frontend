@@ -25,6 +25,11 @@ export class TeacherLocationCoordinatesComponent {
   readonly longitudeControl = input.required<FormControl<number | null>>();
   readonly googleMapLinkControl = input.required<FormControl<string>>();
   readonly compact = input<boolean>(false);
+  /**
+   * `card` (default): tinted standalone card (sign-up step).
+   * `plain`: no card chrome — a divider-separated sub-section inside a parent form card (profile page).
+   */
+  readonly appearance = input<'card' | 'plain'>('card');
 
   private readonly platformId = inject(PLATFORM_ID);
 

@@ -4,7 +4,7 @@
     (loginRequested)="authModal.openLogin()"
     (registerRequested)="authModal.openRegister('student')"
   />
-  @if (authStore.needsTeacherProfileCompletion()) {
+  @if (showTeacherBanner()) {
     <app-teacher-profile-banner />
   }
   <main id="main" class="main-layout__content">

@@ -183,6 +183,21 @@ Mobile (≤639px): category chips become one horizontally scrolling row bleeding
 
 Splits collapse to one column @1020. @639 the profile card actions become Save | Share on one row and a full-width Send Enquiry below; the avatar shrinks to 4.5rem. Loading uses `app-loader`, not-found uses `app-custom-empty-state`. The enquiry modal uses `app-custom-segmented-control` for the teaching mode and `app-custom-inline-alert` for errors.
 
+## 5c. Account / settings page (profile — fourth reference screen)
+
+`profile-page.html` is the pattern for **form-heavy settings pages**:
+
+| Block | Pattern |
+|-------|---------|
+| Shell | `section section--cream`; header = back button + breadcrumb, `section-title` + `section-lead`, actions right (`secondary` + primary submit using `form="…"` so it can sit outside the form) |
+| Notice | One consolidated completion notice (`--color-warning-*`), "N of 4 sections ready" pill and a "Complete missing fields" button that scrolls to the first incomplete card. The global "Action Required" strip is hidden on this route so the message never shows twice. |
+| Layout | `pp-layout` 4fr / 8fr: sticky left rail (identity card + section nav with complete/incomplete rings) and a column of un-nested form cards. Rail collapses above the form @1020 and the section nav is hidden there. |
+| Card | `pp-card`: title (`--text-xl`) + description, divider, fields. Sub-sections inside a card use a divider, never a nested card (`app-teacher-location-coordinates appearance="plain"`). |
+| Fields | `app-custom-textfield`, `app-custom-choice-cards` (radio cards, arrow-key navigation), `app-custom-skills-editor`; grids 3 → 1 / 2 → 1 @760 |
+| Footer | Note + Discard (`secondary`, restores the last saved values) + Save (primary) |
+
+Mobile @639: header actions and the footer buttons go full-width; card padding uses `--card-padding`.
+
 ## 6. Token cheat sheet
 
 Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
@@ -193,6 +208,7 @@ Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
 - Sage surfaces: `--color-primary-50` (section tint), `--color-primary-100` (map / media / chips), `--color-primary-200` (map roads, borders on sage)
 - Neutrals: `--color-cream`, `--color-white`, `--color-text`, `--color-muted`, `--color-border`, `--color-border-strong`
 - Accents: `--color-star` (rating star), `--color-on-primary-muted` (body copy on the green band)
+- Warning surfaces: `--color-warning-50` (bg), `--color-warning-200` (border), `--color-warning-900` (text) — completion notices, `warning` pills
 
 **Spacing** — `--space-3xs` .125 · `--space-2xs` .25 · `--space-xs` .5 · `--space-sm` .75 · `--space-md` 1 · `--space-lg` 1.5 · `--space-xl` 2 · `--space-2xl` 3 · `--space-3xl` 4 (rem)
 
@@ -257,7 +273,10 @@ Keep **HTML** `size="lg"` or `size="md"` for desktop; mobile appearance is drive
 | `custom-course-card` | `badgePosition="side"` (listings dashboard) or `"top"` (profile); price renders as bold value + muted unit; `actionSize` |
 | `custom-segmented-control` | Single-choice pill toggle, `[(value)]`, `aria-pressed`; list-page mode filter, enquiry modal mode |
 | `custom-star-rating` | Five read-only stars (`--color-star`), `sm|md`, accessible "N out of 5 stars" |
-| `custom-primary-button` | Variants incl. `secondary` (white outlined pill: Save, Share, "View all …"), `link`, `outline-light`; icons incl. `heart`, `heart-filled`, `share` |
+| `custom-primary-button` | Variants incl. `secondary` (white outlined pill: Save, Share, "View all …"), `tonal` (sage fill: Add skill, Use current location), `link`, `outline-light`; icons incl. `heart`, `share`, `list`, `logout`, `navigation`; `form` input for submit buttons outside their form |
+| `custom-choice-cards` | Radio group as selectable cards (title, hint, radio dot), `[(value)]`, arrow keys, `columns`; teaching mode, learning mode, level |
+| `custom-skills-editor` | Removable skill chips + input (Enter / comma / "a, b; c") + `tonal` Add + Quick-add suggestions with "+N more"; `[(skills)]` |
+| `teacher-location-coordinates` | `appearance="card"` (sign-up step) or `"plain"` (divider sub-section inside a form card) |
 | `custom-dropdown` | Trigger hooks: `--dropdown-trigger-min-height`, `-padding-x`, `-font-size`, `-border` to match toolbar controls |
 
 ### 8a. Sequential steps: rail on narrow, columns on wide
@@ -362,6 +381,9 @@ Not in `home-page.html`, but the same **639px density** idea applies (header: sm
 | Teacher profile page | `src/app/features/teachers/presentation/pages/teacher-profile-page/` |
 | Segmented control | `shared/.../custom-segmented-control/` |
 | Star rating | `shared/.../custom-star-rating/` |
+| Profile / settings page | `src/app/features/profile/presentation/pages/profile-page/` |
+| Choice cards | `shared/.../custom-choice-cards/` |
+| Skills editor | `shared/.../custom-skills-editor/` |
 | Teacher list page | `src/app/features/teachers/presentation/pages/teacher-list-page/` |
 | Teacher summary row | `shared/.../custom-teacher-summary/` |
 | Verified badge | `shared/.../custom-verified-badge/` |

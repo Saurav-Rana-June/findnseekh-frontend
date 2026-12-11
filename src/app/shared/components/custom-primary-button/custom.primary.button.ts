@@ -13,6 +13,8 @@ export type CustomButtonVariant =
   | 'link'
   /** Transparent outline for dark / brand surfaces (e.g. secondary CTA on the green band). */
   | 'outline-light'
+  /** Sage-filled secondary action inside cards (Add skill, Use current location). */
+  | 'tonal'
   | 'custom';
 
 export type CustomButtonSize = 'sm' | 'md' | 'lg';
@@ -28,7 +30,10 @@ export type CustomButtonIcon =
   | 'check'
   | 'heart'
   | 'heart-filled'
-  | 'share';
+  | 'share'
+  | 'list'
+  | 'logout'
+  | 'navigation';
 
 /**
  * Globally reusable, dynamic primary button component supporting button, link,
@@ -91,6 +96,26 @@ export type CustomButtonIcon =
           <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" />
+          </svg>
+        }
+        @case ('list') {
+          <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M7 9h10M7 13h10M7 17h6" />
+          </svg>
+        }
+        @case ('logout') {
+          <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="m16 17 5-5-5-5M21 12H9" />
+          </svg>
+        }
+        @case ('navigation') {
+          <svg class="cp-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11 22 2l-9 19-2-8Z" />
           </svg>
         }
         @case ('share') {
@@ -239,6 +264,7 @@ export type CustomButtonIcon =
       <button
         class="cp-btn"
         [attr.type]="type()"
+        [attr.form]="form()"
         [attr.data-variant]="variant()"
         [attr.data-size]="size()"
         [attr.data-shape]="shape()"
@@ -372,6 +398,13 @@ export type CustomButtonIcon =
       --_hover-bg: #b91c1c;
     }
 
+    .cp-btn[data-variant='tonal'] {
+      --_bg: var(--color-primary-100, #dce9e1);
+      --_color: var(--color-primary, #174e38);
+      --_hover-bg: var(--color-primary-200, #bcd3c6);
+      --_fw: 500;
+    }
+
     .cp-btn[data-variant='link'] {
       --_bg: transparent;
       --_color: var(--color-primary, #174e38);
@@ -465,6 +498,8 @@ export class CustomPrimaryButton {
   readonly size = input<CustomButtonSize>('md');
   readonly shape = input<CustomButtonShape>('pill');
   readonly type = input<CustomButtonType>('button');
+  /** Id of a form this (submit) button belongs to when it sits outside that form. */
+  readonly form = input<string | null>(null);
   readonly routerLink = input<string | readonly unknown[] | null>(null);
   readonly queryParams = input<Params | null>(null);
   readonly href = input<string | null>(null);

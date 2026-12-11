@@ -37,6 +37,10 @@ $breakpoints: (
 
   /* Accents */
   --color-star: #b7791f;
+  /* Warning / attention surfaces (completion notices, draft states) */
+  --color-warning-50: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-900: #78350f;
   /* Body copy on --color-primary bands (CTA, dark surfaces) */
   --color-on-primary-muted: #e6f4ec;
 

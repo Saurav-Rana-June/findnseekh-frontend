@@ -255,9 +255,9 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
     }
 
     .cp-pill[data-variant='warning'] {
-      --_bg: #fffaeb;
-      --_border: #fedf89;
-      --_color: #b54708;
+      --_bg: var(--color-warning-50);
+      --_border: var(--color-warning-200);
+      --_color: var(--color-warning-900);
     }
 
     .cp-pill[data-variant='danger'] {

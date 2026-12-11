@@ -34,7 +34,9 @@ export type CustomTextFieldIcon =
   | 'phone'
   | 'location'
   | 'academic'
-  | 'spark';
+  | 'spark'
+  | 'map'
+  | 'link';
 
 let nextTextFieldId = 0;
 
@@ -189,6 +191,20 @@ let nextTextFieldId = 0;
               >
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                 <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            }
+            @case ('map') {
+              <svg class="cp-tf__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z" />
+                <path d="M9 4v14M15 6v14" />
+              </svg>
+            }
+            @case ('link') {
+              <svg class="cp-tf__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+                <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
               </svg>
             }
             @case ('spark') {

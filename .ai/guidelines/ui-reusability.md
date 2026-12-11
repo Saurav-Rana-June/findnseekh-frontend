@@ -86,12 +86,14 @@ src/app/
 │   ├── components/
 │   │   ├── button/
 │   │   ├── combo-field/
+│   │   ├── custom-choice-cards/
 │   │   ├── custom-close-outlined-button/
 │   │   ├── custom-empty-state/
 │   │   ├── custom-modal/
 │   │   ├── custom-primary-button/
 │   │   ├── custom-search-bar/
 │   │   ├── custom-segmented-control/
+│   │   ├── custom-skills-editor/
 │   │   ├── custom-skill-category-card/
 │   │   ├── custom-star-rating/
 │   │   ├── custom-status-pill/
