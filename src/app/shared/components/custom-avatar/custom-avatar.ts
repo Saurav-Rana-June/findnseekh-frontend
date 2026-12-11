@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core';
 
-export type UserAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type UserAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
  * Globally reusable user avatar component.
@@ -47,11 +47,12 @@ export type UserAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
       line-height: 1;
 
       /* Defaults */
-      --_size: var(--cp-avatar-size, 36px);
+      --_size: var(--cp-avatar-size, 2.25rem);
       --_bg: var(--cp-avatar-bg, var(--color-primary-50, #eef4f0));
       --_color: var(--cp-avatar-color, var(--color-primary, #174e38));
       --_border: var(--cp-avatar-border, 1.5px solid var(--color-primary-200, #bcd3c6));
-      --_fs: var(--cp-avatar-font-size, 0.875rem);
+      /* Initials follow the type scale (Refactoring UI): xs/sm 12 · md 16 · lg 20 · xl 24 · 2xl 30 */
+      --_fs: var(--cp-avatar-font-size, var(--text-sm));
 
       width: var(--_size);
       height: var(--_size);
@@ -64,32 +65,38 @@ export type UserAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     }
 
     :host([data-size='xs']) {
-      --_size: var(--cp-avatar-size, 24px);
-      --_fs: var(--cp-avatar-font-size, 0.675rem);
+      --_size: var(--cp-avatar-size, 1.5rem);
+      --_fs: var(--cp-avatar-font-size, var(--text-xs));
       --_border: var(--cp-avatar-border, 1px solid var(--color-primary-200, #bcd3c6));
     }
 
     :host([data-size='sm']) {
-      --_size: var(--cp-avatar-size, 28px);
-      --_fs: var(--cp-avatar-font-size, 0.75rem);
+      --_size: var(--cp-avatar-size, 1.75rem);
+      --_fs: var(--cp-avatar-font-size, var(--text-xs));
       --_border: var(--cp-avatar-border, 1.5px solid var(--color-primary-200, #bcd3c6));
     }
 
     :host([data-size='md']) {
-      --_size: var(--cp-avatar-size, 38px);
-      --_fs: var(--cp-avatar-font-size, 0.95rem);
+      --_size: var(--cp-avatar-size, 2.375rem);
+      --_fs: var(--cp-avatar-font-size, var(--text-md));
     }
 
     :host([data-size='lg']) {
-      --_size: var(--cp-avatar-size, 48px);
-      --_fs: var(--cp-avatar-font-size, 1.15rem);
+      --_size: var(--cp-avatar-size, 3rem);
+      --_fs: var(--cp-avatar-font-size, var(--text-xl));
       --_border: var(--cp-avatar-border, 2px solid var(--color-primary-200, #bcd3c6));
     }
 
     :host([data-size='xl']) {
-      --_size: var(--cp-avatar-size, 60px);
-      --_fs: var(--cp-avatar-font-size, 1.35rem);
+      --_size: var(--cp-avatar-size, 3.75rem);
+      --_fs: var(--cp-avatar-font-size, var(--text-2xl));
       --_border: var(--cp-avatar-border, 2.5px solid var(--color-primary-200, #bcd3c6));
+    }
+
+    :host([data-size='2xl']) {
+      --_size: var(--cp-avatar-size, 5rem);
+      --_fs: var(--cp-avatar-font-size, var(--text-3xl));
+      --_border: var(--cp-avatar-border, 1px solid var(--color-primary-200, #bcd3c6));
     }
 
     .cp-avatar__initials {

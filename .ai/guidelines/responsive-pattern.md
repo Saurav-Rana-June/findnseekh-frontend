@@ -73,6 +73,11 @@ Rules:
    | Home | 12 · 14 · 16 · 18 · 20 · 24 · 36 · 60 | 12 · 14 · 16 · 18 · 20 · 24 · 36 |
    | Teacher list | 12 · 14 · 16 · 18 · 20 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
    | Teacher profile (+ modal) | 12 · 14 · 16 · 18 · 20 · 24 · 36 | 12 · 14 · 16 · 18 · 20 · 24 · 30 |
+   | Account profile (teacher) | 12 · 14 · 16 · 18 · 20 · 30 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
+
+   Role map used across these pages: 12 chips/badges · 14 body-secondary, labels, meta · 16 body, inputs · 18 sub-titles (choice cards, notice, coordinates), lead · 20 card titles · 24 sub-section titles · 36 / 60 page `h1`.
+9. **Avatars** use the scale too (`app-custom-avatar`: xs/sm 12 · md 16 · lg 20 · xl 24 · 2xl 30); never pass a raw `fontSize`. On phones, step initials down so they never exceed the page title.
+10. Illustrative mock UI (how-it-works previews) may use 12px throughout; it is `aria-hidden` decoration, not body copy.
 
 ---
 

@@ -473,6 +473,11 @@
     padding: var(--card-padding);
   }
 
+  // Initials must not outrank the page title (24px on phones).
+  :host ::ng-deep .pp-avatar app-custom-avatar {
+    --cp-avatar-font-size: var(--text-xl);
+  }
+
   .pp-notice__action {
     width: 100%;
   }

@@ -70,7 +70,7 @@
         <section class="pp-card pp-identity" aria-label="Account">
           <div class="pp-identity__top">
             <div class="pp-avatar">
-              <app-custom-avatar customSize="5rem" [name]="user()?.fullName || 'User'"
+              <app-custom-avatar size="2xl" [name]="user()?.fullName || 'User'"
                 [imageUrl]="profileImageUrl()" />
               <button type="button" class="pp-avatar__edit" aria-label="Upload profile photo" (click)="triggerFileInput()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"

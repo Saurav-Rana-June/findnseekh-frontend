@@ -158,8 +158,8 @@
       font-weight: 600;
     }
 
+    // Body copy stays at 14px; only captions/chips go to 12px.
     &__desc {
-      font-size: var(--text-xs);
       white-space: normal;
     }
 
