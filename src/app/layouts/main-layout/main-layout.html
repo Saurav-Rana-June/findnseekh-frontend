@@ -1,12 +1,14 @@
 <div class="main-layout">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <app-site-header
-    (loginRequested)="authModal.openLogin()"
-    (registerRequested)="authModal.openRegister('student')"
-  />
-  @if (showTeacherBanner()) {
-    <app-teacher-profile-banner />
-  }
+  <div class="main-layout__top">
+    <app-site-header
+      (loginRequested)="authModal.openLogin()"
+      (registerRequested)="authModal.openRegister('student')"
+    />
+    @if (showTeacherBanner()) {
+      <app-teacher-profile-banner />
+    }
+  </div>
   <main id="main" class="main-layout__content">
     <router-outlet />
   </main>

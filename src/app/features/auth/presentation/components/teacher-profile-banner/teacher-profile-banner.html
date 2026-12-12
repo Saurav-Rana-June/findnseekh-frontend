@@ -1,9 +1,19 @@
-<div class="teacher-banner">
-  <div class="page-container">
-    <app-custom-notice role="status" title="Complete your teacher profile to publish skills"
-      description="Your teacher account is created. Finish your bio, qualification and teaching coordinates so students can discover your listings.">
-      <app-custom-primary-button notice-action trailingIcon="arrow-right" label="Complete Profile"
-        (clicked)="navigateToProfile()" />
-    </app-custom-notice>
+<div class="teacher-banner" role="status">
+  <div class="page-container teacher-banner__inner">
+    <span class="teacher-banner__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="8" y="2" width="8" height="4" rx="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v4M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
+        <circle cx="17" cy="17" r="4" />
+        <path d="M17 15.5V17l1 1" />
+      </svg>
+    </span>
+    <p class="teacher-banner__text">
+      <strong>Complete your teacher profile<span class="teacher-banner__tail"> to publish skills</span>.</strong>
+      <span class="teacher-banner__desc">Add your bio, qualification and teaching location so students can find your listings.</span>
+    </p>
+    <app-custom-primary-button size="sm" trailingIcon="arrow-right" label="Complete Profile"
+      (clicked)="navigateToProfile()" />
   </div>
 </div>

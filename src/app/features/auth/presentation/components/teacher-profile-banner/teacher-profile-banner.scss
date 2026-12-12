@@ -1,11 +1,60 @@
-// Sits between the header and the page; the cream ground matches the redesigned pages below it.
+// Full-width strip pinned directly under the site header (the sticky wrapper lives in main-layout).
 .teacher-banner {
-  padding-top: var(--space-xl);
-  background: var(--color-cream);
+  background: var(--color-warning-50);
+  border-bottom: 1px solid var(--color-warning-200);
+  color: var(--color-warning-900);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 3.75rem;
+    padding-block: var(--space-sm);
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  &__desc {
+    margin-left: 4px;
+  }
+
+  app-custom-primary-button {
+    flex-shrink: 0;
+  }
 }
 
-@media (max-width: 639px) {
-  .teacher-banner {
-    padding-top: var(--space-md);
+@media (max-width: 1199px) {
+  .teacher-banner__desc {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .teacher-banner__tail {
+    display: none;
+  }
+
+  .teacher-banner__icon {
+    display: none;
   }
 }
