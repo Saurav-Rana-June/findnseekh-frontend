@@ -74,6 +74,7 @@ Rules:
    | Teacher list | 12 · 14 · 16 · 18 · 20 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
    | Teacher profile (+ modal) | 12 · 14 · 16 · 18 · 20 · 24 · 36 | 12 · 14 · 16 · 18 · 20 · 24 · 30 |
    | Account profile (teacher) | 12 · 14 · 16 · 18 · 20 · 30 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
+   | My teaching listings | 12 · 14 · 16 · 18 · 20 · 36 | 12 · 14 · 16 · 18 · 24 |
 
    Role map used across these pages: 12 chips/badges · 14 body-secondary, labels, meta · 16 body, inputs · 18 sub-titles (choice cards, notice, coordinates), lead · 20 card titles · 24 sub-section titles · 36 / 60 page `h1`.
 9. **Avatars** use the scale too (`app-custom-avatar`: xs/sm 12 · md 16 · lg 20 · xl 24 · 2xl 30); never pass a raw `fontSize`. On phones, step initials down so they never exceed the page title.
@@ -203,6 +204,20 @@ Splits collapse to one column @1020. @639 the profile card actions become Save |
 
 Mobile @639: header actions and the footer buttons go full-width; card padding uses `--card-padding`.
 
+## 5d. Management list (My teaching listings — fifth reference screen)
+
+`listings-page.html` is the pattern for **"my items" management pages**:
+
+| Block | Pattern |
+|-------|---------|
+| Notice | The global `app-teacher-profile-banner` renders `app-custom-notice` on the cream ground above every page while the teacher profile is incomplete (hidden on `/profile`, which has its own notice with progress). |
+| Header | Back button + breadcrumb, `section-title` + `section-lead`, one primary action (Create Listing, `plus` icon) |
+| Toolbar | Status chips with counts (`status-pill size="xl"`, `solid` when active) + pill-shaped search field (`ariaLabel`, no visible label); divider below. Chips scroll in one row @639. |
+| Grid | `card-grid card-grid--2` (2 → 1 @639) of `app-custom-course-card [customActions] [iconSrc]` with side status badge (`soft` published · `warning` draft · `muted` paused) |
+| Actions | Button pyramid per card: Edit / Delete = `secondary` (Delete hovers red), Pause = `tonal`, Publish = primary. @639 the price gets its own line and the actions split one row. |
+| Delete | `app-custom-modal [showFooter]="true"`: Keep (`secondary`) + Delete (`danger`) — destructive styling only in the confirmation step. |
+| Empty | `app-custom-empty-state` with "Show all listings" (filtered) or "Create Listing" (none yet) |
+
 ## 6. Token cheat sheet
 
 Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
@@ -213,6 +228,7 @@ Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
 - Sage surfaces: `--color-primary-50` (section tint), `--color-primary-100` (map / media / chips), `--color-primary-200` (map roads, borders on sage)
 - Neutrals: `--color-cream`, `--color-white`, `--color-text`, `--color-muted`, `--color-border`, `--color-border-strong`
 - Accents: `--color-star` (rating star), `--color-on-primary-muted` (body copy on the green band)
+- Danger: `--color-danger`, `--color-danger-hover` (delete confirmation)
 - Warning surfaces: `--color-warning-50` (bg), `--color-warning-200` (border), `--color-warning-900` (text) — completion notices, `warning` pills
 
 **Spacing** — `--space-3xs` .125 · `--space-2xs` .25 · `--space-xs` .5 · `--space-sm` .75 · `--space-md` 1 · `--space-lg` 1.5 · `--space-xl` 2 · `--space-2xl` 3 · `--space-3xl` 4 (rem)
@@ -279,8 +295,10 @@ Keep **HTML** `size="lg"` or `size="md"` for desktop; mobile appearance is drive
 | `custom-segmented-control` | Single-choice pill toggle, `[(value)]`, `aria-pressed`; list-page mode filter, enquiry modal mode |
 | `custom-star-rating` | Five read-only stars (`--color-star`), `sm|md`, accessible "N out of 5 stars" |
 | `custom-primary-button` | Variants incl. `secondary` (white outlined pill: Save, Share, "View all …"), `tonal` (sage fill: Add skill, Use current location), `link`, `outline-light`; icons incl. `heart`, `share`, `list`, `logout`, `navigation`; `form` input for submit buttons outside their form |
+| `custom-notice` | Amber (or `tone="info"`) attention card: icon, title, `[notice-meta]` pill, description, `[notice-action]` button (full-width @639) |
 | `custom-choice-cards` | Radio group as selectable cards (title, hint, radio dot), `[(value)]`, arrow keys, `columns`; teaching mode, learning mode, level |
 | `custom-skills-editor` | Removable skill chips + input (Enter / comma / "a, b; c") + `tonal` Add + Quick-add suggestions with "+N more"; `[(skills)]` |
+| `custom-course-card` (management) | `[customActions]` + `[iconSrc]` (category tile via `categoryIconUrl()`), `has-custom-actions` mobile footer |
 | `teacher-location-coordinates` | `appearance="card"` (sign-up step) or `"plain"` (divider sub-section inside a form card) |
 | `custom-dropdown` | Trigger hooks: `--dropdown-trigger-min-height`, `-padding-x`, `-font-size`, `-border` to match toolbar controls |
 
@@ -386,6 +404,8 @@ Not in `home-page.html`, but the same **639px density** idea applies (header: sm
 | Teacher profile page | `src/app/features/teachers/presentation/pages/teacher-profile-page/` |
 | Segmented control | `shared/.../custom-segmented-control/` |
 | Star rating | `shared/.../custom-star-rating/` |
+| My teaching listings | `src/app/features/listings/presentation/pages/listings-page/` |
+| Notice | `shared/.../custom-notice/` |
 | Profile / settings page | `src/app/features/profile/presentation/pages/profile-page/` |
 | Choice cards | `shared/.../custom-choice-cards/` |
 | Skills editor | `shared/.../custom-skills-editor/` |

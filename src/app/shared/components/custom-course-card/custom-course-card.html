@@ -1,9 +1,15 @@
-<article class="course-card" [class.is-selected]="isSelected()" [attr.data-badge]="badgePosition()">
+<article class="course-card" [class.is-selected]="isSelected()" [class.has-custom-actions]="customActions()"
+  [attr.data-badge]="badgePosition()">
   @if (badgeLabel() && badgePosition() === 'top') {
     <app-custom-status-pill class="course-card__badge" [label]="badgeLabel()" [variant]="badgeVariant()" size="sm" />
   }
 
   <div class="course-card__top">
+    @if (iconSrc(); as src) {
+      <span class="course-card__icon" aria-hidden="true">
+        <img [src]="src" alt="" width="24" height="24" />
+      </span>
+    }
     <div class="course-card__main">
       <h3 class="course-card__title">{{ course().title }}</h3>
       <div class="course-card__meta">

@@ -39,29 +39,13 @@
     }
 
     @if (isTeacher() && firstIncomplete(); as next) {
-    <section class="pp-notice" aria-label="Profile completion status">
-      <span class="pp-notice__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <rect x="8" y="2" width="8" height="4" rx="1" />
-          <path d="M16 4h2a2 2 0 0 1 2 2v4M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
-          <circle cx="17" cy="17" r="4" />
-          <path d="M17 15.5V17l1 1" />
-        </svg>
-      </span>
-      <div class="pp-notice__text">
-        <div class="pp-notice__title-row">
-          <h2 class="pp-notice__title">Complete your teacher profile to publish skills</h2>
-          <app-custom-status-pill variant="warning" size="sm" [label]="readyCount() + ' of 4 sections ready'" />
-        </div>
-        <p class="pp-notice__desc">
-          Add your bio, qualification, years of experience, skills and teaching coordinates so nearby students can
-          find and connect with you.
-        </p>
-      </div>
-      <app-custom-primary-button class="pp-notice__action" trailingIcon="arrow-right" label="Complete missing fields"
+    <app-custom-notice class="pp-notice" ariaLabel="Profile completion status"
+      title="Complete your teacher profile to publish skills"
+      description="Add your bio, qualification, years of experience, skills and teaching coordinates so nearby students can find and connect with you.">
+      <app-custom-status-pill notice-meta variant="warning" size="sm" [label]="readyCount() + ' of 4 sections ready'" />
+      <app-custom-primary-button notice-action trailingIcon="arrow-right" label="Complete missing fields"
         (clicked)="scrollToSection(next.id)" />
-    </section>
+    </app-custom-notice>
     }
 
     <div class="pp-layout">

@@ -9,7 +9,9 @@ export type StatusPillVariant =
   | 'success'
   | 'warning'
   | 'danger'
-  | 'info';
+  | 'info'
+  /** Grey, de-emphasised state (e.g. a paused listing). */
+  | 'muted';
 
 /** `xl` is the touch-height chip (2.75rem) used for filter / suggestion chips. */
 export type StatusPillSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -252,6 +254,12 @@ export type StatusPillIcon = 'none' | 'location' | 'spark' | 'check' | 'dot';
       --_bg: #ecfdf3;
       --_border: #abefc6;
       --_color: #067647;
+    }
+
+    .cp-pill[data-variant='muted'] {
+      --_bg: var(--color-cream-200);
+      --_border: var(--color-border);
+      --_color: var(--color-muted);
     }
 
     .cp-pill[data-variant='warning'] {

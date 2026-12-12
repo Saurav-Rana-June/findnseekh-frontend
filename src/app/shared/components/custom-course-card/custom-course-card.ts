@@ -61,6 +61,8 @@ export class CustomCourseCard {
   /** `side`: badge beside the title (listings dashboard). `top`: eyebrow badge above it (profile). */
   readonly badgePosition = input<'side' | 'top'>('side');
   readonly actionSize = input<CustomButtonSize>('sm');
+  /** Optional category glyph shown in a sage tile before the title (teacher's own listings). */
+  readonly iconSrc = input<string | null>(null);
   /** When true, the actions area is the projected `[course-actions]` content. */
   readonly customActions = input<boolean>(false);
   /** Optional price string. Falls back to the built-in currency formatter. */

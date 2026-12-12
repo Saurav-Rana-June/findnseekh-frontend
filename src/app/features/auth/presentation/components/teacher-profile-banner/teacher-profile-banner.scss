@@ -1,41 +1,11 @@
+// Sits between the header and the page; the cream ground matches the redesigned pages below it.
 .teacher-banner {
-  background: var(--color-primary-50, #eef4f0);
-  border-bottom: 1px solid var(--color-primary-200, #bcd3c6);
-  padding: 0.75rem 0;
+  padding-top: var(--space-xl);
+  background: var(--color-cream);
 }
 
-.teacher-banner__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+@media (max-width: 639px) {
+  .teacher-banner {
+    padding-top: var(--space-md);
+  }
 }
-
-.teacher-banner__content {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-
-.teacher-banner__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.625rem;
-  border-radius: var(--radius-pill, 999px);
-  background: var(--color-primary, #174e38);
-  color: var(--color-white, #ffffff);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.teacher-banner__text {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text, #1f2937);
-}
-

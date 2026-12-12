@@ -139,6 +139,10 @@ button {
     flex: 1;
   }
 
+  &--2 {
+    --card-grid-cols: 2;
+  }
+
   &--4 {
     --card-grid-cols: 4;
   }
@@ -150,6 +154,7 @@ button {
   @media (max-width: 639px) {
     --card-grid-gap: var(--space-md);
 
+    &--2,
     &--3 {
       --card-grid-cols: 1;
     }

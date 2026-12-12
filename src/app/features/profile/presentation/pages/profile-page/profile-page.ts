@@ -25,6 +25,7 @@ import {
 } from '../../../../../shared/components/custom-choice-cards/custom-choice-cards';
 import { CustomCloseOutlinedButton } from '../../../../../shared/components/custom-close-outlined-button/custom.close.outlined.button';
 import { CustomImageCropperModalComponent } from '../../../../../shared/components/custom-image-cropper-modal/custom-image-cropper-modal';
+import { CustomNotice } from '../../../../../shared/components/custom-notice/custom-notice';
 import { CustomInlineAlert } from '../../../../../shared/components/custom-inline-alert/custom-inline-alert';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
 import { CustomSkillsEditor } from '../../../../../shared/components/custom-skills-editor/custom-skills-editor';
@@ -95,6 +96,7 @@ const SKILL_SUGGESTIONS: readonly string[] = [
     CustomCloseOutlinedButton,
     CustomImageCropperModalComponent,
     CustomInlineAlert,
+    CustomNotice,
     CustomPrimaryButton,
     CustomSkillsEditor,
     CustomStatusPill,

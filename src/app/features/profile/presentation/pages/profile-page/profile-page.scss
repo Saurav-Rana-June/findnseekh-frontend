@@ -42,64 +42,10 @@
   margin-bottom: var(--space-lg);
 }
 
-// ── Completion notice ──
+// Completion notice (shared app-custom-notice); only spacing lives here.
 .pp-notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-md);
+  display: block;
   margin-bottom: var(--space-xl);
-  padding: var(--card-padding);
-  border: 1px solid var(--color-warning-200);
-  border-radius: var(--radius-lg);
-  background: var(--color-warning-50);
-  color: var(--color-warning-900);
-  box-shadow: var(--shadow-rest);
-
-  &__icon {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    background: var(--color-white);
-
-    svg {
-      width: var(--icon-size-lg);
-      height: var(--icon-size-lg);
-    }
-  }
-
-  &__text {
-    display: flex;
-    flex: 1 1 24rem;
-    flex-direction: column;
-    gap: var(--space-2xs);
-    min-width: 0;
-  }
-
-  &__title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-
-  &__title {
-    color: inherit;
-    font-size: var(--text-lg);
-    font-weight: 600;
-  }
-
-  &__desc {
-    font-size: var(--text-sm);
-    line-height: var(--leading-normal);
-  }
-
-  &__action {
-    flex-shrink: 0;
-  }
 }
 
 // ── Two-column layout ──
@@ -478,10 +424,6 @@
     --cp-avatar-font-size: var(--text-xl);
   }
 
-  .pp-notice__action {
-    width: 100%;
-  }
-
   .pp-actions {
     flex-direction: column;
     align-items: stretch;
@@ -495,7 +437,7 @@
     }
   }
 
-  :host ::ng-deep :is(.pp-head__actions, .pp-actions__buttons, .pp-notice__action) app-custom-primary-button {
+  :host ::ng-deep :is(.pp-head__actions, .pp-actions__buttons) app-custom-primary-button {
     --cp-btn-min-height: var(--control-height-md);
     --cp-btn-padding-x: var(--control-padding-x-md);
     --cp-btn-font-size: var(--control-font-md);

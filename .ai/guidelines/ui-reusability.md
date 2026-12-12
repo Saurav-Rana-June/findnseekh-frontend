@@ -90,6 +90,7 @@ src/app/
 │   │   ├── custom-close-outlined-button/
 │   │   ├── custom-empty-state/
 │   │   ├── custom-modal/
+│   │   ├── custom-notice/
 │   │   ├── custom-primary-button/
 │   │   ├── custom-search-bar/
 │   │   ├── custom-segmented-control/

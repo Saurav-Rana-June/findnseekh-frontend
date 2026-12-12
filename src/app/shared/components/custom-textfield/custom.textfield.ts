@@ -238,6 +238,7 @@ let nextTextFieldId = 0;
           [readonly]="readonly()"
           [disabled]="isDisabled()"
           [attr.aria-invalid]="invalid() ? 'true' : null"
+          [attr.aria-label]="label() ? null : ariaLabel() || null"
           [attr.aria-describedby]="describedById()"
           (input)="handleInput($event)"
           (blur)="handleBlur($event)"
@@ -380,6 +381,8 @@ export class CustomTextField implements ControlValueAccessor {
   readonly hint = input<string>('');
   readonly errorMessage = input<string>('');
   readonly placeholder = input<string>('');
+  /** Accessible name when the field has no visible `label` (e.g. a toolbar search box). */
+  readonly ariaLabel = input<string>('');
   readonly type = input<CustomTextFieldType>('text');
   readonly size = input<CustomTextFieldSize>('md');
   readonly autocomplete = input<string>('off');

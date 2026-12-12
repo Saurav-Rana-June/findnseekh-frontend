@@ -1,18 +1,15 @@
-import { CommonModule, Location } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  OnInit,
-} from '@angular/core';
+import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthStore } from '../../../../auth/presentation/state/auth.store';
-import { CustomBreadcrumb, BreadcrumbItem } from '../../../../../shared/components/custom-breadcrumb/custom-breadcrumb';
+import {
+  BreadcrumbItem,
+  CustomBreadcrumb,
+} from '../../../../../shared/components/custom-breadcrumb/custom-breadcrumb';
+import { CustomCloseOutlinedButton } from '../../../../../shared/components/custom-close-outlined-button/custom.close.outlined.button';
 import { CustomCourseCard } from '../../../../../shared/components/custom-course-card/custom-course-card';
+import { CustomEmptyState } from '../../../../../shared/components/custom-empty-state/custom-empty-state';
 import { CustomInlineAlert } from '../../../../../shared/components/custom-inline-alert/custom-inline-alert';
 import { CustomModal } from '../../../../../shared/components/custom-modal/custom.modal';
-import { CustomPageHeader } from '../../../../../shared/components/custom-page-header/custom-page-header';
 import { CustomPrimaryButton } from '../../../../../shared/components/custom-primary-button/custom.primary.button';
 import {
   CustomStatusPill,
@@ -20,25 +17,32 @@ import {
 } from '../../../../../shared/components/custom-status-pill/custom.status.pill';
 import { CustomTextField } from '../../../../../shared/components/custom-textfield/custom.textfield';
 import { LoaderComponent } from '../../../../../shared/components/loader/loader';
+import { categoryIconUrl } from '../../../../../shared/utils/teacher-format.utils';
+import { AuthStore } from '../../../../auth/presentation/state/auth.store';
 import {
   TeachingListing,
   TeachingListingStatus,
 } from '../../../domain/entities/teaching-listing.entity';
 import { ListingFilterOption, ListingsStore } from '../../state/listings.store';
 
+interface StatusFilter {
+  readonly value: ListingFilterOption;
+  readonly label: string;
+  readonly count: number;
+}
+
 @Component({
   selector: 'app-listings-page',
-  standalone: true,
   imports: [
-    CommonModule,
     CustomBreadcrumb,
-    CustomPageHeader,
-    CustomInlineAlert,
+    CustomCloseOutlinedButton,
     CustomCourseCard,
+    CustomEmptyState,
+    CustomInlineAlert,
+    CustomModal,
     CustomPrimaryButton,
     CustomStatusPill,
     CustomTextField,
-    CustomModal,
     LoaderComponent,
   ],
   templateUrl: './listings-page.html',
@@ -57,9 +61,28 @@ export class ListingsPage implements OnInit {
     { label: 'Teaching Listings' },
   ];
 
-  readonly isTeacher = computed(() =>
-    Boolean(this.authStore.user()?.roles.includes('teacher')),
+  readonly isTeacher = computed(() => Boolean(this.authStore.user()?.roles.includes('teacher')));
+
+  protected readonly filters = computed<readonly StatusFilter[]>(() => [
+    { value: 'all', label: 'All', count: this.store.totalCount() },
+    { value: 'published', label: 'Published', count: this.store.publishedCount() },
+    { value: 'draft', label: 'Drafts', count: this.store.draftCount() },
+    { value: 'paused', label: 'Paused', count: this.store.pausedCount() },
+  ]);
+
+  protected readonly emptyTitle = computed(() =>
+    this.store.searchQuery() || this.store.filterStatus() !== 'all'
+      ? 'No listings match'
+      : 'No teaching listings yet',
   );
+
+  protected readonly emptyDescription = computed(() => {
+    const query = this.store.searchQuery();
+    const status = this.store.filterStatus();
+    if (query) return `No classes match "${query}". Try another title or skill.`;
+    if (status !== 'all') return `You have no ${this.getStatusLabel(status).toLowerCase()} classes.`;
+    return 'Create your first class so nearby students can find and enquire about it.';
+  });
 
   ngOnInit(): void {
     this.store.loadAll();
@@ -73,11 +96,16 @@ export class ListingsPage implements OnInit {
     this.store.setSearchQuery(query);
   }
 
+  protected onShowAll(): void {
+    this.store.setSearchQuery('');
+    this.store.setFilterStatus('all');
+  }
+
   onBack(): void {
     if (typeof window !== 'undefined' && window.history.length > 1) {
       this.location.back();
     } else {
-      this.router.navigate(['/']);
+      this.router.navigate(['/profile']);
     }
   }
 
@@ -85,21 +113,12 @@ export class ListingsPage implements OnInit {
     this.router.navigate(['/listings', 'new']);
   }
 
-  openCreateModal(): void {
-    this.onCreateNew();
-  }
-
   onEdit(listing: TeachingListing): void {
     this.router.navigate(['/listings', listing.id, 'edit']);
   }
 
-  openEditModal(listing: TeachingListing): void {
-    this.onEdit(listing);
-  }
-
   onToggleStatus(listing: TeachingListing): void {
-    const targetStatus: TeachingListingStatus =
-      listing.status === 'published' ? 'paused' : 'published';
+    const targetStatus: TeachingListingStatus = listing.status === 'published' ? 'paused' : 'published';
     this.store.toggleListingStatus(listing.id, targetStatus);
   }
 
@@ -115,14 +134,18 @@ export class ListingsPage implements OnInit {
     this.store.confirmDelete();
   }
 
+  protected iconFor(listing: TeachingListing): string | null {
+    return categoryIconUrl(listing.categoryName);
+  }
+
   getStatusVariant(status: TeachingListingStatus): StatusPillVariant {
     switch (status) {
       case 'published':
-        return 'success';
+        return 'soft';
       case 'draft':
         return 'warning';
       case 'paused':
-        return 'neutral';
+        return 'muted';
       case 'archived':
       default:
         return 'danger';
@@ -144,9 +167,5 @@ export class ListingsPage implements OnInit {
       default:
         return 'Unknown';
     }
-  }
-
-  formatPrice(amount: number, unit: string): string {
-    return `₹${amount.toLocaleString('en-IN')} / ${unit}`;
   }
 }

@@ -1,125 +1,95 @@
-<div class="listings-page">
+<div class="section section--cream lp">
   <div class="page-container">
-    <!-- Breadcrumb -->
-    <app-custom-breadcrumb [items]="breadcrumbs" />
-
-    <app-custom-page-header
-      title="My Teaching Listings"
-      subtitle="Manage your published subjects, pricing, and class details."
-    >
-      <app-custom-primary-button variant="primary" size="sm" label="+ Create Listing" (clicked)="onCreateNew()" />
-    </app-custom-page-header>
-
-    <!-- Alerts -->
-    @if (store.successMessage(); as msg) {
-      <app-custom-inline-alert variant="success" [message]="msg" />
-    }
-
-    @if (store.error(); as err) {
-      <app-custom-inline-alert variant="error" [message]="err" />
-    }
-
-    <!-- Filter Bar (matching requests-page) -->
-    <div class="filter-bar">
-      <div class="filter-pills" role="group" aria-label="Filter listings by status">
-        <app-custom-status-pill label="All" [interactive]="true" [active]="store.filterStatus() === 'all'" size="sm"
-          (clicked)="onFilterChange('all')" />
-        <app-custom-status-pill label="Published" variant="success" [interactive]="true"
-          [active]="store.filterStatus() === 'published'" size="sm" (clicked)="onFilterChange('published')" />
-        <app-custom-status-pill label="Drafts" variant="warning" [interactive]="true"
-          [active]="store.filterStatus() === 'draft'" size="sm" (clicked)="onFilterChange('draft')" />
-        <app-custom-status-pill label="Paused" variant="neutral" [interactive]="true"
-          [active]="store.filterStatus() === 'paused'" size="sm" (clicked)="onFilterChange('paused')" />
+    <!-- Header: back + breadcrumb, title, primary action -->
+    <div class="lp-head">
+      <div class="lp-head__nav">
+        <app-custom-close-outlined-button icon="back" ariaLabel="Back to profile" (clicked)="onBack()" />
+        <app-custom-breadcrumb [flush]="true" [items]="breadcrumbs" />
       </div>
 
-      <div class="search-box">
-        <app-custom-textfield size="sm" leadingIcon="search" placeholder="Search by class title or skill..."
-          [value]="store.searchQuery()" (valueChange)="onSearchChange($event)" />
+      <div class="lp-head__row">
+        <div>
+          <h1 class="section-title">My teaching listings</h1>
+          <p class="section-lead">Manage your published subjects, pricing, and class details.</p>
+        </div>
+        <app-custom-primary-button class="lp-head__create" leadingIcon="plus" label="Create Listing"
+          (clicked)="onCreateNew()" />
       </div>
     </div>
 
-    <!-- Listings Content List -->
-    <section class="listings-content">
-      @if (store.isLoading()) {
-      <div class="loading-state">
-        <app-loader size="md" label="Loading listings..." />
-      </div>
-      } @else if (store.filteredListings().length === 0) {
-      <div class="empty-state">
-        <div class="empty-state__icon" aria-hidden="true">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-          </svg>
-        </div>
-        <h2 class="empty-state__title">No listings found</h2>
-        <p class="empty-state__desc">
-          @if (store.searchQuery()) {
-          No classes match your search for "{{ store.searchQuery() }}".
-          } @else if (store.filterStatus() !== 'all') {
-          No classes under status "{{ getStatusLabel(store.filterStatus()) }}".
-          } @else {
-          You haven't created any teaching listings yet.
-          }
-        </p>
+    @if (store.successMessage(); as msg) {
+    <app-custom-inline-alert class="lp-alert" variant="success" [message]="msg" />
+    }
+    @if (store.error(); as err) {
+    <app-custom-inline-alert class="lp-alert" variant="error" [message]="err" />
+    }
 
-        @if (store.searchQuery() || store.filterStatus() !== 'all') {
-        <app-custom-primary-button label="Show All" variant="outline" size="sm" (clicked)="onFilterChange('all')" />
-        } @else {
-        <app-custom-primary-button label="Create Listing" variant="primary" size="sm" (clicked)="onCreateNew()" />
+    <!-- Toolbar: status filters + search -->
+    <div class="lp-toolbar">
+      <div class="lp-toolbar__chips" role="group" aria-label="Filter listings by status">
+        @for (f of filters(); track f.value) {
+        <app-custom-status-pill size="xl" [variant]="store.filterStatus() === f.value ? 'solid' : 'neutral'"
+          [interactive]="true" [active]="store.filterStatus() === f.value" [label]="f.label + ' (' + f.count + ')'"
+          (clicked)="onFilterChange(f.value)" />
         }
       </div>
+
+      <app-custom-textfield class="lp-toolbar__search" fieldId="listing-search" leadingIcon="search"
+        placeholder="Search by class title or skill…" ariaLabel="Search listings by class title or skill"
+        borderRadius="var(--radius-pill)" [value]="store.searchQuery()" (valueChange)="onSearchChange($event)" />
+    </div>
+
+    <!-- Listings -->
+    @if (store.isLoading()) {
+    <div class="lp-state">
+      <app-loader size="lg" label="Loading listings…" />
+    </div>
+    } @else if (store.filteredListings().length === 0) {
+    <app-custom-empty-state [title]="emptyTitle()" [description]="emptyDescription()">
+      @if (store.searchQuery() || store.filterStatus() !== 'all') {
+      <app-custom-primary-button action variant="secondary" label="Show all listings" (clicked)="onShowAll()" />
       } @else {
-      <div class="listings-list">
-        @for (listing of store.filteredListings(); track listing.id) {
-        <app-custom-course-card
-          [course]="listing"
-          [customActions]="true"
-          [priceLabel]="formatPrice(listing.priceAmount, listing.priceUnit)"
-          [badgeLabel]="getStatusLabel(listing.status)"
-          [badgeVariant]="getStatusVariant(listing.status)"
-        >
-          <app-custom-primary-button course-actions variant="ghost" size="sm" label="Edit" (clicked)="onEdit(listing)" />
-          <app-custom-primary-button course-actions variant="ghost" size="sm" label="Delete" (clicked)="openDeleteModal(listing)" />
+      <app-custom-primary-button action leadingIcon="plus" label="Create Listing" (clicked)="onCreateNew()" />
+      }
+    </app-custom-empty-state>
+    } @else {
+    <ul class="card-grid card-grid--2">
+      @for (listing of store.filteredListings(); track listing.id) {
+      <li>
+        <app-custom-course-card [course]="listing" [customActions]="true" [iconSrc]="iconFor(listing)"
+          [badgeLabel]="getStatusLabel(listing.status)" [badgeVariant]="getStatusVariant(listing.status)">
+          <app-custom-primary-button course-actions variant="secondary" size="sm" leadingIcon="edit" label="Edit"
+            [ariaLabel]="'Edit ' + listing.title" (clicked)="onEdit(listing)" />
+          <app-custom-primary-button course-actions variant="secondary" size="sm" leadingIcon="trash" label="Delete"
+            hoverTextColor="var(--color-danger)" hoverBorderColor="var(--color-danger)"
+            [ariaLabel]="'Delete ' + listing.title" (clicked)="openDeleteModal(listing)" />
           @if (listing.status === 'published') {
-            <app-custom-primary-button
-              course-actions
-              variant="outline"
-              size="sm"
-              label="Pause"
-              [loading]="store.actionLoadingId() === listing.id"
-              (clicked)="onToggleStatus(listing)"
-            />
+          <app-custom-primary-button course-actions variant="tonal" size="sm" label="Pause"
+            [loading]="store.actionLoadingId() === listing.id" (clicked)="onToggleStatus(listing)" />
           } @else {
-            <app-custom-primary-button
-              course-actions
-              variant="primary"
-              size="sm"
-              label="Publish"
-              [loading]="store.actionLoadingId() === listing.id"
-              (clicked)="onToggleStatus(listing)"
-            />
+          <app-custom-primary-button course-actions size="sm" label="Publish"
+            [loading]="store.actionLoadingId() === listing.id" (clicked)="onToggleStatus(listing)" />
           }
         </app-custom-course-card>
-        }
-      </div>
+      </li>
       }
-    </section>
+    </ul>
+    }
   </div>
 
-  <!-- Delete Confirmation Modal (kept as modal) -->
-  <app-custom-modal [open]="store.isDeleteModalOpen()" title="Delete Teaching Listing" size="sm"
+  <!-- Delete confirmation -->
+  <app-custom-modal [open]="store.isDeleteModalOpen()" title="Delete teaching listing" size="sm" [showFooter]="true"
     (closed)="closeDeleteModal()">
-    <div modal-body class="delete-modal-body">
+    <div modal-body class="lp-delete">
       <p>
-        Are you sure you want to delete
-        <strong>{{ store.listingToDelete()?.title }}</strong>?
+        Delete <strong>{{ store.listingToDelete()?.title }}</strong>? Students will no longer see it, and this can't be
+        undone.
       </p>
     </div>
 
-    <div modal-footer class="delete-modal-footer">
-      <app-custom-primary-button variant="ghost" size="sm" label="Keep Listing" (clicked)="closeDeleteModal()" />
-      <app-custom-primary-button variant="primary" size="sm" label="Yes, Delete"
+    <div modal-footer class="lp-delete__actions">
+      <app-custom-primary-button variant="secondary" label="Keep listing" (clicked)="closeDeleteModal()" />
+      <app-custom-primary-button variant="danger" label="Delete listing"
         [loading]="store.actionLoadingId() === store.listingToDelete()?.id" (clicked)="confirmDelete()" />
     </div>
   </app-custom-modal>

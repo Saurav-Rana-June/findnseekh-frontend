@@ -1,128 +1,130 @@
-.listings-page {
-  min-height: calc(100vh - var(--nav-height, 72px));
-  background: var(--color-bg, #ffffff);
-  padding: 24px 0 64px;
+// Teacher's own listings. Cards, chips, search field, empty state and modal are shared;
+// this file only lays out the header, toolbar and modal body.
+
+:host {
+  display: block;
 }
 
-/* Filter Bar */
-.filter-bar {
+.lp {
+  padding-block: var(--space-xl) var(--space-3xl);
+}
+
+// ── Header ──
+.lp-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+}
+
+.lp-alert {
+  display: block;
+  margin-bottom: var(--space-lg);
+}
+
+// ── Toolbar ──
+.lp-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 18px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--color-border, #e4e7e0);
-}
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
 
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.search-box {
-  width: 100%;
-  max-width: 300px;
-}
-
-/* Content */
-.listings-content {
-  min-height: 240px;
-}
-
-.loading-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 0;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 48px 20px;
-  background: var(--color-surface, #f8fafc);
-  border: 1px dashed var(--color-border, #d1d5db);
-  border-radius: var(--radius-md, 16px);
-  max-width: 480px;
-  margin: 20px auto;
-
-  &__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: var(--color-primary-50, #eef4f0);
-    color: var(--color-primary, #174e38);
-    margin-bottom: 14px;
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
   }
 
-  &__title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--color-text-primary, #111827);
-    margin: 0 0 6px;
-  }
-
-  &__desc {
-    font-size: 0.88rem;
-    color: var(--color-muted, #6b7280);
-    line-height: 1.5;
-    margin: 0 0 18px;
+  &__search {
+    flex: 0 1 20rem;
+    min-width: 0;
   }
 }
 
-/* Listings Cards List (matching requests-page .enquiry-list & .enquiry-card) */
-.listings-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.lp-state {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-3xl);
+}
+
+// ── Delete modal ──
+.lp-delete {
+  line-height: var(--leading-normal);
+  color: var(--color-muted);
+
+  strong {
+    color: var(--color-text);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 760px) {
+  .lp-toolbar__search {
+    flex-basis: 100%;
+  }
 }
 
 @media (max-width: 639px) {
-  .listings-page {
-    padding: 16px 0 48px;
+  .lp {
+    padding-block: var(--space-md) var(--space-2xl);
   }
 
-  .search-box {
-    max-width: none;
+  .lp-head {
+    margin-bottom: var(--space-lg);
   }
 
-  .empty-state {
-    padding: 32px 16px;
+  .lp-head__create {
+    width: 100%;
+  }
 
-    &__title {
-      font-size: var(--text-lg);
+  :host ::ng-deep .lp-head__create {
+    --cp-btn-min-height: var(--control-height-md);
+    --cp-btn-font-size: var(--control-font-md);
+  }
+
+  // One scrollable row of status chips, bleeding to the screen edges.
+  .lp-toolbar__chips {
+    flex-wrap: nowrap;
+    width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
 
-    &__desc {
-      font-size: var(--text-sm);
+    > * {
+      flex-shrink: 0;
     }
   }
-}
 
-/* Delete Confirmation Modal */
-.delete-modal-body {
-  font-size: 0.92rem;
-  color: #374151;
-  line-height: 1.5;
-
-  p {
-    margin: 0;
+  .lp-delete__actions > * {
+    flex: 1;
   }
-
-  strong {
-    color: var(--color-primary, #174e38);
-  }
-}
-
-.delete-modal-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
 }
