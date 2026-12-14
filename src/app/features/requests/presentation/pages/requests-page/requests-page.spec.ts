@@ -123,9 +123,9 @@ describe('RequestsPage', () => {
 
   it('returns correct status pill variant and label', () => {
     expect(component.getStatusVariant('pending')).toBe('warning');
-    expect(component.getStatusVariant('accepted')).toBe('success');
-    expect(component.getStatusVariant('rejected')).toBe('danger');
-    expect(component.getStatusVariant('cancelled')).toBe('neutral');
+    expect(component.getStatusVariant('accepted')).toBe('soft');
+    expect(component.getStatusVariant('rejected')).toBe('muted');
+    expect(component.getStatusVariant('cancelled')).toBe('muted');
 
     expect(component.getStatusLabel('pending')).toBe('Pending');
     expect(component.getStatusLabel('accepted')).toBe('Accepted');

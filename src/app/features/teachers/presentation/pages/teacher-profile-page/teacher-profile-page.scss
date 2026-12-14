@@ -95,7 +95,7 @@
 
   &__specialty {
     font-family: var(--font-display);
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     font-weight: 600;
     color: var(--color-primary);
   }
@@ -105,7 +105,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-xs);
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
 
@@ -197,7 +197,7 @@
 }
 
 .tp-prose {
-  font-size: var(--text-lead);
+  font-size: var(--text-md);
   line-height: var(--leading-relaxed);
   color: var(--color-muted);
   text-wrap: pretty;
@@ -250,18 +250,19 @@
   }
 
   &__title {
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     font-weight: 600;
   }
 
   &__desc {
+    font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--color-muted);
   }
 
   &__tag {
     padding-top: var(--space-2xs);
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--color-primary);
   }
@@ -311,7 +312,7 @@
   // Big numeral, but never larger than the page title (the teacher's name).
   &__value {
     font-family: var(--font-display);
-    font-size: var(--text-4xl);
+    font-size: var(--text-3xl);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -346,7 +347,7 @@
 
   &__name {
     font-family: var(--font-sans);
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     font-weight: 600;
     letter-spacing: 0;
   }
@@ -357,6 +358,7 @@
   }
 
   &__text {
+    font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--color-muted);
   }
@@ -380,7 +382,7 @@
     color: var(--color-text);
     font: inherit;
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-md);
     font-weight: 600;
     text-align: left;
     cursor: pointer;
@@ -400,6 +402,7 @@
 
   &__answer {
     padding: 0 var(--card-padding) var(--space-md);
+    font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--color-muted);
   }
@@ -527,14 +530,14 @@
     }
 
     &__specialty {
-      font-size: var(--text-md);
+      font-size: var(--text-sm);
     }
 
     &__meta {
       font-size: var(--text-sm);
     }
 
-    // Enquire spans the row; Save / Share share the line above it.
+    // Enquire spans the row; Share sits on the line above it.
     &__actions {
       width: 100%;
 
@@ -572,15 +575,15 @@
   }
 
   .tp-prose {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
   }
 
   .tp-score__value {
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
   }
 
   .tp-faq__trigger {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
   }
 
   .tp-form__actions > * {

@@ -75,6 +75,7 @@ Rules:
    | Teacher profile (+ modal) | 12 · 14 · 16 · 18 · 20 · 24 · 36 | 12 · 14 · 16 · 18 · 20 · 24 · 30 |
    | Account profile (teacher) | 12 · 14 · 16 · 18 · 20 · 30 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
    | My teaching listings | 12 · 14 · 16 · 18 · 20 · 36 | 12 · 14 · 16 · 18 · 24 |
+   | Enquiries inbox | 12 · 14 · 16 · 18 · 20 · 36 | 12 · 14 · 16 · 18 · 20 · 24 |
 
    Role map used across these pages: 12 chips/badges · 14 body-secondary, labels, meta · 16 body, inputs · 18 sub-titles (choice cards, notice, coordinates), lead · 20 card titles · 24 sub-section titles · 36 / 60 page `h1`.
 9. **Avatars** use the scale too (`app-custom-avatar`: xs/sm 12 · md 16 · lg 20 · xl 24 · 2xl 30); never pass a raw `fontSize`. On phones, step initials down so they never exceed the page title.
@@ -218,6 +219,21 @@ Mobile @639: header actions and the footer buttons go full-width; card padding u
 | Delete | `app-custom-modal [showFooter]="true"`: Keep (`secondary`) + Delete (`danger`) — destructive styling only in the confirmation step. |
 | Empty | `app-custom-empty-state` with "Show all listings" (filtered) or "Create Listing" (none yet) |
 
+## 5e. Inbox (enquiries — sixth reference screen)
+
+`requests-page.html` is the pattern for **message/request inboxes**:
+
+| Block | Pattern |
+|-------|---------|
+| Header | Back + breadcrumb, `section-title` + lead (text depends on tab); Sent tab adds "Explore teachers" (`secondary`) |
+| Toolbar | Teachers get `app-custom-segmented-control` (Sent / Received, `badge` = pending count); status chips with counts (`xl`, `solid` active). Full-width switch and one scrolling chip row @639. |
+| Card | Stacked list (`rq-card`): `app-custom-avatar size="lg"`, name (`--text-xl`) + role pill (`muted`), meta (skill · date, 14px), status pill (`warning` pending · `soft` accepted · `muted` declined/cancelled). Cards that need a reply get a primary border. |
+| Reply | Quote box with reply icon: sage when accepted, cream when declined. |
+| Footer | `#LR-id` + actions: pending → Decline (`secondary`, red hover) + Accept (primary); otherwise "Accepted/Declined on …". Sent tab: View teacher (`link`) + Cancel request. Actions split the width @639. |
+| Confirm | `app-custom-modal [showFooter]="true"` — Keep (`secondary`) + Cancel (`danger`). |
+
+The modal **only renders its footer with `[showFooter]="true"`** — always set it when projecting `modal-footer`.
+
 ## 6. Token cheat sheet
 
 Sources: `src/styles/_variables.scss`, `src/styles/_tokens-density.scss`.
@@ -292,7 +308,8 @@ Keep **HTML** `size="lg"` or `size="md"` for desktop; mobile appearance is drive
 | `custom-status-pill` | Chips; `size="xl"` for filter/suggestion chips; `removable` for active-filter chips |
 | `custom-pagination` | 2.75rem page circles (active = primary), text Prev/Next (icons only @639) |
 | `custom-course-card` | `badgePosition="side"` (listings dashboard) or `"top"` (profile); price renders as bold value + muted unit; `actionSize` |
-| `custom-segmented-control` | Single-choice pill toggle, `[(value)]`, `aria-pressed`; list-page mode filter, enquiry modal mode |
+| `custom-segmented-control` | Options may carry a `badge` count (inbox pending). |
+| `custom-segmented-control` (base) | Single-choice pill toggle, `[(value)]`, `aria-pressed`; list-page mode filter, enquiry modal mode |
 | `custom-star-rating` | Five read-only stars (`--color-star`), `sm|md`, accessible "N out of 5 stars" |
 | `custom-primary-button` | Variants incl. `secondary` (white outlined pill: Save, Share, "View all …"), `tonal` (sage fill: Add skill, Use current location), `link`, `outline-light`; icons incl. `heart`, `share`, `list`, `logout`, `navigation`; `form` input for submit buttons outside their form |
 | `custom-notice` | Amber (or `tone="info"`) attention card: icon, title, `[notice-meta]` pill, description, `[notice-action]` button (full-width @639) |

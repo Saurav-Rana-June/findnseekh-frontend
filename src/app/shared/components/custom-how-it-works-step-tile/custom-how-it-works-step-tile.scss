@@ -71,7 +71,7 @@
   }
 
   &__desc {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--color-muted);
     text-wrap: pretty;
@@ -92,7 +92,7 @@
     }
 
     &__number {
-      font-size: var(--text-xl);
+      font-size: var(--text-lg);
     }
 
     // Horizontal line across the column gap.
@@ -115,7 +115,7 @@
     }
 
     &__title {
-      font-size: var(--text-xl);
+      font-size: var(--text-lg);
     }
 
     &__desc {

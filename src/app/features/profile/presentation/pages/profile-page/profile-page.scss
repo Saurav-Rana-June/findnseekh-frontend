@@ -107,7 +107,7 @@
   }
 
   &__title {
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     font-weight: 600;
   }
 
@@ -148,7 +148,7 @@
 
   &__name {
     overflow: hidden;
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;

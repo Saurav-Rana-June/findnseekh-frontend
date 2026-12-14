@@ -156,7 +156,7 @@
     }
 
     &__caption {
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
     }
 
     &__box {
@@ -166,16 +166,11 @@
 
     &__field,
     &__price {
-      font-size: var(--text-md);
-    }
-
-    &__field svg {
-      width: var(--icon-size-lg);
-      height: var(--icon-size-lg);
+      font-size: var(--text-sm);
     }
 
     &__message {
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
     }
 
     &__secondary {

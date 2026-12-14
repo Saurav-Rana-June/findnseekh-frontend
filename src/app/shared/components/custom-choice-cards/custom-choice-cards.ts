@@ -88,7 +88,7 @@ export interface ChoiceCardOption<T extends string = string> {
 
     .cp-choice__title {
       font-family: var(--font-display);
-      font-size: var(--text-lg);
+      font-size: var(--text-md);
       font-weight: 600;
     }
 

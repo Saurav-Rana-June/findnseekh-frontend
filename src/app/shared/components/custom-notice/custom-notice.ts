@@ -96,7 +96,7 @@ export type NoticeTone = 'warning' | 'info';
 
     .cp-notice__title {
       color: inherit;
-      font-size: var(--text-lg);
+      font-size: var(--text-md);
       font-weight: 600;
     }
 

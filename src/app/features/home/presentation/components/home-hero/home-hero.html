@@ -16,7 +16,7 @@
         <ul>
           @for (item of popularSkills(); track item.label) {
           <li>
-            <app-custom-status-pill variant="neutral" size="xl" [interactive]="true" [label]="item.label"
+            <app-custom-status-pill variant="neutral" size="lg" [interactive]="true" [label]="item.label"
               (clicked)="onPopularSkillClick(item.label)" />
           </li>
           }

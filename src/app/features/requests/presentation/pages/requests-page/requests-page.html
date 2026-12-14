@@ -1,280 +1,151 @@
-<div class="requests-page">
+<div class="section section--cream rq">
   <div class="page-container">
-    <!-- Breadcrumb -->
-    <app-custom-breadcrumb [items]="breadcrumbs" />
+    <!-- Header: back + breadcrumb, title, optional action -->
+    <div class="rq-head">
+      <div class="rq-head__nav">
+        <app-custom-close-outlined-button icon="back" ariaLabel="Back to home" (clicked)="onBack()" />
+        <app-custom-breadcrumb [flush]="true" [items]="breadcrumbs" />
+      </div>
 
-    <app-custom-page-header
-      [title]="isTeacher() && store.activeTab() === 'received' ? 'Received Inquiries' : 'My Enquiries'"
-      [subtitle]="isTeacher() && store.activeTab() === 'received'
-        ? 'Incoming learning requests from interested students.'
-        : 'Track the status of your sent lesson enquiries.'"
-    >
-      @if (store.activeTab() === 'sent') {
-        <app-custom-primary-button
-          variant="outline"
-          size="sm"
-          label="Explore Teachers"
-          routerLink="/teachers"
-        />
-      }
-    </app-custom-page-header>
-
-    <!-- Alerts -->
-    @if (store.successMessage(); as msg) {
-      <app-custom-inline-alert variant="success" [message]="msg" />
-    }
-
-    @if (store.error(); as err) {
-      <app-custom-inline-alert variant="error" [message]="err" />
-    }
-
-    <!-- Simple, Clean Filter Bar -->
-    <div class="filter-bar">
-      @if (isTeacher()) {
-        <div class="tabs-group" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            class="tab-btn"
-            [class.tab-btn--active]="store.activeTab() === 'sent'"
-            [attr.aria-selected]="store.activeTab() === 'sent'"
-            (click)="onTabChange('sent')"
-          >
-            Sent Enquiries
-          </button>
-          <button
-            type="button"
-            role="tab"
-            class="tab-btn"
-            [class.tab-btn--active]="store.activeTab() === 'received'"
-            [attr.aria-selected]="store.activeTab() === 'received'"
-            (click)="onTabChange('received')"
-          >
-            Received Inbox
-            @if (store.pendingReceivedCount() > 0) {
-              <span class="tab-badge">{{ store.pendingReceivedCount() }}</span>
-            }
-          </button>
+      <div class="rq-head__row">
+        <div>
+          @if (isReceived()) {
+          <h1 class="section-title">Received inquiries</h1>
+          <p class="section-lead">Incoming learning requests from interested students.</p>
+          } @else {
+          <h1 class="section-title">My enquiries</h1>
+          <p class="section-lead">Track the status of the lesson enquiries you have sent.</p>
+          }
         </div>
-      }
-
-      <div class="filter-pills" role="group" aria-label="Filter enquiries by status">
-        <app-custom-status-pill
-          label="All"
-          [interactive]="true"
-          [active]="store.statusFilter() === 'all'"
-          size="sm"
-          (clicked)="onFilterChange('all')"
-        />
-        <app-custom-status-pill
-          label="Pending"
-          variant="warning"
-          [interactive]="true"
-          [active]="store.statusFilter() === 'pending'"
-          size="sm"
-          (clicked)="onFilterChange('pending')"
-        />
-        <app-custom-status-pill
-          label="Accepted"
-          variant="success"
-          [interactive]="true"
-          [active]="store.statusFilter() === 'accepted'"
-          size="sm"
-          (clicked)="onFilterChange('accepted')"
-        />
-        <app-custom-status-pill
-          label="Declined"
-          variant="danger"
-          [interactive]="true"
-          [active]="store.statusFilter() === 'rejected'"
-          size="sm"
-          (clicked)="onFilterChange('rejected')"
-        />
-        <app-custom-status-pill
-          label="Cancelled"
-          variant="neutral"
-          [interactive]="true"
-          [active]="store.statusFilter() === 'cancelled'"
-          size="sm"
-          (clicked)="onFilterChange('cancelled')"
-        />
+        @if (!isReceived()) {
+        <app-custom-primary-button variant="secondary" trailingIcon="arrow-right" label="Explore teachers"
+          routerLink="/teachers" />
+        }
       </div>
     </div>
 
-    <!-- Enquiries Content List -->
-    <section class="requests-content">
-      @if (store.isLoading()) {
-        <div class="loading-state">
-          <app-loader size="md" label="Loading enquiries..." />
-        </div>
-      } @else if (currentRequests().length === 0) {
-        <div class="empty-state">
-          <div class="empty-state__icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-          </div>
-          <h2 class="empty-state__title">No enquiries found</h2>
-          <p class="empty-state__desc">
-            @if (store.statusFilter() !== 'all') {
-              No requests under "{{ getStatusLabel(store.statusFilter()) }}".
-            } @else if (store.activeTab() === 'sent') {
-              You haven't sent any learning enquiries yet.
-            } @else {
-              No incoming learning enquiries yet.
-            }
-          </p>
-          @if (store.activeTab() === 'sent' && store.statusFilter() === 'all') {
-            <app-custom-primary-button
-              label="Explore Teachers"
-              routerLink="/teachers"
-              variant="primary"
-              size="sm"
-            />
-          } @else if (store.statusFilter() !== 'all') {
-            <app-custom-primary-button
-              label="Show All"
-              variant="outline"
-              size="sm"
-              (clicked)="onFilterChange('all')"
-            />
-          }
-        </div>
-      } @else {
-        <div class="enquiry-list">
-          @for (req of currentRequests(); track req.id) {
-            <article class="enquiry-card">
-              <!-- Top Row: Avatar, Person & Skill Info, Status -->
-              <div class="enquiry-card__top">
-                <div class="enquiry-card__person">
-                  <app-custom-avatar
-                    size="md"
-                    customSize="44px"
-                    [name]="store.activeTab() === 'sent' ? req.teacherName : req.studentName"
-                    bgColor="var(--color-primary-50, #eef4f0)"
-                    textColor="var(--color-primary, #174e38)"
-                    borderColor="var(--color-primary-100, #dce9e1)"
-                  />
-                  <div class="enquiry-card__info">
-                    <div class="enquiry-card__name-line">
-                      <h3 class="enquiry-card__name">
-                        {{ store.activeTab() === 'sent' ? req.teacherName : req.studentName }}
-                      </h3>
-                      <span class="enquiry-card__role">
-                        {{ store.activeTab() === 'sent' ? 'Teacher' : 'Student' }}
-                      </span>
-                    </div>
-                    <div class="enquiry-card__meta">
-                      <span class="enquiry-card__skill">{{ req.skillTitle }}</span>
-                      <span class="enquiry-card__bullet" aria-hidden="true">&bull;</span>
-                      <time class="enquiry-card__date">{{ formatDate(req.createdAt) }}</time>
-                    </div>
-                  </div>
-                </div>
+    @if (store.successMessage(); as msg) {
+    <app-custom-inline-alert class="rq-alert" variant="success" [message]="msg" />
+    }
+    @if (store.error(); as err) {
+    <app-custom-inline-alert class="rq-alert" variant="error" [message]="err" />
+    }
 
-                <div class="enquiry-card__status">
-                  <app-custom-status-pill
-                    [label]="getStatusLabel(req.status)"
-                    [variant]="getStatusVariant(req.status)"
-                    size="sm"
-                  />
-                </div>
-              </div>
-
-              <!-- Message -->
-              <p class="enquiry-card__message">
-                {{ req.message }}
-              </p>
-
-              <!-- Teacher Reply (if available) -->
-              @if (req.teacherResponse) {
-                <div class="enquiry-card__reply">
-                  <span class="enquiry-card__reply-tag">Response:</span>
-                  <p class="enquiry-card__reply-text">{{ req.teacherResponse }}</p>
-                </div>
-              }
-
-              <!-- Actions Footer -->
-              <div class="enquiry-card__footer">
-                @if (store.activeTab() === 'sent') {
-                  <app-custom-primary-button
-                    variant="ghost"
-                    size="sm"
-                    label="View Profile"
-                    [routerLink]="['/teachers', req.teacherId]"
-                  />
-
-                  @if (req.status === 'pending') {
-                    <app-custom-primary-button
-                      variant="outline"
-                      size="sm"
-                      label="Cancel Request"
-                      [loading]="store.actionLoadingId() === req.id"
-                      (clicked)="openCancelModal(req)"
-                    />
-                  }
-                } @else {
-                  <span class="enquiry-card__id">#LR-{{ req.id }}</span>
-
-                  @if (req.status === 'pending') {
-                    <div class="enquiry-card__actions-group">
-                      <app-custom-primary-button
-                        variant="primary"
-                        size="sm"
-                        label="Accept"
-                        [loading]="store.actionLoadingId() === req.id"
-                        (clicked)="onAccept(req.id)"
-                      />
-                      <app-custom-primary-button
-                        variant="outline"
-                        size="sm"
-                        label="Decline"
-                        [disabled]="store.actionLoadingId() === req.id"
-                        (clicked)="onReject(req.id)"
-                      />
-                    </div>
-                  } @else {
-                    <span class="enquiry-card__done-label">
-                      {{ req.status === 'accepted' ? 'Accepted' : req.status === 'rejected' ? 'Declined' : 'Cancelled' }}
-                    </span>
-                  }
-                }
-              </div>
-            </article>
-          }
-        </div>
+    <!-- Toolbar: inbox switch (teachers) + status filters -->
+    <div class="rq-toolbar">
+      @if (isTeacher()) {
+      <app-custom-segmented-control class="rq-toolbar__tabs" size="md" ariaLabel="Enquiry direction"
+        [options]="tabOptions()" [value]="store.activeTab()" (valueChange)="onTabChange($event)" />
       }
-    </section>
+
+      <div class="rq-toolbar__chips" role="group" aria-label="Filter enquiries by status">
+        @for (f of filters(); track f.value) {
+        <app-custom-status-pill size="xl" [variant]="store.statusFilter() === f.value ? 'solid' : 'neutral'"
+          [interactive]="true" [active]="store.statusFilter() === f.value" [label]="f.label + ' (' + f.count + ')'"
+          (clicked)="onFilterChange(f.value)" />
+        }
+      </div>
+    </div>
+
+    <!-- List -->
+    @if (store.isLoading()) {
+    <div class="rq-state">
+      <app-loader size="lg" label="Loading enquiries…" />
+    </div>
+    } @else if (currentRequests().length === 0) {
+    <app-custom-empty-state [title]="emptyTitle()" [description]="emptyDescription()">
+      @if (store.statusFilter() !== 'all') {
+      <app-custom-primary-button action variant="secondary" label="Show all" (clicked)="onFilterChange('all')" />
+      } @else if (!isReceived()) {
+      <app-custom-primary-button action trailingIcon="arrow-right" label="Explore teachers" routerLink="/teachers" />
+      }
+    </app-custom-empty-state>
+    } @else {
+    <ul class="rq-list">
+      @for (req of currentRequests(); track req.id) {
+      @let other = isReceived() ? req.studentName : req.teacherName;
+      <li>
+        <article class="rq-card" [class.is-actionable]="isReceived() && req.status === 'pending'"
+          [attr.aria-labelledby]="'rq-name-' + req.id">
+          <header class="rq-card__head">
+            <div class="rq-card__person">
+              <app-custom-avatar size="lg" [name]="other" />
+              <div class="rq-card__who">
+                <div class="rq-card__name-row">
+                  <h2 class="rq-card__name" [id]="'rq-name-' + req.id">{{ other }}</h2>
+                  <app-custom-status-pill variant="muted" size="sm" [label]="isReceived() ? 'Student' : 'Teacher'" />
+                </div>
+                <p class="rq-card__meta">
+                  <span class="rq-card__skill">{{ req.skillTitle }}</span>
+                  <time [attr.datetime]="req.createdAt">{{ formatDate(req.createdAt) }}</time>
+                </p>
+              </div>
+            </div>
+            <app-custom-status-pill class="rq-card__status" size="sm" [label]="getStatusLabel(req.status)"
+              [variant]="getStatusVariant(req.status)" />
+          </header>
+
+          <p class="rq-card__message">{{ req.message }}</p>
+
+          @if (req.teacherResponse) {
+          <blockquote class="rq-reply" [class.is-positive]="req.status === 'accepted'">
+            <svg class="rq-reply__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 17 4 12l5-5" />
+              <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+            </svg>
+            <p>
+              <strong>{{ isReceived() ? 'Your response:' : 'Teacher’s response:' }}</strong>
+              {{ req.teacherResponse }}
+            </p>
+          </blockquote>
+          }
+
+          <footer class="rq-card__foot">
+            <span class="rq-card__id">#LR-{{ req.id }}</span>
+
+            <div class="rq-card__actions">
+              @if (isReceived()) {
+              @if (req.status === 'pending') {
+              <app-custom-primary-button variant="secondary" label="Decline" hoverTextColor="var(--color-danger)"
+                hoverBorderColor="var(--color-danger)" [ariaLabel]="'Decline enquiry from ' + req.studentName"
+                [disabled]="store.actionLoadingId() === req.id" (clicked)="onReject(req.id)" />
+              <app-custom-primary-button label="Accept" [ariaLabel]="'Accept enquiry from ' + req.studentName"
+                [loading]="store.actionLoadingId() === req.id" (clicked)="onAccept(req.id)" />
+              } @else {
+              <span class="rq-card__outcome">{{ outcomeLabel(req) }}</span>
+              }
+              } @else {
+              <app-custom-primary-button variant="link" trailingIcon="arrow-right" label="View teacher"
+                [routerLink]="['/teachers', req.teacherId]" />
+              @if (req.status === 'pending') {
+              <app-custom-primary-button variant="secondary" label="Cancel request"
+                hoverTextColor="var(--color-danger)" hoverBorderColor="var(--color-danger)"
+                [loading]="store.actionLoadingId() === req.id" (clicked)="openCancelModal(req)" />
+              }
+              }
+            </div>
+          </footer>
+        </article>
+      </li>
+      }
+    </ul>
+    }
   </div>
 
-  <!-- Reusable Cancel Confirmation Modal -->
-  <app-custom-modal
-    [open]="isCancelModalOpen()"
-    title="Cancel Enquiry"
-    size="sm"
-    (closed)="closeCancelModal()"
-  >
-    <div modal-body class="cancel-modal-body">
+  <!-- Cancel confirmation (sent tab) -->
+  <app-custom-modal [open]="isCancelModalOpen()" title="Cancel enquiry" size="sm" [showFooter]="true"
+    (closed)="closeCancelModal()">
+    <div modal-body class="rq-confirm">
       <p>
-        Are you sure you want to cancel your enquiry to
-        <strong>{{ cancelCandidate()?.teacherName }}</strong> for
-        <strong>{{ cancelCandidate()?.skillTitle }}</strong>?
+        Cancel your enquiry to <strong>{{ cancelCandidate()?.teacherName }}</strong> for
+        <strong>{{ cancelCandidate()?.skillTitle }}</strong>? The teacher will no longer see it.
       </p>
     </div>
-    <div modal-footer class="cancel-modal-footer">
-      <app-custom-primary-button
-        variant="ghost"
-        size="sm"
-        label="Keep Enquiry"
-        (clicked)="closeCancelModal()"
-      />
-      <app-custom-primary-button
-        variant="primary"
-        size="sm"
-        label="Yes, Cancel"
-        [loading]="store.actionLoadingId() === cancelCandidate()?.id"
-        (clicked)="confirmCancel()"
-      />
+    <div modal-footer class="rq-confirm__actions">
+      <app-custom-primary-button variant="secondary" label="Keep enquiry" (clicked)="closeCancelModal()" />
+      <app-custom-primary-button variant="danger" label="Cancel enquiry"
+        [loading]="store.actionLoadingId() === cancelCandidate()?.id" (clicked)="confirmCancel()" />
     </div>
   </app-custom-modal>
 </div>

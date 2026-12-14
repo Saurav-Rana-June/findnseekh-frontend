@@ -44,8 +44,8 @@ export type TeacherSummarySize = 'sm' | 'md' | 'lg';
   styles: `
     :host {
       --_avatar: 3.5rem;
-      --_name: var(--text-xl);
-      --_accent: var(--text-md);
+      --_name: var(--text-lg);
+      --_accent: var(--text-sm);
       --_meta: var(--text-sm);
 
       display: flex;
@@ -64,7 +64,7 @@ export type TeacherSummarySize = 'sm' | 'md' | 'lg';
 
     :host([data-size='lg']) {
       --_avatar: 4rem;
-      --_name: var(--text-2xl);
+      --_name: var(--text-xl);
     }
 
     .cp-teacher-summary__avatar {

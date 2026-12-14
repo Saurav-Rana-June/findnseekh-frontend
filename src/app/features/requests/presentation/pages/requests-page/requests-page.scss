@@ -1,281 +1,315 @@
-.requests-page {
-  min-height: calc(100vh - var(--nav-height, 72px));
-  background: var(--color-bg, #ffffff);
-  padding: 24px 0 64px;
+// Enquiries inbox (received for teachers, sent for everyone). Avatar, pills, segmented control,
+// buttons, empty state and modal are shared; this file lays out the header, toolbar and cards.
+
+:host {
+  display: block;
 }
 
-/* Filter Bar */
-.filter-bar {
+.rq {
+  padding-block: var(--space-xl) var(--space-3xl);
+}
+
+// ── Header ──
+.rq-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+}
+
+.rq-alert {
+  display: block;
+  margin-bottom: var(--space-lg);
+}
+
+// ── Toolbar ──
+.rq-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 18px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--color-border, #e4e7e0);
-}
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
 
-.tabs-group {
-  display: inline-flex;
-  background: #f3f4f6;
-  padding: 3px;
-  border-radius: var(--radius-pill, 999px);
-  gap: 3px;
-}
-
-.tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: #4b5563;
-  border: none;
-  background: transparent;
-  border-radius: var(--radius-pill, 999px);
-  cursor: pointer;
-  transition: all var(--dur-fast, 150ms) ease;
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover:not(.tab-btn--active) {
-      color: var(--color-text-primary, #111827);
-    }
-  }
-
-  &--active {
-    background: var(--color-white, #ffffff);
-    color: var(--color-primary, #174e38);
-    font-weight: 600;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-left: auto;
   }
 }
 
-.tab-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  background: var(--color-primary, #174e38);
-  color: #ffffff;
+.rq-state {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-3xl);
 }
 
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Content */
-.requests-content {
-  min-height: 240px;
-}
-
-.loading-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 0;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 48px 20px;
-  background: var(--color-surface, #f8fafc);
-  border: 1px dashed var(--color-border, #d1d5db);
-  border-radius: var(--radius-md, 16px);
-  max-width: 480px;
-  margin: 20px auto;
-
-  &__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: var(--color-primary-50, #eef4f0);
-    color: var(--color-primary, #174e38);
-    margin-bottom: 14px;
-  }
-
-  &__title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--color-text-primary, #111827);
-    margin: 0 0 6px;
-  }
-
-  &__desc {
-    font-size: 0.88rem;
-    color: var(--color-muted, #6b7280);
-    line-height: 1.5;
-    margin: 0 0 18px;
-  }
-}
-
-/* Simple Enquiry Card List */
-.enquiry-list {
+// ── Cards ──
+.rq-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-lg);
 }
 
-.enquiry-card {
-  background: var(--color-white, #ffffff);
-  border: 1px solid var(--color-border, #e4e7e0);
-  border-radius: var(--radius-md, 16px);
-  padding: 18px 20px 16px;
-  transition: border-color var(--dur-fast, 150ms) ease, box-shadow var(--dur-fast, 150ms) ease;
+.rq-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-rest);
 
-  &:hover {
-    border-color: var(--color-primary-200, #bcd3c6);
-    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.04));
+  // Needs the teacher's reply: stronger edge so it stands out in the list.
+  &.is-actionable {
+    border-color: var(--color-primary);
   }
 
-  &__top {
+  &__head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-md);
   }
 
   &__person {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-md);
+    min-width: 0;
   }
 
-  &__info {
+  &__who {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-2xs);
+    min-width: 0;
   }
 
-  &__name-line {
+  &__name-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-xs);
   }
 
   &__name {
-    margin: 0;
-    font-size: 1rem;
+    font-size: var(--text-lg);
     font-weight: 600;
-    color: var(--color-text-primary, #111827);
-  }
-
-  &__role {
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: var(--color-muted, #6b7280);
-    background: #f3f4f6;
-    padding: 1px 7px;
-    border-radius: var(--radius-pill, 999px);
   }
 
   &__meta {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   &__skill {
-    color: var(--color-primary, #174e38);
     font-weight: 500;
+    color: var(--color-primary);
+
+    // Separator trails the skill, so a wrapped line never starts with "·".
+    &::after {
+      content: '·';
+      margin-left: var(--space-2xs);
+      color: var(--color-muted);
+      font-weight: 400;
+    }
   }
 
-  &__bullet {
-    color: #9ca3af;
-    font-size: 0.75rem;
-  }
-
-  &__date {
-    color: var(--color-muted, #6b7280);
+  &__status {
+    flex-shrink: 0;
   }
 
   &__message {
-    margin: 12px 0 0;
-    font-size: 0.9rem;
-    color: #374151;
-    line-height: 1.5;
+    max-width: 75ch;
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    text-wrap: pretty;
   }
 
-  &__reply {
-    margin-top: 10px;
-    padding: 8px 12px;
-    background: var(--color-primary-50, #eef4f0);
-    border-left: 2px solid var(--color-primary, #174e38);
-    border-radius: 4px;
-    font-size: 0.86rem;
-  }
-
-  &__reply-tag {
-    font-weight: 600;
-    color: var(--color-primary, #174e38);
-    margin-right: 6px;
-  }
-
-  &__reply-text {
-    display: inline;
-    color: #1f2937;
-    margin: 0;
-  }
-
-  &__footer {
+  &__foot {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid #f3f4f6;
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
   }
 
-  &__actions-group {
+  &__id,
+  &__outcome {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-  }
-
-  &__id {
-    font-size: 0.76rem;
-    color: #9ca3af;
-  }
-
-  &__done-label {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--color-muted, #6b7280);
+    gap: var(--space-xs);
+    margin-left: auto;
   }
 }
 
-/* Modal Body */
-.cancel-modal-body {
-  font-size: 0.92rem;
-  color: #374151;
-  line-height: 1.5;
-
-  p {
-    margin: 0;
-  }
+// Teacher's reply under the student's message.
+.rq-reply {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-muted);
 
   strong {
-    color: var(--color-primary, #174e38);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: var(--icon-size-md);
+    height: var(--icon-size-md);
+    margin-top: var(--space-3xs);
+  }
+
+  &.is-positive {
+    border-color: var(--color-primary-200);
+    background: var(--color-primary-50);
+    color: var(--color-text);
+
+    strong,
+    .rq-reply__icon {
+      color: var(--color-primary);
+    }
   }
 }
 
-.cancel-modal-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+// ── Cancel modal ──
+.rq-confirm {
+  line-height: var(--leading-normal);
+  color: var(--color-muted);
+
+  strong {
+    color: var(--color-text);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 1020px) {
+  .rq-toolbar__chips {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .rq {
+    padding-block: var(--space-md) var(--space-2xl);
+  }
+
+  .rq-head {
+    margin-bottom: var(--space-lg);
+  }
+
+  .rq-toolbar {
+    margin-bottom: var(--space-lg);
+  }
+
+  .rq-toolbar__tabs {
+    width: 100%;
+  }
+
+  :host ::ng-deep .rq-toolbar__tabs .cp-seg {
+    width: 100%;
+  }
+
+  // One scrollable row of status chips, bleeding to the screen edges.
+  .rq-toolbar__chips {
+    flex-wrap: nowrap;
+    width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      flex-shrink: 0;
+    }
+  }
+
+  .rq-card {
+    padding: var(--card-padding);
+
+    &__head {
+      flex-wrap: wrap;
+    }
+
+    &__name {
+      font-size: var(--text-md);
+    }
+
+    &__message {
+      font-size: var(--text-sm);
+    }
+
+    // Reply buttons share the full width under the request id.
+    &__actions {
+      flex: 1 0 100%;
+
+      > * {
+        flex: 1;
+      }
+    }
+  }
+
+  :host ::ng-deep .rq-card__actions .cp-btn {
+    width: 100%;
+  }
+
+  :host ::ng-deep .rq-card__actions app-custom-primary-button {
+    --cp-btn-min-height: var(--control-height-md);
+    --cp-btn-font-size: var(--control-font-md);
+  }
+
+  .rq-confirm__actions > * {
+    flex: 1;
+  }
 }

@@ -67,13 +67,13 @@ export type EmptyStateIcon = 'search' | 'search-off';
     }
 
     .cp-empty__title {
-      font-size: var(--text-xl);
+      font-size: var(--text-lg);
       font-weight: 600;
     }
 
     .cp-empty__desc {
       margin-bottom: var(--space-md);
-      font-size: var(--text-md);
+      font-size: var(--text-sm);
       line-height: var(--leading-normal);
       color: var(--color-muted);
     }

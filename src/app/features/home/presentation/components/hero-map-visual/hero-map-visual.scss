@@ -171,6 +171,7 @@
       font: inherit;
 
       --cp-summary-avatar: clamp(2.5rem, 11.4cqw, 4rem);
+      --cp-summary-name: var(--text-lg);
 
       app-custom-teacher-summary {
         flex: 1;

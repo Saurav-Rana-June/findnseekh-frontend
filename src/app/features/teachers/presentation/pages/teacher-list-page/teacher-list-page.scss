@@ -46,13 +46,13 @@
   margin-bottom: var(--space-xl);
 
   &__count {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     color: var(--color-muted);
 
     strong {
       margin-right: var(--space-3xs);
       font-family: var(--font-display);
-      font-size: var(--text-xl);
+      font-size: var(--text-lg);
       font-weight: 600;
       color: var(--color-text);
       font-variant-numeric: tabular-nums;
@@ -77,7 +77,7 @@
     background: var(--color-white);
     color: var(--color-text);
     font: inherit;
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
     transition:
@@ -122,7 +122,7 @@
 :host ::ng-deep .toolbar__sort {
   --dropdown-trigger-min-height: var(--control-height-md);
   --dropdown-trigger-padding-x: var(--space-lg);
-  --dropdown-trigger-font-size: var(--text-md);
+  --dropdown-trigger-font-size: var(--text-sm);
   --dropdown-trigger-border: var(--color-border-strong);
 }
 

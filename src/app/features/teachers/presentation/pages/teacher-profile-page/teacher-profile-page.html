@@ -60,9 +60,6 @@
         </div>
 
         <div class="tp-card__actions">
-          <app-custom-primary-button variant="secondary" [leadingIcon]="isSaved() ? 'heart-filled' : 'heart'"
-            [label]="isSaved() ? 'Saved' : 'Save'" [ariaLabel]="isSaved() ? 'Remove from saved' : 'Save this teacher'"
-            (clicked)="onToggleSave()" />
           <app-custom-primary-button variant="secondary" leadingIcon="share" label="Share" (clicked)="onShare()" />
           <app-custom-primary-button class="tp-card__enquire" label="Send Enquiry" (clicked)="onOpenBooking('enquiry')" />
         </div>

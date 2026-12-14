@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, input, model } from '@angular/core'
 export interface SegmentedOption<T extends string = string> {
   readonly value: T;
   readonly label: string;
+  /** Optional count shown in a small badge (e.g. pending items). Hidden when 0 or undefined. */
+  readonly badge?: number;
 }
 
 /**
@@ -24,6 +26,9 @@ export interface SegmentedOption<T extends string = string> {
           (click)="value.set(opt.value)"
         >
           {{ opt.label }}
+          @if (opt.badge) {
+            <span class="cp-seg__badge">{{ opt.badge }}<span class="visually-hidden"> new</span></span>
+          }
         </button>
       }
     </div>
@@ -55,6 +60,27 @@ export interface SegmentedOption<T extends string = string> {
       border: 1px solid var(--color-border-strong);
       border-radius: var(--radius-pill);
       background: var(--color-white);
+    }
+
+    .cp-seg__badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 1.25rem;
+      height: 1.25rem;
+      margin-left: var(--space-2xs);
+      padding-inline: var(--space-2xs);
+      border-radius: var(--radius-pill);
+      background: var(--color-primary);
+      color: var(--color-cream);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cp-seg__btn.is-active .cp-seg__badge {
+      background: var(--color-cream);
+      color: var(--color-primary);
     }
 
     .cp-seg__btn {

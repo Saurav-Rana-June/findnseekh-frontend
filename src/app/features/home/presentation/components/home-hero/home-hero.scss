@@ -49,7 +49,7 @@
 
   &__popular-label,
   &__note {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
 
@@ -89,6 +89,6 @@
 @media (max-width: 639px) {
   .hero__popular-label,
   .hero__note {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
   }
 }
