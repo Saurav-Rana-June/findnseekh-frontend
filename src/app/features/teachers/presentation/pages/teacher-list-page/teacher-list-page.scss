@@ -118,6 +118,17 @@
   }
 }
 
+// Near-me location status, shown under the toolbar while locating or on failure.
+.near-status {
+  margin: calc(var(--space-md) * -1) 0 var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+
+  &--error {
+    color: var(--color-danger);
+  }
+}
+
 // Sort trigger matches the other toolbar controls.
 :host ::ng-deep .toolbar__sort {
   --dropdown-trigger-min-height: var(--control-height-md);

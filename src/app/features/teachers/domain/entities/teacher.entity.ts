@@ -54,6 +54,8 @@ export interface Teacher {
   readonly reviews?: readonly TeacherReview[];
   readonly faqs?: readonly TeacherFaq[];
   readonly listings?: readonly TeacherListing[];
+  /** Distance from the student, in km, when the list came from a near-me search. */
+  readonly distanceKm?: number;
 }
 
 export type TeacherSortOption =
@@ -70,6 +72,14 @@ export interface TeacherFilterQuery {
   readonly mode?: TeachingMode | 'all';
   readonly minExperience?: number;
   readonly sortBy?: TeacherSortOption;
+  /** Only teachers within radiusKm of this point, nearest first. */
+  readonly near?: TeacherNearQuery;
+}
+
+export interface TeacherNearQuery {
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly radiusKm: number;
 }
 
 export interface TeacherEnquiryPayload {

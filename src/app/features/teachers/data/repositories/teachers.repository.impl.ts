@@ -382,6 +382,11 @@ export class TeachersRepositoryImpl extends TeachersRepository {
       return result;
     }
 
+    // Mock teachers have no coordinates, so none can be "near" the student.
+    if (filter.near) {
+      return [];
+    }
+
     const { query, location, category, mode, minExperience, sortBy } = filter;
 
     // Filter by text query (matches skill, specialty, category, or teacher name)

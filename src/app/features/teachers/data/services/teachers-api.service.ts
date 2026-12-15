@@ -42,6 +42,11 @@ export class TeachersApiService {
     if (filter?.sortBy) {
       params['sort'] = filter.sortBy;
     }
+    if (filter?.near) {
+      params['lat'] = filter.near.latitude;
+      params['lng'] = filter.near.longitude;
+      params['radius_km'] = filter.near.radiusKm;
+    }
     params['page'] = 1;
     params['page_size'] = 36;
 

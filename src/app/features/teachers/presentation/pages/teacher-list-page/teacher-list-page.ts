@@ -83,7 +83,25 @@ export class TeacherListPage implements OnInit {
     return mode === 'all' ? null : teachingModeLabel(mode);
   });
 
+  protected readonly radiusLabel = computed(() => `Within ${this.store.radiusKm()} km`);
+
+  protected readonly emptyTitle = computed(() =>
+    this.store.nearMeStatus() === 'locating'
+      ? 'Finding teachers near you…'
+      : 'No teachers match your search',
+  );
+
   protected readonly emptyDescription = computed(() => {
+    const near = this.store.nearMeStatus();
+    if (near === 'locating') {
+      return 'Allow location access in your browser to see teachers close to you.';
+    }
+    if (near === 'unavailable') {
+      return 'Near me needs your location. Allow location access in your browser, or turn off Near me.';
+    }
+    if (near === 'active') {
+      return `No teachers have set a location within ${this.store.radiusKm()} km of you yet. Try a larger distance or turn off Near me.`;
+    }
     const term = this.store.searchQuery() || this.store.locationQuery() || 'your current filters';
     return `We couldn't find any teachers matching "${term}". Check the spelling, reset some filters, or explore all categories.`;
   });
@@ -100,6 +118,14 @@ export class TeacherListPage implements OnInit {
     { value: 5, label: '5+ Years', hint: 'Experienced' },
     { value: 8, label: '8+ Years', hint: 'Senior' },
     { value: 10, label: '10+ Years', hint: 'Master' },
+  ];
+
+  protected readonly radiusOptions: readonly CustomDropdownOption<number>[] = [
+    { value: 1, label: '1 km', hint: 'Walking' },
+    { value: 5, label: '5 km', hint: 'Nearby' },
+    { value: 10, label: '10 km', hint: 'Default' },
+    { value: 25, label: '25 km', hint: 'Across town' },
+    { value: 50, label: '50 km', hint: 'Region' },
   ];
 
   protected readonly sortOptions: readonly CustomDropdownOption<TeacherSortOption>[] = [
@@ -158,6 +184,16 @@ export class TeacherListPage implements OnInit {
   protected onSortChange(value: TeacherSortOption): void {
     this.currentPage.set(1);
     this.store.setSortBy(value);
+  }
+
+  protected onToggleNearMe(): void {
+    this.currentPage.set(1);
+    this.store.setNearMe(!this.store.nearMe());
+  }
+
+  protected onRadiusChange(radiusKm: number): void {
+    this.currentPage.set(1);
+    this.store.setRadiusKm(radiusKm);
   }
 
   protected onPageChange(page: number): void {

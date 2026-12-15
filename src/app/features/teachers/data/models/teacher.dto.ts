@@ -32,6 +32,8 @@ export interface TeacherCardDto {
   readonly is_verified: boolean;
   readonly is_new: boolean;
   readonly bio: string | null;
+  /** Set only on near-me searches. */
+  readonly distance_km?: number | null;
 }
 
 export interface TeacherPaginationDto {
@@ -106,10 +108,21 @@ export function normalizeSkillCategoryId(raw?: string | null): SkillCategoryId {
   return 'music';
 }
 
+/** 0.08 → "80 m", 1.234 → "1.2 km", 12.6 → "13 km". */
+export function formatDistance(km: number): string {
+  if (km < 1) {
+    return `${Math.max(10, Math.round((km * 1000) / 10) * 10)} m`;
+  }
+  return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`;
+}
+
 export function toTeacherCardEntity(dto: TeacherCardDto, index: number = 0): Teacher {
   const mode: TeachingMode =
     dto.teaching_mode === 'online' || dto.teaching_mode === 'offline' ? dto.teaching_mode : 'both';
   const categoryId = normalizeSkillCategoryId(dto.category_id || dto.category || dto.specialty);
+  const baseLocation =
+    dto.location || [dto.city, dto.state].filter(Boolean).join(', ') || 'Flexible';
+  const distanceKm = typeof dto.distance_km === 'number' ? dto.distance_km : undefined;
 
   return {
     id: String(dto.user_id || dto.id),
@@ -120,7 +133,9 @@ export function toTeacherCardEntity(dto: TeacherCardDto, index: number = 0): Tea
     bio: dto.bio || undefined,
     about: dto.bio || undefined,
     skills: dto.skills || [],
-    location: dto.location || [dto.city, dto.state].filter(Boolean).join(', ') || 'Flexible',
+    location:
+      distanceKm === undefined ? baseLocation : `${formatDistance(distanceKm)} away · ${baseLocation}`,
+    distanceKm,
     city: dto.city || '',
     state: dto.state || '',
     experienceYears: dto.experience_years || 1,

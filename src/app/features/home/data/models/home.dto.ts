@@ -51,6 +51,7 @@ export interface TeacherCardDto {
   readonly is_verified: boolean;
   readonly is_new: boolean;
   readonly bio: string | null;
+  readonly distance_km?: number | null;
 }
 
 export interface HomeOverviewDto {

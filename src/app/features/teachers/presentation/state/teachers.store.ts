@@ -1,7 +1,17 @@
 import { isPlatformBrowser } from '@angular/common';
-import { computed, DestroyRef, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  Injectable,
+  PLATFORM_ID,
+  signal,
+  untracked,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PROTOTYPE_MODE } from '../../../../core/config/api.config';
+import { LocationService } from '../../../../core/services/location.service';
 import { ComboOption } from '../../../../shared/components/combo-field/combo-field';
 import { TeachingMode } from '../../../../shared/components/custom-teacher-card/custom-teacher-card';
 import { TeachersApiService } from '../../data/services/teachers-api.service';
@@ -17,6 +27,10 @@ export interface CategoryOption {
   readonly label: string;
   readonly icon?: string;
 }
+
+export type NearMeStatus = 'off' | 'locating' | 'active' | 'unavailable';
+
+export const DEFAULT_NEAR_ME_RADIUS_KM = 10;
 
 export const TEACHER_CATEGORIES: readonly CategoryOption[] = [
   { id: 'all', label: 'All categories' },
@@ -37,7 +51,10 @@ export class TeachersStore {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
   private readonly prototypeMode = inject(PROTOTYPE_MODE, { optional: true }) ?? false;
+  private readonly locationService = inject(LocationService);
 
+  private readonly _nearMe = signal<boolean>(false);
+  private readonly _radiusKm = signal<number>(DEFAULT_NEAR_ME_RADIUS_KM);
   private readonly _allTeachers = signal<readonly Teacher[]>([]);
   private readonly _searchQuery = signal<string>('');
   private readonly _locationQuery = signal<string>('');
@@ -57,6 +74,29 @@ export class TeachersStore {
   readonly selectedExperience = this._selectedExperience.asReadonly();
   readonly sortBy = this._sortBy.asReadonly();
   readonly isLoading = this._isLoading.asReadonly();
+  readonly nearMe = this._nearMe.asReadonly();
+  readonly radiusKm = this._radiusKm.asReadonly();
+
+  readonly nearMeStatus = computed<NearMeStatus>(() => {
+    if (!this._nearMe()) {
+      return 'off';
+    }
+    if (this.locationService.coordinates()) {
+      return 'active';
+    }
+    const status = this.locationService.status();
+    return status === 'denied' || status === 'unsupported' || status === 'error'
+      ? 'unavailable'
+      : 'locating';
+  });
+
+  /** Why near-me can't run, for display under the toolbar. */
+  readonly nearMeError = computed(() =>
+    this.nearMeStatus() === 'unavailable'
+      ? (this.locationService.errorMessage() ??
+        'We could not get your location. Allow location access in your browser and try again.')
+      : null,
+  );
 
   get categories(): readonly CategoryOption[] {
     return this._categories();
@@ -111,7 +151,8 @@ export class TeachersStore {
       this._selectedCategory() !== 'all' ||
       this._selectedMode() !== 'all' ||
       this._selectedExperience() > 0 ||
-      this._sortBy() !== 'recommended'
+      this._sortBy() !== 'recommended' ||
+      this._nearMe()
     );
   });
 
@@ -123,77 +164,33 @@ export class TeachersStore {
     if (this._selectedMode() !== 'all') count++;
     if (this._selectedExperience() > 0) count++;
     if (this._sortBy() !== 'recommended') count++;
+    if (this._nearMe()) count++;
     return count;
   });
 
-  readonly filteredTeachers = computed<readonly Teacher[]>(() => {
-    let result = [...this._allTeachers()];
-    const query = this._searchQuery().trim().toLowerCase();
-    const location = this._locationQuery().trim().toLowerCase();
-    const category = this._selectedCategory();
-    const mode = this._selectedMode();
-    const minExp = this._selectedExperience();
-    const sort = this._sortBy();
-
-    if (query) {
-      result = result.filter(
-        (t) =>
-          t.name.toLowerCase().includes(query) ||
-          t.specialty.toLowerCase().includes(query) ||
-          t.category.toLowerCase().includes(query) ||
-          t.skills.some((s) => s.toLowerCase().includes(query)),
-      );
-    }
-
-    if (location) {
-      result = result.filter(
-        (t) =>
-          t.location.toLowerCase().includes(location) ||
-          t.city.toLowerCase().includes(location) ||
-          t.state.toLowerCase().includes(location),
-      );
-    }
-
-    if (category && category !== 'all') {
-      result = result.filter(
-        (t) => t.categoryId.toLowerCase() === category || t.category.toLowerCase() === category,
-      );
-    }
-
-    if (mode && mode !== 'all') {
-      result = result.filter((t) => t.teachingMode === mode || t.teachingMode === 'both');
-    }
-
-    if (minExp > 0) {
-      result = result.filter((t) => t.experienceYears >= minExp);
-    }
-
-    switch (sort) {
-      case 'rating':
-        result.sort((a, b) => (b.rating?.value ?? 0) - (a.rating?.value ?? 0));
-        break;
-      case 'experience':
-        result.sort((a, b) => b.experienceYears - a.experienceYears);
-        break;
-      case 'price-asc':
-        result.sort((a, b) => (a.hourlyRate ?? 0) - (b.hourlyRate ?? 0));
-        break;
-      case 'price-desc':
-        result.sort((a, b) => (b.hourlyRate ?? 0) - (a.hourlyRate ?? 0));
-        break;
-      case 'recommended':
-      default:
-        break;
-    }
-
-    return result;
-  });
+  // The API (or the mock repository in prototype mode) already applies every
+  // filter and sort. Filtering again here would drop teachers the server
+  // matched on fields the card doesn't show (bio, class city, distance).
+  readonly filteredTeachers = computed<readonly Teacher[]>(() => this._allTeachers());
 
   readonly totalCount = computed(() => this.filteredTeachers().length);
 
   constructor() {
     this.initMetadata();
     this.loadTeachers();
+
+    // When near-me is waiting on the browser for a location, search as soon as it arrives.
+    let lastCoords = untracked(() => this.locationService.coordinates());
+    effect(() => {
+      const coords = this.locationService.coordinates();
+      if (coords === lastCoords) {
+        return;
+      }
+      lastCoords = coords;
+      if (untracked(() => this._nearMe())) {
+        untracked(() => this.loadTeachers());
+      }
+    });
   }
 
   private initMetadata(): void {
@@ -267,7 +264,15 @@ export class TeachersStore {
       mode: this._selectedMode() !== 'all' ? this._selectedMode() : undefined,
       minExperience: this._selectedExperience() > 0 ? this._selectedExperience() : undefined,
       sortBy: this._sortBy(),
+      near: this.nearQuery(),
     };
+
+    if (this._nearMe() && !filter.near) {
+      // No location yet: show nothing rather than an unfiltered list.
+      this._allTeachers.set([]);
+      this._isLoading.set(false);
+      return;
+    }
 
     this.getTeachers
       .execute(filter)
@@ -313,7 +318,32 @@ export class TeachersStore {
     this.loadTeachers();
   }
 
+  setNearMe(enabled: boolean): void {
+    this._nearMe.set(enabled);
+    if (enabled && !this.locationService.coordinates()) {
+      this.locationService.requestLocation();
+    }
+    this.loadTeachers();
+  }
+
+  setRadiusKm(radiusKm: number): void {
+    this._radiusKm.set(radiusKm);
+    if (this._nearMe()) {
+      this.loadTeachers();
+    }
+  }
+
+  private nearQuery(): TeacherFilterQuery['near'] {
+    const coords = this.locationService.coordinates();
+    if (!this._nearMe() || !coords) {
+      return undefined;
+    }
+    return { latitude: coords.latitude, longitude: coords.longitude, radiusKm: this._radiusKm() };
+  }
+
   resetFilters(): void {
+    this._nearMe.set(false);
+    this._radiusKm.set(DEFAULT_NEAR_ME_RADIUS_KM);
     this._searchQuery.set('');
     this._locationQuery.set('');
     this._selectedCategory.set('all');
