@@ -14,6 +14,8 @@ import { FeaturedTeacher } from '../../../domain/entities/home.entity';
 export class FeaturedTeachersSection {
   readonly teachers = input.required<readonly FeaturedTeacher[]>();
   readonly hasActiveFilter = input<boolean>(false);
+  /** Teachers are ranked around the student's location. */
+  readonly nearYou = input<boolean>(false);
 
   readonly browseAllClicked = output<void>();
   readonly viewProfileClicked = output<FeaturedTeacher>();

@@ -47,6 +47,12 @@ export interface FeaturedTeacher {
   readonly verified?: boolean;
 }
 
+/** The student's approximate position, used to recommend teachers nearby. */
+export interface GeoPoint {
+  readonly latitude: number;
+  readonly longitude: number;
+}
+
 export type HowItWorksStep = HowItWorksStepTileData;
 
 export interface HomeOverview {

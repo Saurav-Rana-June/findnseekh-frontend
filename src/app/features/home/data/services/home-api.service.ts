@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { API_ENDPOINTS } from '../../../../core/config/api.config';
 import { ApiResponse } from '../../../../core/models/api-response.model';
 import { ApiHttpService } from '../../../../core/services/api-http.service';
+import { GeoPoint } from '../../domain/entities/home.entity';
 import {
   CategoryDto,
   HomeOverviewDto,
@@ -15,8 +16,10 @@ import {
 export class HomeApiService {
   private readonly api = inject(ApiHttpService);
 
-  getOverview(): Observable<ApiResponse<HomeOverviewDto>> {
-    return this.api.get<ApiResponse<HomeOverviewDto>>(API_ENDPOINTS.home.overview);
+  getOverview(near?: GeoPoint | null): Observable<ApiResponse<HomeOverviewDto>> {
+    return this.api.get<ApiResponse<HomeOverviewDto>>(API_ENDPOINTS.home.overview, {
+      params: near ? { lat: near.latitude, lng: near.longitude } : undefined,
+    });
   }
 
   getPopularSkills(limit: number = 8): Observable<ApiResponse<readonly PopularSkillDto[]>> {

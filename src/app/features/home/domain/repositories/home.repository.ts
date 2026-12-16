@@ -1,7 +1,7 @@
 import { Observable } from 'rxjs';
-import { HomeOverview } from '../entities/home.entity';
+import { GeoPoint, HomeOverview } from '../entities/home.entity';
 
 export abstract class HomeRepository {
-  abstract getOverview(): Observable<HomeOverview>;
+  /** With `near`, featured teachers are the best-rated ones closest to that point. */
+  abstract getOverview(near?: GeoPoint | null): Observable<HomeOverview>;
 }
-

@@ -2,8 +2,16 @@
   <div class="page-container">
     <div class="section-head section-head--row">
       <div>
-        <h2 id="teachers-title" class="section-title">Meet teachers near you</h2>
-        <p class="section-lead">Compare experience, teaching mode and hourly rate before you enquire.</p>
+        <h2 id="teachers-title" class="section-title">
+          {{ nearYou() ? 'Top-rated teachers near you' : 'Top-rated teachers' }}
+        </h2>
+        <p class="section-lead">
+          @if (nearYou()) {
+            Highest-rated teachers closest to you. Compare experience, mode and rate before you enquire.
+          } @else {
+            Allow location access to see the best-rated teachers in your area.
+          }
+        </p>
       </div>
 
       <app-custom-primary-button variant="link" trailingIcon="arrow-right" [label]="browseAllLabel()"

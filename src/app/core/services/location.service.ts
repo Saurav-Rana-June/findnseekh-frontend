@@ -36,6 +36,14 @@ export class LocationService {
   readonly errorMessage = this._errorMessage.asReadonly();
   readonly shouldPrompt = this._shouldPrompt.asReadonly();
 
+  constructor() {
+    // Make a returning visitor's saved location available right away, so pages
+    // that rank by distance don't first load without it.
+    if (this.isBrowser) {
+      this.restoreSavedCoordinates();
+    }
+  }
+
   async evaluateFirstVisitPrompt(): Promise<void> {
     if (!this.isBrowser) {
       return;

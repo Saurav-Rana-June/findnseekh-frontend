@@ -8,6 +8,7 @@ import {
   SkillSuggestion,
   TeacherAvatarSpec,
 } from '../../domain/entities/home.entity';
+import { formatDistance } from '../../../teachers/data/models/teacher.dto';
 
 export interface CategoryDto {
   readonly id: number;
@@ -137,6 +138,10 @@ export function toLocationSuggestion(dto: LocationSuggestionDto): LocationSugges
   };
 }
 
+function withDistance(location: string, distanceKm: number | null | undefined): string {
+  return typeof distanceKm === 'number' ? `${formatDistance(distanceKm)} away · ${location}` : location;
+}
+
 export function toFeaturedTeacher(dto: TeacherCardDto, index: number): FeaturedTeacher {
   const mode = dto.teaching_mode === 'online' || dto.teaching_mode === 'offline' ? dto.teaching_mode : 'both';
   const categoryId = normalizeCategorySlug(dto.specialty || '');
@@ -147,7 +152,10 @@ export function toFeaturedTeacher(dto: TeacherCardDto, index: number): FeaturedT
     category: dto.specialty || 'General',
     categoryId,
     specialty: dto.specialty,
-    location: dto.location || [dto.city, dto.state].filter(Boolean).join(', ') || 'Flexible',
+    location: withDistance(
+      dto.location || [dto.city, dto.state].filter(Boolean).join(', ') || 'Flexible',
+      dto.distance_km,
+    ),
     experienceYears: dto.experience_years || 1,
     rating: {
       value: Number(dto.rating) || 4.8,

@@ -18,6 +18,7 @@
 <app-featured-teachers-section
   [teachers]="store.featuredTeachers()"
   [hasActiveFilter]="hasActiveFilter()"
+  [nearYou]="store.nearYou()"
   (browseAllClicked)="onBrowseAllClicked()"
   (viewProfileClicked)="onViewProfileClicked($event)"
 />

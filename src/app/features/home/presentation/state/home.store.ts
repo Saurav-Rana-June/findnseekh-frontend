@@ -1,8 +1,11 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { filter, Subscription } from 'rxjs';
+import { LocationService } from '../../../../core/services/location.service';
 import { ComboOption } from '../../../../shared/components/combo-field/combo-field';
 import {
   FeaturedTeacher,
+  GeoPoint,
   HomeOverview,
   HowItWorksStep,
   SkillCategory,
@@ -11,10 +14,41 @@ import {
 } from '../../domain/entities/home.entity';
 import { GetHomeOverviewUseCase } from '../../domain/use-cases/get-home-overview.use-case';
 
+function roundCoord(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+function sameGeoPoint(a: GeoPoint | null | undefined, b: GeoPoint | null | undefined): boolean {
+  if (!a || !b) {
+    return a === b;
+  }
+  return a.latitude === b.latitude && a.longitude === b.longitude;
+}
+
 @Injectable()
 export class HomeStore {
   private readonly getHomeOverview = inject(GetHomeOverviewUseCase);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly locationService = inject(LocationService);
+
+  /**
+   * The student's position rounded to ~1 km: precise enough to rank nearby
+   * teachers, coarse enough to not send an exact address and to share cache.
+   */
+  private readonly nearPoint = computed<GeoPoint | null>(
+    () => {
+      const coords = this.locationService.coordinates();
+      return coords
+        ? { latitude: roundCoord(coords.latitude), longitude: roundCoord(coords.longitude) }
+        : null;
+    },
+    { equal: sameGeoPoint },
+  );
+  private requestedNear: GeoPoint | null | undefined = undefined;
+  private overviewSub?: Subscription;
+
+  /** True when recommendations are ranked around the student's location. */
+  readonly nearYou = computed(() => this.nearPoint() !== null);
 
   private readonly _overview = signal<HomeOverview>({
     popularSkills: [],
@@ -96,13 +130,24 @@ export class HomeStore {
 
   constructor() {
     this.loadOverview();
+    // Location usually arrives after the first load (permission prompt): reload
+    // so recommendations become the best-rated teachers near the student.
+    toObservable(this.nearPoint)
+      .pipe(
+        filter((point) => !sameGeoPoint(point, this.requestedNear)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => this.loadOverview());
   }
 
   loadOverview(): void {
+    const near = this.nearPoint();
+    this.requestedNear = near;
+    this.overviewSub?.unsubscribe();
     this._isLoading.set(true);
     this._error.set(null);
-    this.getHomeOverview
-      .execute()
+    this.overviewSub = this.getHomeOverview
+      .execute(near)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (overview) => {

@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { catchError, map, Observable, of } from 'rxjs';
 import { PROTOTYPE_MODE } from '../../../../core/config/api.config';
-import { HomeOverview } from '../../domain/entities/home.entity';
+import { GeoPoint, HomeOverview } from '../../domain/entities/home.entity';
 import { HomeRepository } from '../../domain/repositories/home.repository';
 import { DEFAULT_STEPS, toHomeOverview } from '../models/home.dto';
 import { HomeApiService } from '../services/home-api.service';
@@ -208,11 +208,11 @@ export class HomeRepositoryImpl extends HomeRepository {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly prototypeMode = inject(PROTOTYPE_MODE, { optional: true }) ?? false;
 
-  override getOverview(): Observable<HomeOverview> {
+  override getOverview(near?: GeoPoint | null): Observable<HomeOverview> {
     if (this.prototypeMode || !isPlatformBrowser(this.platformId) || !this.homeApi) {
       return of(INITIAL_HOME_OVERVIEW);
     }
-    return this.homeApi.getOverview().pipe(
+    return this.homeApi.getOverview(near).pipe(
       map((response) => toHomeOverview(response.data)),
       catchError(() => of(INITIAL_HOME_OVERVIEW)),
     );
