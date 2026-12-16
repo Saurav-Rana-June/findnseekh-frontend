@@ -8,7 +8,7 @@ import {
   TeacherReview,
 } from '../../domain/entities/teacher.entity';
 import { TeachingMode } from '../../../../shared/components/custom-teacher-card/custom-teacher-card';
-import { getTeacherAvatarSpec } from '../../../home/data/models/home.dto';
+import { getTeacherAvatarSpec, toTeacherGender } from '../../../home/data/models/home.dto';
 
 export interface TeacherCardDto {
   readonly id: number;
@@ -29,6 +29,8 @@ export interface TeacherCardDto {
   readonly price_unit: string;
   readonly skills: readonly string[];
   readonly avatar: string | null;
+  /** "male" / "female" when the teacher has set it. */
+  readonly gender?: string | null;
   readonly is_verified: boolean;
   readonly is_new: boolean;
   readonly bio: string | null;
@@ -143,7 +145,7 @@ export function toTeacherCardEntity(dto: TeacherCardDto, index: number = 0): Tea
       value: Number(dto.rating) || 4.8,
       count: dto.reviews_count || 12,
     },
-    avatar: getTeacherAvatarSpec(index, dto.name),
+    avatar: getTeacherAvatarSpec(index, dto.name, toTeacherGender(dto.gender)),
     teachingMode: mode,
     hourlyRate: Number(dto.hourly_rate) || 500,
     verified: dto.is_verified,

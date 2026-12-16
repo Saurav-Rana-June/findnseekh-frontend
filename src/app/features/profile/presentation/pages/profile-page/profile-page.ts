@@ -42,6 +42,7 @@ import {
   LearningLevel,
   StudentProfileUpdatePayload,
   TeacherProfile,
+  TeacherGender,
   TeacherProfileUpdatePayload,
   TeachingMode,
 } from '../../../../auth/domain/entities/auth.entity';
@@ -57,6 +58,15 @@ const TEACHING_MODES: readonly ChoiceCardOption<TeachingMode>[] = [
   { value: 'both', label: 'Both modes', hint: 'Offer both online and local in-person lessons' },
   { value: 'online', label: 'Online only', hint: 'Teach remotely via video conferencing' },
   { value: 'offline', label: 'In-person only', hint: "Teach face-to-face at your place or the student's" },
+];
+
+/** '' = not set: the avatar is then picked from all styles. */
+type GenderChoice = TeacherGender | '';
+
+const GENDER_OPTIONS: readonly ChoiceCardOption<GenderChoice>[] = [
+  { value: 'male', label: 'Male', hint: 'Your profile shows a male avatar' },
+  { value: 'female', label: 'Female', hint: 'Your profile shows a female avatar' },
+  { value: '', label: 'Prefer not to say', hint: 'Any avatar style' },
 ];
 
 const LEARNING_MODES: readonly ChoiceCardOption<TeachingMode>[] = [
@@ -116,6 +126,7 @@ export class ProfilePage {
   protected readonly fileInputRef = viewChild<ElementRef<HTMLInputElement>>('fileInput');
 
   protected readonly teachingModes = TEACHING_MODES;
+  protected readonly genderOptions = GENDER_OPTIONS;
   protected readonly learningModes = LEARNING_MODES;
   protected readonly learningLevels = LEARNING_LEVELS;
   protected readonly skillSuggestions = SKILL_SUGGESTIONS;
@@ -145,6 +156,7 @@ export class ProfilePage {
     qualification: ['', [Validators.maxLength(150)]],
     experienceYears: [0, [Validators.min(0), Validators.max(80)]],
     teachingMode: ['both' as TeachingMode, [Validators.required]],
+    gender: ['' as GenderChoice],
     phone: ['', [Validators.maxLength(20)]],
     city: ['', [Validators.maxLength(100)]],
     state: ['', [Validators.maxLength(100)]],
@@ -234,6 +246,7 @@ export class ProfilePage {
       qualification: profile.qualification ?? '',
       experienceYears: profile.experienceYears ?? 0,
       teachingMode: profile.teachingMode ?? 'both',
+      gender: profile.gender ?? '',
       phone: profile.phone ?? this.user()?.phone ?? '',
       city: profile.city ?? '',
       state: profile.state ?? '',
@@ -293,6 +306,11 @@ export class ProfilePage {
     this.form.controls.teachingMode.setValue(mode);
   }
 
+  protected setGender(gender: GenderChoice): void {
+    this.form.controls.gender.setValue(gender);
+    this.form.controls.gender.markAsDirty();
+  }
+
   protected onDiscard(): void {
     const profile = this.teacherProfile();
     if (profile) {
@@ -316,6 +334,7 @@ export class ProfilePage {
       skills: [...this.skills()],
       experienceYears: Number(raw.experienceYears) || 0,
       teachingMode: raw.teachingMode,
+      gender: raw.gender || null,
       phone: raw.phone.trim() || null,
       city: raw.city.trim() || null,
       state: raw.state.trim() || null,

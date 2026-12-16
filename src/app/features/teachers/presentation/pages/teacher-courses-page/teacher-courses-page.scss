@@ -132,8 +132,8 @@
   }
 
   &__instructor-name {
-    font-size: var(--text-sm);
-    font-weight: 700;
+    font-size: var(--text-md);
+    font-weight: 600;
     color: var(--color-text-primary, #111827);
     line-height: var(--leading-snug, 1.25);
   }
@@ -176,7 +176,7 @@
   &__title {
     &.section-title {
       margin-bottom: 0;
-      font-size: clamp(1.35rem, 2vw, var(--text-2xl, 1.5rem));
+      font-size: var(--text-2xl);
       letter-spacing: -0.02em;
     }
   }
@@ -185,7 +185,7 @@
     display: inline-flex;
     align-items: center;
     font-size: var(--text-xs);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-primary, #174e38);
     background: var(--color-primary-50, #eef4f0);
     border: 1px solid var(--color-primary-100, #dce9e1);
@@ -261,8 +261,8 @@
   }
 
   h3 {
-    font-size: var(--text-md);
-    font-weight: 700;
+    font-size: var(--text-lg);
+    font-weight: 600;
     color: var(--color-text-primary, #111827);
     margin: 0 0 8px;
   }
@@ -415,7 +415,7 @@
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: #4b5563;
+  color: var(--color-text);
   cursor: pointer;
   transition:
     border-color var(--dur-fast, 150ms) ease,
@@ -482,8 +482,8 @@
   }
 
   h3 {
-    font-size: var(--text-md);
-    font-weight: 700;
+    font-size: var(--text-lg);
+    font-weight: 600;
     color: var(--color-text-primary, #111827);
     margin: 0 0 8px;
   }

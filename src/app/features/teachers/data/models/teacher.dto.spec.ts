@@ -49,3 +49,27 @@ describe('toTeacherCardEntity distance', () => {
     expect(teacher.location).toBe('Dehradun, Uttarakhand');
   });
 });
+
+describe('toTeacherCardEntity avatar', () => {
+  const names = ['Saurav Rana', 'Abhay Karanth', 'Spoorthi Pai', 'Asha Rawat', 'Kavya Nair', 'Arjun Rao'];
+
+  it('gives teachers who set "male" a male avatar', () => {
+    for (const name of names) {
+      const { avatar } = toTeacherCardEntity({ ...baseDto, name, gender: 'male' });
+      expect(['short', 'curly']).toContain(avatar.hairStyle);
+    }
+  });
+
+  it('gives teachers who set "female" a female avatar', () => {
+    for (const name of names) {
+      const { avatar } = toTeacherCardEntity({ ...baseDto, name, gender: 'female' });
+      expect(['long', 'bun']).toContain(avatar.hairStyle);
+    }
+  });
+
+  it('keeps the same avatar for the same teacher', () => {
+    const a = toTeacherCardEntity({ ...baseDto, name: 'Saurav Rana', gender: 'male' }).avatar;
+    const b = toTeacherCardEntity({ ...baseDto, name: 'Saurav Rana', gender: 'male' }, 5).avatar;
+    expect(a).toEqual(b);
+  });
+});

@@ -49,6 +49,8 @@ export interface TeacherCardDto {
   readonly price_unit: string;
   readonly skills: readonly string[];
   readonly avatar: string | null;
+  /** "male" / "female" when the teacher has set it. */
+  readonly gender?: string | null;
   readonly is_verified: boolean;
   readonly is_new: boolean;
   readonly bio: string | null;
@@ -70,6 +72,7 @@ export const DEFAULT_AVATARS: readonly TeacherAvatarSpec[] = [
   { skin: '#A8714B', hair: '#2B1D16', hairStyle: 'short', outfit: '#174E38', background: '#DCE9E1' },
   { skin: '#E0AC85', hair: '#3A2A20', hairStyle: 'long', outfit: '#7FA894', background: '#DCE9E1' },
   { skin: '#9C6642', hair: '#1F2937', hairStyle: 'short', outfit: '#2E4A3F', background: '#DCE9E1' },
+  { skin: '#C68B63', hair: '#2B1D16', hairStyle: 'curly', outfit: '#5B8F76', background: '#DCE9E1' },
 ];
 
 export function normalizeCategorySlug(slugOrName: string): SkillCategoryIcon {
@@ -91,17 +94,36 @@ export function normalizeCategorySlug(slugOrName: string): SkillCategoryIcon {
   return 'music';
 }
 
-export function getTeacherAvatarSpec(index: number, name?: string): TeacherAvatarSpec {
+export type TeacherGender = 'male' | 'female';
+
+const FEMALE_AVATARS = DEFAULT_AVATARS.filter((a) => a.hairStyle === 'long' || a.hairStyle === 'bun');
+const MALE_AVATARS = DEFAULT_AVATARS.filter((a) => a.hairStyle === 'short' || a.hairStyle === 'curly');
+
+/** Read the gender a teacher chose on their profile; anything else is "not set". */
+export function toTeacherGender(value: string | null | undefined): TeacherGender | undefined {
+  return value === 'male' || value === 'female' ? value : undefined;
+}
+
+/**
+ * A stable illustrated avatar for a teacher: the same name always gets the same
+ * look. When the teacher has set a gender, the avatar is picked from matching ones.
+ */
+export function getTeacherAvatarSpec(
+  index: number,
+  name?: string,
+  gender?: TeacherGender,
+): TeacherAvatarSpec {
+  const pool =
+    gender === 'female' ? FEMALE_AVATARS : gender === 'male' ? MALE_AVATARS : DEFAULT_AVATARS;
   if (name) {
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
       hash = (hash << 5) - hash + name.charCodeAt(i);
       hash |= 0;
     }
-    const idx = Math.abs(hash) % DEFAULT_AVATARS.length;
-    return DEFAULT_AVATARS[idx];
+    return pool[Math.abs(hash) % pool.length];
   }
-  return DEFAULT_AVATARS[index % DEFAULT_AVATARS.length];
+  return pool[index % pool.length];
 }
 
 const CATEGORY_DESCRIPTIONS: Record<SkillCategoryIcon, string> = {
@@ -161,7 +183,7 @@ export function toFeaturedTeacher(dto: TeacherCardDto, index: number): FeaturedT
       value: Number(dto.rating) || 4.8,
       count: dto.reviews_count || 12,
     },
-    avatar: getTeacherAvatarSpec(index, dto.name),
+    avatar: getTeacherAvatarSpec(index, dto.name, toTeacherGender(dto.gender)),
     skills: dto.skills || [],
     teachingMode: mode,
     hourlyRate: Number(dto.hourly_rate) || 500,

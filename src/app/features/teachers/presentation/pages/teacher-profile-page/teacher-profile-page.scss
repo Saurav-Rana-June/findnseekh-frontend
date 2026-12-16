@@ -214,11 +214,14 @@
   flex-direction: column;
   gap: var(--space-sm);
 
+  // Same body style as the About text above it.
   li {
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--color-muted);
   }
 }
 
@@ -574,7 +577,8 @@
     gap: var(--space-xl);
   }
 
-  .tp-prose {
+  .tp-prose,
+  .tp-checks li {
     font-size: var(--text-sm);
   }
 

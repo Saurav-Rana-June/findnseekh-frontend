@@ -38,6 +38,7 @@ export interface TeacherProfileUpdateRequestDto {
   readonly longitude?: number | null;
   readonly google_map_link?: string | null;
   readonly teaching_mode?: TeachingMode;
+  readonly gender?: string | null;
   readonly phone?: string | null;
 }
 
@@ -69,6 +70,7 @@ export interface TeacherProfileDto {
   readonly longitude?: number | string | null;
   readonly google_map_link?: string | null;
   readonly teaching_mode: TeachingMode;
+  readonly gender?: string | null;
   readonly is_verified: boolean;
 }
 
@@ -123,6 +125,7 @@ export function toTeacherProfileUpdateRequestDto(
     longitude: payload.longitude ?? null,
     google_map_link: payload.googleMapLink?.trim() || null,
     teaching_mode: payload.teachingMode ?? 'both',
+    gender: payload.gender ?? null,
     phone: payload.phone?.trim() || null,
   };
 }
@@ -172,6 +175,7 @@ export function toTeacherProfile(dto: TeacherProfileDto): TeacherProfile {
     longitude: dto.longitude != null ? Number(dto.longitude) : null,
     googleMapLink: dto.google_map_link ?? null,
     teachingMode: dto.teaching_mode,
+    gender: dto.gender === 'male' || dto.gender === 'female' ? dto.gender : null,
     isVerified: dto.is_verified,
   };
 }

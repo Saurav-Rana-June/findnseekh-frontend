@@ -468,6 +468,7 @@ export class AuthStore {
         longitude: payload.longitude ?? null,
         googleMapLink: payload.googleMapLink ?? null,
         teachingMode: payload.teachingMode ?? 'both',
+        gender: payload.gender ?? null,
         isVerified: false,
       };
       this._teacherProfile.set(mockProfile);

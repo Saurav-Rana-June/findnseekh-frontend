@@ -138,6 +138,12 @@
               [value]="form.controls.teachingMode.value" (valueChange)="setTeachingMode($event)" />
           </div>
 
+          <div class="pp-field">
+            <span class="pp-field__label" id="gender-label">Gender</span>
+            <app-custom-choice-cards labelledBy="gender-label" [options]="genderOptions"
+              [value]="form.controls.gender.value" (valueChange)="setGender($event)" />
+          </div>
+
           <div class="pp-grid pp-grid--2">
             <app-custom-textfield fieldId="profile-qualification" label="Qualification" formControlName="qualification"
               placeholder="e.g. Master in Mathematics, B.Ed, B.Tech" leadingIcon="academic" />

@@ -45,6 +45,8 @@ export interface TeacherProfile {
   readonly longitude: number | null;
   readonly googleMapLink: string | null;
   readonly teachingMode: TeachingMode;
+  /** Picks the illustrated avatar; null when not set. */
+  readonly gender?: TeacherGender | null;
   readonly isVerified: boolean;
 }
 
@@ -59,8 +61,11 @@ export interface TeacherProfileUpdatePayload {
   readonly longitude?: number | null;
   readonly googleMapLink?: string | null;
   readonly teachingMode?: TeachingMode;
+  readonly gender?: TeacherGender | null;
   readonly phone?: string | null;
 }
+
+export type TeacherGender = 'male' | 'female';
 
 export type LearningLevel = 'beginner' | 'intermediate' | 'advanced';
 
